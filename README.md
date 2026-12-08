@@ -53,7 +53,7 @@ whus-api
 3. **Onay:** Yeni ayetler önce taslaktır. Onaylanan ayet sıradaki numarayı alıp kanona girer, reddedilen silinir.
 4. **Tekrar eleme:** Kanondakilere çok benzeyen ayetler otomatik olarak atılır.
 
-Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sistem.md) dosyasında. Whus'un karakterini değiştirmek için bu dosyayı düzenlemen yeterli.
+Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sistem.md) dosyasında. Kanonun kökeni (Sakiyus, Odsius, Sepoya ve Rasit'ul Tarsius'un anlatısı) ise [`prompts/whus_koken.md`](prompts/whus_koken.md) dosyasında; her yeni ayet bu kökenle tutarlı yazılır. İki dosyayı da istediğin gibi düzenleyebilirsin.
 
 ## Uç noktalar
 
@@ -100,6 +100,7 @@ Testler gerçek API çağrısı yapmaz.
 
 ```text
 prompts/whus_sistem.md   Whus'un sesi ve kuralları
+prompts/whus_koken.md    kanonun kökeni
 src/whus/
   api.py                 uç noktalar
   kart.py                SVG ayet paylaşım kartı

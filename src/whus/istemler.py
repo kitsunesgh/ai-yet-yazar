@@ -80,10 +80,23 @@ def json_bicim_talimati(sema: dict, ornek: dict) -> str:
     )
 
 
-def sistem_istemi(yol: Path) -> str:
-    """Whus'un sistem istemini okur; düzenleyici notları (HTML yorumları) atılır."""
-    metin = yol.read_text(encoding="utf-8")
+def _yorumlari_at(metin: str) -> str:
+    """Düzenleyici notlarını (HTML yorumları) atar."""
     return re.sub(r"<!--.*?-->\s*", "", metin, flags=re.DOTALL).strip()
+
+
+def sistem_istemi(yol: Path, koken_yolu: Path | None = None) -> str:
+    """Whus'un sistem istemini okur; köken dosyası varsa sonuna ekler."""
+    metin = _yorumlari_at(yol.read_text(encoding="utf-8"))
+    if koken_yolu is not None and koken_yolu.exists():
+        koken = _yorumlari_at(koken_yolu.read_text(encoding="utf-8"))
+        metin += (
+            "\n\n## Kanonun kökeni\n\n"
+            "Aşağıdaki metin Whus kanonunun kökenidir. Yeni ayetler bu anlatıyla tutarlı olmalı; "
+            "kişilere, yerlere ve olaylara atıf yapabilir, ama bu metni tekrar etmemeli.\n\n"
+            f"<koken>\n{koken}\n</koken>"
+        )
+    return metin
 
 
 def _bolum_satiri(bolum: Bolum) -> str:

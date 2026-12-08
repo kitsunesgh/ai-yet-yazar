@@ -40,8 +40,12 @@ class TemelUretici(ABC):
     şemaya uyan bir JSON nesnesi döndürür.
     """
 
-    def __init__(self, sistem_istemi_yolu: Path) -> None:
+    def __init__(self, sistem_istemi_yolu: Path, koken_yolu: Path | None = None) -> None:
         self.sistem_istemi_yolu = sistem_istemi_yolu
+        self.koken_yolu = koken_yolu
+
+    def _sistem(self) -> str:
+        return istemler.sistem_istemi(self.sistem_istemi_yolu, self.koken_yolu)
 
     @abstractmethod
     def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]: ...
@@ -91,8 +95,9 @@ class ClaudeUretici(TemelUretici):
         effort: str,
         sistem_istemi_yolu: Path,
         client: anthropic.Anthropic | None = None,
+        koken_yolu: Path | None = None,
     ) -> None:
-        super().__init__(sistem_istemi_yolu)
+        super().__init__(sistem_istemi_yolu, koken_yolu)
         self.model = model
         self.effort = effort
         self._client = client
@@ -110,7 +115,7 @@ class ClaudeUretici(TemelUretici):
             max_tokens=MAX_TOKENS,
             betas=[FALLBACK_BETA],
             fallbacks="default",
-            system=istemler.sistem_istemi(self.sistem_istemi_yolu),
+            system=self._sistem(),
             output_config={
                 "effort": self.effort,
                 "format": {"type": "json_schema", "schema": sema},
@@ -148,8 +153,9 @@ class DeepSeekUretici(TemelUretici):
         api_anahtari: str | None = None,
         base_url: str = VARSAYILAN_URL,
         client: openai.OpenAI | None = None,
+        koken_yolu: Path | None = None,
     ) -> None:
-        super().__init__(sistem_istemi_yolu)
+        super().__init__(sistem_istemi_yolu, koken_yolu)
         self.model = model
         self.api_anahtari = api_anahtari
         self.base_url = base_url
@@ -164,7 +170,7 @@ class DeepSeekUretici(TemelUretici):
         return self._client
 
     def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]:
-        sistem = istemler.sistem_istemi(self.sistem_istemi_yolu) + istemler.json_bicim_talimati(sema, ornek)
+        sistem = self._sistem() + istemler.json_bicim_talimati(sema, ornek)
         mesajlar = [
             {"role": "system", "content": sistem},
             {"role": "user", "content": istek},
@@ -197,5 +203,6 @@ def uretici_olustur(ayarlar: Ayarlar) -> TemelUretici:
             ayarlar.sistem_istemi_yolu,
             api_anahtari=ayarlar.deepseek_api_anahtari,
             base_url=ayarlar.deepseek_url,
+            koken_yolu=ayarlar.koken_yolu,
         )
-    return ClaudeUretici(ayarlar.model, ayarlar.effort, ayarlar.sistem_istemi_yolu)
+    return ClaudeUretici(ayarlar.model, ayarlar.effort, ayarlar.sistem_istemi_yolu, koken_yolu=ayarlar.koken_yolu)

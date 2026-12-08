@@ -27,6 +27,7 @@ class Ayarlar:
     saglayici: str = "claude"
     deepseek_api_anahtari: str | None = None
     deepseek_url: str = "https://api.deepseek.com"
+    koken_yolu: Path | None = None
 
 
 def _yol(deger: str) -> Path:
@@ -56,4 +57,5 @@ def ayarlari_yukle() -> Ayarlar:
         saglayici=saglayici,
         deepseek_api_anahtari=os.getenv("DEEPSEEK_API_KEY") or None,
         deepseek_url=os.getenv("WHUS_DEEPSEEK_URL", "https://api.deepseek.com"),
+        koken_yolu=_yol(os.getenv("WHUS_KOKEN", "prompts/whus_koken.md")),
     )
