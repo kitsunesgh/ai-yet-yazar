@@ -14,7 +14,18 @@ from . import __version__
 from .config import Ayarlar, ayarlari_yukle
 from .kanon import BulunamadiHatasi, KanonDeposu
 from .kart import ayet_karti_svg
-from .models import Ayet, AyetIstek, BolumDetay, BolumIstek, BolumOzet, UretimYaniti
+from .models import (
+    Ayet,
+    AyetIstek,
+    AyetMetni,
+    BolumDetay,
+    BolumIstek,
+    BolumOzet,
+    ElleAyetIstek,
+    TaslakDuzenleIstek,
+    TaslakGuncelleIstek,
+    UretimYaniti,
+)
 from .servis import WhusServisi
 from .uretici import Uretici, UretimHatasi, uretici_olustur
 from .web import WEB_HTML
@@ -132,9 +143,50 @@ def create_app(
         uretilen, elenen = servis.ayet_uret(no, istek.konu, istek.adet)
         return UretimYaniti(uretilen=uretilen, elenen=elenen)
 
+    @app.post(
+        "/bolumler/{no}/ayetler/elle",
+        response_model=Ayet,
+        status_code=201,
+        tags=["ayetler"],
+        dependencies=[Depends(yazma_yetkisi)],
+    )
+    def elle_ayet_ekle(no: int, istek: ElleAyetIstek) -> Ayet:
+        metin = AyetMetni(
+            arapca=istek.arapca,
+            okunus=istek.okunus,
+            turkce=istek.turkce,
+            ingilizce=istek.ingilizce,
+        )
+        return servis.elle_ayet_ekle(no, istek.konu, metin, ai_duzenle=istek.ai_duzenle)
+
     @app.get("/taslaklar", response_model=list[Ayet], tags=["taslaklar"])
     def taslaklari_listele() -> list[Ayet]:
         return depo.taslaklar()
+
+    @app.patch(
+        "/taslaklar/{ayet_id}",
+        response_model=Ayet,
+        tags=["taslaklar"],
+        dependencies=[Depends(yazma_yetkisi)],
+    )
+    def taslak_guncelle(ayet_id: str, istek: TaslakGuncelleIstek) -> Ayet:
+        return depo.taslak_guncelle(
+            ayet_id,
+            konu=istek.konu,
+            arapca=istek.arapca,
+            okunus=istek.okunus,
+            turkce=istek.turkce,
+            ingilizce=istek.ingilizce,
+        )
+
+    @app.post(
+        "/taslaklar/{ayet_id}/duzenle",
+        response_model=Ayet,
+        tags=["taslaklar"],
+        dependencies=[Depends(yazma_yetkisi)],
+    )
+    def taslak_ai_duzenle(ayet_id: str, istek: TaslakDuzenleIstek | None = None) -> Ayet:
+        return servis.taslak_ai_duzenle(ayet_id, yonerge=istek.yonerge if istek else None)
 
     @app.post("/taslaklar/{ayet_id}/onayla", response_model=Ayet, tags=["taslaklar"], dependencies=[Depends(yazma_yetkisi)])
     def taslak_onayla(ayet_id: str) -> Ayet:

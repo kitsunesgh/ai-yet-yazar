@@ -261,7 +261,7 @@ WEB_HTML = """<!DOCTYPE html>
     .panel.active { display: block; }
 
     /* Form elemanları */
-    input, select {
+    input, select, textarea {
       background: var(--paper);
       color: var(--ink);
       border: 1px solid var(--rule);
@@ -272,8 +272,31 @@ WEB_HTML = """<!DOCTYPE html>
       outline: none;
       transition: border-color 0.15s;
     }
-    input:focus, select:focus { border-color: var(--brass); }
-    input::placeholder { color: #a39887; }
+    textarea { width: 100%; resize: vertical; line-height: 1.55; }
+    input:focus, select:focus, textarea:focus { border-color: var(--brass); }
+    input::placeholder, textarea::placeholder { color: #a39887; }
+    details summary { cursor: pointer; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); user-select: none; margin: 8px 0; }
+    details summary:hover { color: var(--brass); }
+    .draft-editor {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--rule);
+    }
+    .draft-editor.open { display: block; }
+    .draft-editor label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+    .ai-polish-bar {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+    }
 
     .btn {
       background: var(--paper-alt);
@@ -600,6 +623,28 @@ WEB_HTML = """<!DOCTYPE html>
           </div>
         </div>
 
+        <div class="studio-block">
+          <h3>Elle Ayet Yaz</h3>
+          <div class="studio-desc">Kendi ayetini elle yaz; doğrudan taslak olarak kaydet ya da ima, üslup ve dilini yapay zekâya geliştirterek dört biçimini tamamlat.</div>
+          <div class="field-row" style="margin-bottom:10px">
+            <select id="elle-bolum" class="grow"></select>
+            <input id="elle-konu" class="grow" minlength="2" maxlength="300" placeholder="Konu (örn. kibir, su, Sakiyus)" />
+          </div>
+          <textarea id="elle-turkce" rows="3" maxlength="2000" placeholder="Türkçe ayet metnini buraya yaz…"></textarea>
+          <details>
+            <summary>+ Arapça, okunuş ve İngilizce alanlarını elle gir (isteğe bağlı)</summary>
+            <div style="display:grid;gap:8px;margin-top:6px">
+              <textarea id="elle-arapca" rows="2" dir="rtl" maxlength="2000" placeholder="Harekeli Arapça metin (boş bırakılabilir)"></textarea>
+              <input id="elle-okunus" maxlength="2000" placeholder="Latin harfleriyle okunuş (boş bırakılabilir)" />
+              <textarea id="elle-ingilizce" rows="2" maxlength="2000" placeholder="İngilizce çeviri (boş bırakılabilir)"></textarea>
+            </div>
+          </details>
+          <div class="field-row" style="margin-top:10px">
+            <button id="btn-elle-kaydet" class="btn" onclick="elleAyetEkle(false)">Taslak Olarak Kaydet</button>
+            <button id="btn-elle-ai" class="btn btn-primary" onclick="elleAyetEkle(true)">İma &amp; Dili AI ile Geliştirip Kaydet</button>
+          </div>
+        </div>
+
         <div>
           <div class="nav-label" style="margin-bottom:4px">Onay Bekleyen Taslaklar</div>
           <div id="taslak-listesi"></div>
@@ -705,7 +750,7 @@ WEB_HTML = """<!DOCTYPE html>
       return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    function ayetHtml(a, butonlar = '') {
+    function ayetHtml(a, butonlar = '', ekstra = '') {
       ayetOnbellegi.set(a.id, a);
       const kartButon = a.durum === 'onayli' && a.ayet_no
         ? `<button class="btn-ghost" onclick="kartAc(${a.bolum_no}, ${a.ayet_no}, '${esc(a.ref)}')">Kartı Gör</button>`
@@ -723,12 +768,47 @@ WEB_HTML = """<!DOCTYPE html>
               ${butonlar}
             </div>
           </div>
-          <div class="verse-ar">${esc(a.arapca)}</div>
-          <div class="verse-okunus">${esc(a.okunus)}</div>
+          ${a.arapca ? `<div class="verse-ar">${esc(a.arapca)}</div>` : ''}
+          ${a.okunus ? `<div class="verse-okunus">${esc(a.okunus)}</div>` : ''}
           <div class="verse-tr">${esc(a.turkce)}</div>
-          <div class="verse-en">${esc(a.ingilizce)}</div>
+          ${a.ingilizce ? `<div class="verse-en">${esc(a.ingilizce)}</div>` : ''}
+          ${ekstra}
         </article>
       `;
+    }
+
+    function taslakDuzenleyiciHtml(t) {
+      const id = esc(t.id);
+      return `
+        <div id="edit-${id}" class="draft-editor">
+          <label>Konu</label>
+          <input id="edit-konu-${id}" value="${esc(t.konu)}" maxlength="300" style="width:100%" />
+          <label>Türkçe</label>
+          <textarea id="edit-tr-${id}" rows="2" maxlength="2000">${esc(t.turkce)}</textarea>
+          <label>Arapça (harekeli)</label>
+          <textarea id="edit-ar-${id}" rows="2" dir="rtl" maxlength="2000">${esc(t.arapca)}</textarea>
+          <label>Okunuş</label>
+          <input id="edit-ok-${id}" value="${esc(t.okunus)}" maxlength="2000" style="width:100%" />
+          <label>İngilizce</label>
+          <textarea id="edit-en-${id}" rows="2" maxlength="2000">${esc(t.ingilizce)}</textarea>
+          <div class="field-row" style="margin-top:10px">
+            <button id="btn-save-${id}" class="btn btn-primary" onclick="taslakKaydet('${id}')">Elle Değişiklikleri Kaydet</button>
+            <button class="btn" onclick="duzenleyiciAc('${id}')">Kapat</button>
+          </div>
+          <div class="ai-polish-bar">
+            <div class="nav-label" style="margin-bottom:6px">İma ve Dili Yapay Zekâ ile Geliştir</div>
+            <div class="field-row">
+              <input id="ai-not-${id}" class="grow" maxlength="500" placeholder="İsteğe bağlı yönlendirme (örn. imayı keskinleştir, daha cüretkâr yap)" />
+              <button id="btn-ai-${id}" class="btn btn-primary" onclick="taslakAiDuzenle('${id}')">AI ile Geliştir</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function duzenleyiciAc(id) {
+      const el = document.getElementById('edit-' + id);
+      if (el) el.classList.toggle('open');
     }
 
     function kartAc(bolumNo, ayetNo, ref) {
@@ -783,9 +863,11 @@ WEB_HTML = """<!DOCTYPE html>
       const bolumler = await api('/bolumler');
       const bl = document.getElementById('bolum-listesi');
       const sel = document.getElementById('secili-bolum');
+      const elleSel = document.getElementById('elle-bolum');
       if (!bolumler.length) {
         bl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz sure yok.</div>';
         sel.innerHTML = '<option value="">Önce sure oluşturun</option>';
+        elleSel.innerHTML = '<option value="">Önce sure oluşturun</option>';
         seciliBolumNo = null;
         document.getElementById('bolum-detay').innerHTML =
           '<div class="empty-note">Kanonda henüz sure bulunmuyor. İlk sureyi açmak için Atölye sekmesine geçin.</div>';
@@ -797,9 +879,11 @@ WEB_HTML = """<!DOCTYPE html>
             <span class="chapter-count">${b.ayet_sayisi} ayet</span>
           </button>
         `).join('');
-        sel.innerHTML = bolumler.map(b =>
+        const opsiyonlar = bolumler.map(b =>
           `<option value="${b.no}" ${b.no === seciliBolumNo ? 'selected' : ''}>Sure ${b.no}: ${esc(b.ad.turkce)} (${esc(b.ad.arapca)})</option>`
         ).join('');
+        sel.innerHTML = opsiyonlar;
+        elleSel.innerHTML = opsiyonlar;
         await bolumSec(seciliBolumNo, false);
       }
 
@@ -808,9 +892,10 @@ WEB_HTML = """<!DOCTYPE html>
       const tl = document.getElementById('taslak-listesi');
       tl.innerHTML = taslaklar.length
         ? taslaklar.map(t => ayetHtml(t, `
+            <button class="btn-ghost" onclick="duzenleyiciAc('${esc(t.id)}')">Düzenle</button>
             <button class="btn btn-approve" onclick="onayla('${esc(t.id)}')">Onayla</button>
             <button class="btn btn-reject" onclick="reddet('${esc(t.id)}')">Reddet</button>
-          `)).join('')
+          `, taslakDuzenleyiciHtml(t))).join('')
         : '<div class="empty-note">Onay bekleyen taslak yok.</div>';
     }
 
@@ -890,6 +975,75 @@ WEB_HTML = """<!DOCTYPE html>
         mesaj('Taslak reddedildi.');
         await yukle();
       } catch (e) { mesaj(e.message, true); }
+    }
+
+    async function elleAyetEkle(aiDuzenle) {
+      const b1 = document.getElementById('btn-elle-kaydet');
+      const b2 = document.getElementById('btn-elle-ai');
+      const no = document.getElementById('elle-bolum').value;
+      const konu = document.getElementById('elle-konu').value.trim();
+      const turkce = document.getElementById('elle-turkce').value.trim();
+      const arapca = document.getElementById('elle-arapca').value.trim();
+      const okunus = document.getElementById('elle-okunus').value.trim();
+      const ingilizce = document.getElementById('elle-ingilizce').value.trim();
+      if (!no) return mesaj('Önce bir sure oluşturun.', true);
+      if (konu.length < 2) return mesaj('Konu en az 2 karakter olmalıdır.', true);
+      if (turkce.length < 2) return mesaj('Türkçe ayet metni en az 2 karakter olmalıdır.', true);
+      b1.disabled = b2.disabled = true;
+      mesaj(aiDuzenle ? 'İma ve dil yapay zekâ ile geliştiriliyor…' : 'Elle yazılan ayet kaydediliyor…');
+      try {
+        await api(`/bolumler/${no}/ayetler/elle`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ konu, turkce, arapca, okunus, ingilizce, ai_duzenle: aiDuzenle }),
+        });
+        document.getElementById('elle-konu').value = '';
+        document.getElementById('elle-turkce').value = '';
+        document.getElementById('elle-arapca').value = '';
+        document.getElementById('elle-okunus').value = '';
+        document.getElementById('elle-ingilizce').value = '';
+        mesaj(aiDuzenle ? 'Ayet AI ile geliştirilip taslaklara eklendi.' : 'Elle yazılan ayet taslaklara eklendi.');
+        await yukle();
+      } catch (e) { mesaj(e.message, true); }
+      finally { b1.disabled = b2.disabled = false; }
+    }
+
+    async function taslakKaydet(id) {
+      const btn = document.getElementById('btn-save-' + id);
+      const konu = document.getElementById('edit-konu-' + id).value.trim();
+      const turkce = document.getElementById('edit-tr-' + id).value.trim();
+      const arapca = document.getElementById('edit-ar-' + id).value.trim();
+      const okunus = document.getElementById('edit-ok-' + id).value.trim();
+      const ingilizce = document.getElementById('edit-en-' + id).value.trim();
+      if (konu.length < 2 || turkce.length < 2) return mesaj('Konu ve Türkçe alanları en az 2 karakter olmalıdır.', true);
+      btn.disabled = true;
+      try {
+        await api(`/taslaklar/${id}`, {
+          method: 'PATCH',
+          headers: headers(),
+          body: JSON.stringify({ konu, turkce, arapca, okunus, ingilizce }),
+        });
+        mesaj('Taslak güncellendi.');
+        await yukle();
+      } catch (e) { mesaj(e.message, true); }
+      finally { btn.disabled = false; }
+    }
+
+    async function taslakAiDuzenle(id) {
+      const btn = document.getElementById('btn-ai-' + id);
+      const yonerge = document.getElementById('ai-not-' + id).value.trim() || null;
+      btn.disabled = true;
+      mesaj('Taslağın iması ve dili geliştiriliyor…');
+      try {
+        await api(`/taslaklar/${id}/duzenle`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ yonerge }),
+        });
+        mesaj('Taslağın iması ve dili güncellendi.');
+        await yukle();
+      } catch (e) { mesaj(e.message, true); }
+      finally { btn.disabled = false; }
     }
 
     async function ayetAra() {

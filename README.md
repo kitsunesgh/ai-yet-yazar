@@ -64,7 +64,10 @@ Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sis
 | `GET` | `/bolumler` | Bölümleri ve ayet sayılarını listeler |
 | `GET` | `/bolumler/{no}` | Bölümü ve onaylı ayetlerini getirir |
 | `POST` | `/bolumler/{no}/ayetler` | Taslak ayet üretir. Gövde: `{"konu": "sabır", "adet": 3}` (1–7) |
+| `POST` | `/bolumler/{no}/ayetler/elle` | Elle ayet taslağı ekler (`ai_duzenle: true` ile ima/dil geliştirme) |
 | `GET` | `/taslaklar` | Onay bekleyen ayetleri listeler |
+| `PATCH` | `/taslaklar/{id}` | Taslağı elle günceller |
+| `POST` | `/taslaklar/{id}/duzenle` | Taslağın imasını ve dilini yapay zekâ ile geliştirir |
 | `POST` | `/taslaklar/{id}/onayla` | Taslağı onaylar, numara verir |
 | `DELETE` | `/taslaklar/{id}` | Taslağı reddeder |
 | `GET` | `/ayetler/{bolum}/{ayet}` | Tek ayeti getirir, örn. `/ayetler/3/7` |

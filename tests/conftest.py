@@ -53,6 +53,29 @@ class SahteUretici:
         self.sira += adet
         return sonuc
 
+    def ayet_duzenle(
+        self,
+        bolum: Bolum,
+        konu: str,
+        taslak: AyetMetni,
+        yonerge: str | None,
+        bolum_ayetleri: list[Ayet],
+        ilgili: list[Ayet],
+    ) -> AyetMetni:
+        self.son_duzenle_cagrisi = {
+            "konu": konu,
+            "taslak": taslak,
+            "yonerge": yonerge,
+            "bolum_ayetleri": bolum_ayetleri,
+            "ilgili": ilgili,
+        }
+        return AyetMetni(
+            arapca="إِنَّ الْكِبْرَ يَنْكَسِرُ عِنْدَ أَوَّلِ قَطْرَةٍ",
+            okunus="inne'l-kibra yenkesiru inde evveli katrah",
+            turkce=f"{taslak.turkce.rstrip('.')} — ve Whus'un hükmü kibri ilk damlada kırar.",
+            ingilizce="Arrogance breaks at the first drop by the decree of Whus.",
+        )
+
 
 def ayarlar_olustur(tmp_path: Path, api_anahtari: str | None = None) -> Ayarlar:
     return Ayarlar(

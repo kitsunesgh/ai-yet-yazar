@@ -78,6 +78,34 @@ class AyetIstek(BaseModel):
     adet: int = Field(default=1, ge=1, le=7, description="Üretilecek ayet sayısı")
 
 
+class ElleAyetIstek(BaseModel):
+    konu: str = Field(min_length=2, max_length=300, description="Ayetin işlediği konu")
+    turkce: str = Field(min_length=2, max_length=2000, description="Elle yazılan Türkçe ayet metni")
+    arapca: str = Field(default="", max_length=2000, description="İsteğe bağlı harekeli Arapça metin")
+    okunus: str = Field(default="", max_length=2000, description="İsteğe bağlı Latin harfleriyle okunuş")
+    ingilizce: str = Field(default="", max_length=2000, description="İsteğe bağlı İngilizce çeviri")
+    ai_duzenle: bool = Field(
+        default=False,
+        description="Açık olursa yapay zekâ metnin imasını ve dilini geliştirir, dört biçimi tamamlar",
+    )
+
+
+class TaslakGuncelleIstek(BaseModel):
+    konu: str | None = Field(default=None, min_length=2, max_length=300)
+    arapca: str | None = Field(default=None, max_length=2000)
+    okunus: str | None = Field(default=None, max_length=2000)
+    turkce: str | None = Field(default=None, min_length=2, max_length=2000)
+    ingilizce: str | None = Field(default=None, max_length=2000)
+
+
+class TaslakDuzenleIstek(BaseModel):
+    yonerge: str | None = Field(
+        default=None,
+        max_length=500,
+        description="İma ve dil geliştirme için isteğe bağlı yönlendirme",
+    )
+
+
 class BolumOzet(Bolum):
     ayet_sayisi: int
 

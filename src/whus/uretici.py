@@ -32,6 +32,16 @@ class Uretici(Protocol):
         self, bolum: Bolum, konu: str, adet: int, bolum_ayetleri: list[Ayet], ilgili: list[Ayet]
     ) -> list[AyetMetni]: ...
 
+    def ayet_duzenle(
+        self,
+        bolum: Bolum,
+        konu: str,
+        taslak: AyetMetni,
+        yonerge: str | None,
+        bolum_ayetleri: list[Ayet],
+        ilgili: list[Ayet],
+    ) -> AyetMetni: ...
+
 
 class TemelUretici(ABC):
     """Sağlayıcıdan bağımsız kısım: istemleri kurar, JSON çıktıyı doğrular.
@@ -69,6 +79,32 @@ class TemelUretici(ABC):
         if not ayetler:
             raise UretimHatasi("Model hiç ayet döndürmedi.")
         return ayetler[:adet]
+
+    def ayet_duzenle(
+        self,
+        bolum: Bolum,
+        konu: str,
+        taslak: AyetMetni,
+        yonerge: str | None,
+        bolum_ayetleri: list[Ayet],
+        ilgili: list[Ayet],
+    ) -> AyetMetni:
+        istek = istemler.ayet_duzenle_istemi(
+            bolum,
+            konu,
+            taslak.arapca,
+            taslak.okunus,
+            taslak.turkce,
+            taslak.ingilizce,
+            yonerge,
+            bolum_ayetleri,
+            ilgili,
+        )
+        veri = self._cagir(istek, istemler.AYET_METNI_SEMASI, istemler.AYET_ORNEGI)
+        try:
+            return AyetMetni.model_validate(veri)
+        except ValidationError as hata:
+            raise UretimHatasi(f"Düzenlenen ayet çıktısı beklenen biçimde değil: {hata}") from hata
 
     @staticmethod
     def _json_coz(metin: str) -> dict[str, Any]:

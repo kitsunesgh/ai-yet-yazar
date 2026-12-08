@@ -56,6 +56,8 @@ _AYET_ORNEGI = {
     "ingilizce": "<İngilizce çeviri>",
 }
 
+AYET_ORNEGI = _AYET_ORNEGI
+
 AYETLER_ORNEGI = {"ayetler": [_AYET_ORNEGI]}
 
 BOLUM_ORNEGI = {
@@ -145,5 +147,50 @@ def ayet_istemi(bolum: Bolum, konu: str, adet: int, bolum_ayetleri: list[Ayet], 
         "Ayetler bölümün temasıyla uyumlu olsun, önceki ayetlerin devamı gibi okunsun, "
         "Whus'un kavramlarını tutarlı kullansın ve önceki hiçbir ayeti tekrar etmesin. "
         f"'ayetler' dizisinde tam olarak {adet} öğe döndür."
+    )
+    return "\n\n".join(parcalar)
+
+
+def ayet_duzenle_istemi(
+    bolum: Bolum,
+    konu: str,
+    arapca: str,
+    okunus: str,
+    turkce: str,
+    ingilizce: str,
+    yonerge: str | None,
+    bolum_ayetleri: list[Ayet],
+    ilgili: list[Ayet],
+) -> str:
+    parcalar = [f"<bolum>\n{_bolum_satiri(bolum)}\n</bolum>"]
+
+    if bolum_ayetleri:
+        satirlar = "\n".join(_ayet_satiri(a) for a in bolum_ayetleri)
+        parcalar.append(f"<bolumun_onceki_ayetleri>\n{satirlar}\n</bolumun_onceki_ayetleri>")
+
+    if ilgili:
+        satirlar = "\n".join(_ayet_satiri(a) for a in ilgili)
+        parcalar.append(f"<kanondan_ilgili_ayetler>\n{satirlar}\n</kanondan_ilgili_ayetler>")
+
+    taslak_satirlari = [f"TR: {turkce}"]
+    if arapca.strip():
+        taslak_satirlari.append(f"AR: {arapca}")
+    if okunus.strip():
+        taslak_satirlari.append(f"OKUNUS: {okunus}")
+    if ingilizce.strip():
+        taslak_satirlari.append(f"EN: {ingilizce}")
+
+    parcalar.append(f"<konu>{konu}</konu>")
+    parcalar.append("<mevcut_taslak>\n" + "\n".join(taslak_satirlari) + "\n</mevcut_taslak>")
+
+    if yonerge:
+        parcalar.append(f"<duzenleme_yonergesi>{yonerge}</duzenleme_yonergesi>")
+
+    parcalar.append(
+        "Yukarıdaki elle yazılmış taslak ayeti Whus kanonunun sesine uygun biçimde geliştir. "
+        "Yazarın öz niyetini ve ana fikrini koru; ancak **imayı, mecaz gücünü, cüretkâr 3. perde anlatımını, "
+        "iç ritmi ve dilin keskinliğini** yükselt. Zayıf, sıradan veya fazla uzun ifadeleri sıkılaştır; "
+        "dört biçimi (tam harekeli Arapça, okunuş, rafine Türkçe, yalın İngilizce) eksiksiz ve birbiriyle "
+        "anlamca tam uyumlu hâle getir."
     )
     return "\n\n".join(parcalar)

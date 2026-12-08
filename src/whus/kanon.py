@@ -138,6 +138,35 @@ class KanonDeposu:
                 return a
         raise BulunamadiHatasi(f"{ayet_id} kimlikli taslak bulunamadı")
 
+    def taslak(self, ayet_id: str) -> Ayet:
+        with self._kilit:
+            return self._taslak_bul(ayet_id)
+
+    def taslak_guncelle(
+        self,
+        ayet_id: str,
+        *,
+        konu: str | None = None,
+        arapca: str | None = None,
+        okunus: str | None = None,
+        turkce: str | None = None,
+        ingilizce: str | None = None,
+    ) -> Ayet:
+        with self._kilit:
+            taslak = self._taslak_bul(ayet_id)
+            if konu is not None:
+                taslak.konu = konu
+            if arapca is not None:
+                taslak.arapca = arapca
+            if okunus is not None:
+                taslak.okunus = okunus
+            if turkce is not None:
+                taslak.turkce = turkce
+            if ingilizce is not None:
+                taslak.ingilizce = ingilizce
+            self._kaydet()
+            return taslak
+
     def onayla(self, ayet_id: str) -> Ayet:
         """Taslağı onaylar ve bölümdeki sıradaki numarayı verir."""
         with self._kilit:
