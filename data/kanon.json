@@ -19,6 +19,16 @@
       },
       "tema": "Rasit'ul Tarsius halkının, Sakiyus'un bedeninde Whus'un kudretini tanıyıp tek damla kan dökülmeden O'na yönelişini işler. Komşu halkın hayranlığı, Whus'un izinin sınırları aşan sessiz zaferi olarak anlatılır.",
       "olusturulma": "2026-12-08T19:42:54.711154Z"
+    },
+    {
+      "no": 5,
+      "ad": {
+        "arapca": "التَّوْأَمَانِ: سَكِيُوسُ وَكَالِينُ",
+        "turkce": "İkizler: Sakiyus ve Kaelen",
+        "ingilizce": "The Twins: Sakiyus and Kaelen"
+      },
+      "tema": "Aynı rahimden doğan iki kardeşin iki ayrı suya dönüşmesini işler: biri suya eğilip kürsüyü kıran Sakiyus, öbürü kürsünün mührüne tutunan Kaelen. Bölüm, kan bağının biat yerine geçmediğini ve gölgenin her kuşakta yeniden seçim istediğini anlatır.",
+      "olusturulma": "2026-12-08T20:55:54.774459Z"
     }
   ],
   "ayetler": [
@@ -398,6 +408,71 @@
       "konu": "Hikayeyi devam ettirmeye odaklan, Karakterler yarat, Olaylar kur ve senaryo üret. Peygamberin kişiliğini geliştir ve yaratıcılığını kullan",
       "olusturulma": "2026-12-08T19:47:06.438605Z",
       "ref": "Whus 4:4"
+    },
+    {
+      "arapca": "شَقَّ وُوسُ الْقَطْرَةَ الْأُولَى شَقَّيْنِ: فَمَنْ شَرِبَ الْعَذْبَ حَيِيَ، وَمَنْ خَزَنَ الْمَالِحَ عَطِشَ حَتَّى يَوْمَ الْحِسَابِ.",
+      "okunus": "şakka Wûs el-katrate-l-ûlâ şakkayni: fe-men şeribe-l-azbe hayiye, ve men hazene-l-mâliha atışe hattâ yevme-l-hisâb.",
+      "turkce": "Whus ilk damlayı ikiye yardı: tatlıyı içen yaşar; tuzluyu depolayan, hesap gününe dek susuz kalır.",
+      "ingilizce": "Whus split the first drop in two: whoever drinks the sweet lives; whoever stores the salt thirsts until the day of reckoning.",
+      "id": "db84bcfcbb68",
+      "bolum_no": 5,
+      "ayet_no": 1,
+      "durum": "onayli",
+      "konu": "2 — Sakiyus'un Doğumu, Soyu ve Parçalanan Evi",
+      "olusturulma": "2026-12-08T21:06:20.899970Z",
+      "ref": "Whus 5:1"
+    },
+    {
+      "arapca": "مِنْ رَحِمٍ وَاحِدٍ خَرَجَ تَوْأَمَانِ: أَحَدُهُمَا انْحَنَى لِلْمَاءِ فَكَسَرَ الْكُرْسِيَّ، وَالْآخَرُ تَعَلَّقَ بِخَاتَمِهِ فَصَارَ ظِلًّا.",
+      "okunus": "Min rahimin vâhidin haraca tev'emân: ehaduhumâ'nhanâ li'l-mâi fekesera'l-kursiyy, ve'l-âharu te'allaqa bihâtimihî fesâra zıllâ.",
+      "turkce": "Bir rahimden iki ikiz çıktı: biri suya eğildi ve kürsüyü kırdı; öbürü mührüne tutundu ve gölge oldu.",
+      "ingilizce": "From one womb came two twins: one bowed to the water and shattered the throne; the other clung to its seal and became a shadow.",
+      "id": "3e22fed23324",
+      "bolum_no": 5,
+      "ayet_no": 2,
+      "durum": "onayli",
+      "konu": "2 — Sakiyus'un Doğumu, Soyu ve Parçalanan Evi",
+      "olusturulma": "2026-12-08T21:07:59.164429Z",
+      "ref": "Whus 5:2"
+    },
+    {
+      "arapca": "فِي لَيْلَةٍ تَشَقَّقَتْ فِيهَا كُلُّ الصَّهَارِيجِ، لَمْ يَبْقَ رَطْبًا إِلَّا حَائِطُ امْرَأَةٍ عَمْيَاءَ. يُرْوِي وُوسُ مَنْ يَشَاءُ، وَيُعَطِّشُ مَنْ رَفَعَ رَأْسَهُ.",
+      "okunus": "Fî leyltin teşakkakat fîhâ kullu's-sahârîc, lem yebka ratben illâ hâitu'mraetin 'amyâ'. Yurwî Whus men yeşâu ve yu'attışu men rafe'a ra'seh.",
+      "turkce": "Bütün sarnıçların çatladığı gece, kör bir kadının avlusundan başka nemli yer kalmadı. Whus dilediğini sular, başını kaldıranı susatır.",
+      "ingilizce": "On the night when every cistern cracked, nothing remained damp but the courtyard of a blind woman. Whus waters whom He wills, and parches the one who lifts his head.",
+      "id": "fbfbcc8c4058",
+      "bolum_no": 5,
+      "ayet_no": 3,
+      "durum": "onayli",
+      "konu": "2 — Sakiyus'un Doğumu, Soyu ve Parçalanan Evi",
+      "olusturulma": "2026-12-08T21:07:59.164418Z",
+      "ref": "Whus 5:3"
+    },
+    {
+      "arapca": "الظِّلُّ لَا يَمُوتُ، بَلْ يَنْتَقِلُ مِنْ قَرْنٍ إِلَى قَرْنٍ؛ فَكُلُّ قَلْبٍ يَقِفُ بَيْنَ الْعَذْبِ وَالْمَالِحِ، وَالِاخْتِيَارُ لَا يُوَرَّثُ.",
+      "okunus": "Ez-zıllu lâ yemût, bel yenteqilu min qarnin ilâ qarn; fekullu qalbin yeqifu beyne'l-'azbi ve'l-mâlih, ve'l-ihtiyâru lâ yûveres.",
+      "turkce": "Gölge ölmez; kuşaktan kuşağa geçer. Her yürek tatlı ile tuzlu arasında durur ve seçim miras kalmaz.",
+      "ingilizce": "The shadow does not die; it passes from generation to generation. Every heart stands between the sweet and the salt, and the choice is not inherited.",
+      "id": "d42ce18e755b",
+      "bolum_no": 5,
+      "ayet_no": 4,
+      "durum": "onayli",
+      "konu": "2 — Sakiyus'un Doğumu, Soyu ve Parçalanan Evi",
+      "olusturulma": "2026-12-08T21:07:59.164441Z",
+      "ref": "Whus 5:4"
+    },
+    {
+      "arapca": "نَارِيَا الْعَمْيَاءُ تَنْسِجُ الْمِلْحَ وَلَا تَرَى، وَوُوسُ أَرَاهَا سَبْعَ لَيَالٍ نَهْرًا مِنْ فِضَّةٍ يَتَفَجَّرُ مِنْ قَلْبِ الصَّحْرَاءِ.",
+      "okunus": "Nâriya'l-amyâu tensicü'l-milha ve lâ terâ, ve Whusu arâhâ seb'a leyâlin nehran min fiddatin yetefecceru min kalbi's-sahrâ'.",
+      "turkce": "Nareya kördü, tuz dokurdu, görmezdi; Whus ona yedi gece, çölün bağrından fışkıran gümüş bir ırmak gösterdi.",
+      "ingilizce": "Nareya was blind and wove salt, and could not see; Whus showed her, for seven nights, a silver river bursting from the heart of the desert.",
+      "id": "dbceda8fb77e",
+      "bolum_no": 5,
+      "ayet_no": 5,
+      "durum": "onayli",
+      "konu": "2 — Sakiyus'un Doğumu, Soyu ve Parçalanan Evi",
+      "olusturulma": "2026-12-08T21:15:20.092697Z",
+      "ref": "Whus 5:5"
     }
   ]
 }
