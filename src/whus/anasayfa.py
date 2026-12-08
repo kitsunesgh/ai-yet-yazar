@@ -204,11 +204,12 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     .chapter-en { font-family: var(--serif); font-style: italic; color: var(--muted); margin-right: 10px; }
     .lang-toggles { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
     .lang-toggles .nav-label { margin: 0 6px 0 0; }
-    .lang {
+    .lang, .kdil {
       font-family: var(--mono); font-size: 0.72rem; padding: 3px 9px; border-radius: 3px; cursor: pointer;
       border: 1px solid var(--rule); background: transparent; color: var(--muted);
     }
-    .lang[aria-pressed="true"] { background: var(--brass-soft); color: var(--brass); border-color: transparent; }
+    .lang[aria-pressed="true"], .kdil[aria-pressed="true"] { background: var(--brass-soft); color: var(--brass); border-color: transparent; }
+    .kdil:disabled { opacity: 0.35; cursor: not-allowed; }
 
     /* Ayet bloğu (atölyeyle aynı kitap sayfası düzeni) */
     .verse-entry { padding: 22px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 90px; transition: background 0.3s; }
@@ -353,7 +354,12 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     .modal-box { background: var(--paper); border: 1px solid var(--rule); max-width: 840px; width: 100%; padding: 18px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
     .modal-head span { font-family: var(--mono); font-size: 0.82rem; color: var(--brass); }
-    .modal-box img { width: 100%; height: auto; display: block; border-radius: 6px; }
+    .modal-box { max-height: calc(100vh - 40px); overflow-y: auto; }
+    .modal-box img { width: 100%; height: auto; display: block; border-radius: 6px; transition: opacity 0.15s; }
+    .modal-box img.yukleniyor { opacity: 0.45; }
+    .kart-ayar { display: grid; gap: 8px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 4px; }
+    .kart-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .kart-satir .nav-label { margin: 0 6px 0 0; min-width: 76px; }
     .toast {
       position: fixed; right: 24px; bottom: 24px; background: var(--ink); color: var(--paper);
       padding: 10px 16px; font-size: 0.85rem; border-left: 3px solid var(--brass);
@@ -505,6 +511,16 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
           <button class="btn" type="button" onclick="kartKapat()">Kapat</button>
         </div>
       </div>
+      <div class="kart-ayar">
+        <div class="kart-satir" role="group" aria-label="Karta eklenecek diller">
+          <span class="nav-label">Karta ekle</span>
+          <span id="kart-diller"></span>
+        </div>
+        <div class="kart-satir" role="group" aria-label="Kartın ana dili">
+          <span class="nav-label">Ana dil</span>
+          <span id="kart-ana"></span>
+        </div>
+      </div>
       <img id="kart-img" alt="Ayet SVG kartı" />
     </div>
   </div>
@@ -637,12 +653,61 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
       try { await navigator.clipboard.writeText(metin); mesaj(`${a.ref} panoya kopyalandı.`); }
       catch { mesaj('Panoya kopyalanamadı.'); }
     }
-    function kartAc(a) {
-      const url = `/ayetler/${a.bolum_no}/${a.ayet_no}/kart.svg`;
-      $('kart-baslik').textContent = a.ref;
-      $('kart-img').src = url;
+    // ---------------- Kart: dil seçimi ve ana dil ----------------
+    const KART_DILLER = [['arapca', 'Arapça'], ['okunus', 'Okunuş'], ['turkce', 'Türkçe'], ['ingilizce', 'English']];
+    const KART_ANAHTAR = 'whus_kart_ayar';
+    let kartAyar = (() => {
+      try {
+        const k = JSON.parse(localStorage.getItem(KART_ANAHTAR) || 'null');
+        const diller = (k?.diller || []).filter(d => KART_DILLER.some(([x]) => x === d));
+        if (diller.length) return { diller, ana: diller.includes(k.ana) ? k.ana : diller[0] };
+      } catch {}
+      return { diller: KART_DILLER.map(([k]) => k), ana: 'arapca' };
+    })();
+    let kartAyeti = null;
+
+    function kartGuncelle() {
+      const sec = new Set(kartAyar.diller);
+      $('kart-diller').innerHTML = KART_DILLER.map(([k, ad]) =>
+        `<button type="button" class="kdil" data-kdil="${k}" aria-pressed="${sec.has(k)}">${ad}</button>`).join(' ');
+      $('kart-ana').innerHTML = KART_DILLER.map(([k, ad]) =>
+        `<button type="button" class="kdil" data-kana="${k}" aria-pressed="${kartAyar.ana === k}"${sec.has(k) ? '' : ' disabled title="Önce karta ekleyin"'}>${ad}</button>`).join(' ');
+      if (!kartAyeti) return;
+      const a = kartAyeti;
+      const sira = KART_DILLER.map(([k]) => k).filter(k => sec.has(k));
+      const q = new URLSearchParams({ diller: sira.join(','), ana: kartAyar.ana });
+      const url = `/ayetler/${a.bolum_no}/${a.ayet_no}/kart.svg?${q}`;
+      const img = $('kart-img');
+      if (img.getAttribute('src') !== url) { img.classList.add('yukleniyor'); img.src = url; }
       $('kart-indir').href = url;
-      $('kart-indir').download = `whus-${a.bolum_no}-${a.ayet_no}.svg`;
+      $('kart-indir').download = `whus-${a.bolum_no}-${a.ayet_no}-${kartAyar.ana}.svg`;
+    }
+    function kartAyarKaydet() { localStorage.setItem(KART_ANAHTAR, JSON.stringify(kartAyar)); kartGuncelle(); }
+    $('kart-img').addEventListener('load', e => e.target.classList.remove('yukleniyor'));
+    $('kart-img').addEventListener('error', e => { e.target.classList.remove('yukleniyor'); mesaj('Kart oluşturulamadı.'); });
+    $('kart-modal').addEventListener('click', (e) => {
+      const d = e.target.closest('[data-kdil]');
+      const n = e.target.closest('[data-kana]');
+      if (d) {
+        const k = d.dataset.kdil;
+        if (kartAyar.diller.includes(k)) {
+          if (kartAyar.diller.length === 1) { mesaj('Kartta en az bir dil kalmalı.'); return; }
+          kartAyar.diller = kartAyar.diller.filter(x => x !== k);
+          if (kartAyar.ana === k) kartAyar.ana = KART_DILLER.map(([x]) => x).find(x => kartAyar.diller.includes(x));
+        } else {
+          kartAyar.diller.push(k);
+        }
+        kartAyarKaydet();
+      } else if (n && !n.disabled) {
+        kartAyar.ana = n.dataset.kana;
+        kartAyarKaydet();
+      }
+    });
+
+    function kartAc(a) {
+      kartAyeti = a;
+      $('kart-baslik').textContent = a.ref;
+      kartGuncelle();
       $('kart-modal').classList.add('open');
     }
     function kartKapat() { $('kart-modal').classList.remove('open'); }

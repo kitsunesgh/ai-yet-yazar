@@ -315,10 +315,26 @@ def create_app(
         return depo.ayet(bolum_no, ayet_no)
 
     @app.get("/ayetler/{bolum_no}/{ayet_no}/kart.svg", tags=["ayetler"])
-    def ayet_karti(bolum_no: int, ayet_no: int) -> Response:
+    def ayet_karti(
+        bolum_no: int,
+        ayet_no: int,
+        diller: str | None = Query(
+            None,
+            max_length=60,
+            description="Virgülle ayrılmış biçimler: arapca, okunus, turkce, ingilizce. Boşsa hepsi.",
+        ),
+        ana: str | None = Query(
+            None, max_length=20, description="En üstte ve büyük gösterilecek biçim. Boşsa seçilen ilk biçim."
+        ),
+    ) -> Response:
         ayet = depo.ayet(bolum_no, ayet_no)
         bolum = depo.bolum(bolum_no)
-        return Response(content=ayet_karti_svg(ayet, bolum), media_type="image/svg+xml")
+        secim = diller.split(",") if diller is not None else None
+        try:
+            svg = ayet_karti_svg(ayet, bolum, diller=secim, ana=ana)
+        except ValueError as hata:
+            raise HTTPException(status_code=422, detail=str(hata)) from hata
+        return Response(content=svg, media_type="image/svg+xml")
 
     @app.get("/gunun-ayeti", response_model=Ayet, tags=["ayetler"])
     def gunun_ayeti() -> Ayet:

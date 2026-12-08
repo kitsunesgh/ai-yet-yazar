@@ -66,6 +66,68 @@ def test_ayet_karti_xml_kacisi_yapar(tmp_path) -> None:
     ET.fromstring(yanit.text)  # Geçersiz XML olsaydı ParseError fırlatırdı
 
 
+def _onayli_ayet(istemci: TestClient) -> None:
+    assert istemci.post("/bolumler", json={"tema": "zaman"}).status_code == 201
+    ayet_id = istemci.post("/bolumler/1/ayetler", json={"konu": "sabır", "adet": 1}).json()["uretilen"][0]["id"]
+    assert istemci.post(f"/taslaklar/{ayet_id}/onayla").status_code == 200
+
+
+def _metin_siniflari(svg: str) -> dict[str, str]:
+    """Kart metnini CSS sınıfına göre toplar."""
+    ns = "{http://www.w3.org/2000/svg}"
+    siniflar: dict[str, str] = {}
+    for el in ET.fromstring(svg).iter(f"{ns}text"):
+        siniflar[el.get("class", "")] = siniflar.get(el.get("class", ""), "") + " " + (el.text or "")
+    return siniflar
+
+
+def test_ayet_karti_dil_secimi(istemci: TestClient) -> None:
+    _onayli_ayet(istemci)
+    yanit = istemci.get("/ayetler/1/1/kart.svg", params={"diller": "turkce,ingilizce"})
+    assert yanit.status_code == 200
+    assert "Işık gölgeye yolunu sormaz." in yanit.text
+    assert "Light does not ask the shadow" in yanit.text
+    assert "النُّورُ" not in yanit.text
+    assert "en-nûru" not in yanit.text
+
+
+def test_ayet_karti_ana_dil_buyuk_ve_ustte(istemci: TestClient) -> None:
+    _onayli_ayet(istemci)
+    yanit = istemci.get("/ayetler/1/1/kart.svg", params={"ana": "ingilizce"})
+    assert yanit.status_code == 200
+    siniflar = _metin_siniflari(yanit.text)
+    assert "Light does not ask" in siniflar["ana-metin"]
+    assert "Işık gölgeye" in siniflar["turkce"]
+    # Ana dil, diğer bütün biçimlerden önce gelir.
+    assert yanit.text.index("Light does not ask") < yanit.text.index("النُّورُ")
+
+    # Varsayılan: Arapça ana dil, okunuş hemen altında.
+    varsayilan = _metin_siniflari(istemci.get("/ayetler/1/1/kart.svg").text)
+    assert "النُّورُ" in varsayilan["ana-arapca"]
+    assert "en-nûru" in varsayilan["okunus"]
+
+
+def test_ayet_karti_secilmeyen_ana_dil_ilk_secilene_duser(istemci: TestClient) -> None:
+    _onayli_ayet(istemci)
+    yanit = istemci.get("/ayetler/1/1/kart.svg", params={"diller": "okunus,turkce", "ana": "arapca"})
+    assert yanit.status_code == 200
+    assert "en-nûru" in _metin_siniflari(yanit.text)["ana-okunus"]
+
+
+def test_ayet_karti_gecersiz_dil_422(istemci: TestClient) -> None:
+    _onayli_ayet(istemci)
+    assert istemci.get("/ayetler/1/1/kart.svg", params={"diller": "latince"}).status_code == 422
+    assert istemci.get("/ayetler/1/1/kart.svg", params={"diller": ""}).status_code == 422
+    assert istemci.get("/ayetler/1/1/kart.svg", params={"ana": "latince"}).status_code == 422
+
+
+def test_ana_sayfa_kart_dil_secicisi(istemci: TestClient) -> None:
+    metin = istemci.get("/").text
+    assert 'id="kart-diller"' in metin
+    assert 'id="kart-ana"' in metin
+    assert "whus_kart_ayar" in metin
+
+
 def test_olmayan_ayet_karti_404(istemci: TestClient) -> None:
     assert istemci.get("/ayetler/9/9/kart.svg").status_code == 404
 

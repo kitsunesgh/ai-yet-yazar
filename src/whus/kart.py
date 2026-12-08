@@ -98,53 +98,107 @@ def _blok(
     return elemanlar, y - satir_yuksekligi
 
 
-def ayet_karti_svg(ayet: Ayet, bolum: Bolum) -> str:
-    """Bir ayeti dört biçimiyle birlikte atölye temalı SVG kartına dönüştürür."""
-    ref_metni = ayet.ref or f"Whus {ayet.bolum_no}:{ayet.ayet_no or '?'}"
-    ref = html.escape(ref_metni)
-    bolum_adi = html.escape(_kisalt(f"{bolum.ad.turkce} · {bolum.ad.ingilizce}", 15, METIN_GENISLIGI))
-    konu = html.escape(_kisalt(ayet.konu or "", 13, METIN_GENISLIGI - 40)) if ayet.konu else ""
+DILLER: tuple[str, ...] = ("arapca", "okunus", "turkce", "ingilizce")
 
-    ogeler: list[str] = []
-    y = 196.0  # başlık bölümünün altı
+# (yazı boyutu, satır yüksekliği, en fazla satır, CSS sınıfı)
+_ANA_STIL = {
+    "arapca": (36, 60, 5, "ana-arapca"),
+    "okunus": (24, 36, 5, "ana-okunus"),
+    "turkce": (29, 42, 6, "ana-metin"),
+    "ingilizce": (28, 41, 6, "ana-metin"),
+}
+_IKINCIL_STIL = {
+    "arapca": (27, 46, 4, "arapca"),
+    "okunus": (17, 27, 3, "okunus"),
+    "turkce": (22, 33, 5, "turkce"),
+    "ingilizce": (18, 28, 4, "ingilizce"),
+}
 
-    arapca = _satirlara_bol(ayet.arapca, 34, maks_satir=4)
-    if arapca:
-        y += 34
-        parca, y = _blok(arapca, y, 58, "arapca", ' direction="rtl"')
-        ogeler += parca
-        y += 30
 
-    okunus = _satirlara_bol(ayet.okunus, 17, maks_satir=3)
-    if okunus:
-        y += 17
-        parca, y = _blok(okunus, y, 27, "okunus")
-        ogeler += parca
-        y += 30
+def kart_dillerini_coz(diller: list[str] | None, ana: str | None) -> tuple[list[str], str]:
+    """Seçilen dilleri sabit sıraya koyar ve ana dili belirler.
 
-    # Pirinç ayraç
-    ogeler.append(
+    Bilinmeyen dil ya da boş seçim ``ValueError`` verir. Ana dil seçimde yoksa
+    seçilen ilk dil ana dil olur.
+    """
+    if diller is None:
+        secilen = list(DILLER)
+    else:
+        temiz = [d.strip().lower() for d in diller if d.strip()]
+        bilinmeyen = [d for d in temiz if d not in DILLER]
+        if bilinmeyen:
+            raise ValueError(f"Bilinmeyen dil: {', '.join(bilinmeyen)}")
+        secilen = [d for d in DILLER if d in temiz]
+        if not secilen:
+            raise ValueError("En az bir dil seçilmeli.")
+    if ana is not None:
+        ana = ana.strip().lower()
+        if ana not in DILLER:
+            raise ValueError(f"Bilinmeyen ana dil: {ana}")
+    if ana not in secilen:
+        ana = secilen[0]
+    return secilen, ana
+
+
+def _ayrac(y: float) -> str:
+    return (
         f'<g transform="translate({ORTA} {y:.0f})">'
         '<line x1="-90" y1="0" x2="-14" y2="0" class="cizgi"/>'
         '<rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" class="elmas"/>'
         '<line x1="14" y1="0" x2="90" y2="0" class="cizgi"/></g>'
     )
-    y += 26
 
-    turkce = _satirlara_bol(ayet.turkce, 25, maks_satir=5)
-    if turkce:
-        y += 25
-        parca, y = _blok(turkce, y, 37, "turkce")
-        ogeler += parca
-        y += 26
 
-    ingilizce = _satirlara_bol(ayet.ingilizce, 18, maks_satir=4)
-    if ingilizce:
-        y += 18
-        parca, y = _blok(ingilizce, y, 28, "ingilizce")
-        ogeler += parca
+def ayet_karti_svg(
+    ayet: Ayet,
+    bolum: Bolum,
+    diller: list[str] | None = None,
+    ana: str | None = None,
+) -> str:
+    """Bir ayeti atölye temalı SVG kartına dönüştürür.
 
-    alt_baslangic = y + 54
+    ``diller`` karta girecek biçimleri (arapca, okunus, turkce, ingilizce), ``ana``
+    en büyük ve en üstte gösterilecek olanı seçer. Okunuş, Arapça ana dilken onun
+    hemen altında durur.
+    """
+    secilen, ana = kart_dillerini_coz(diller, ana)
+    ref_metni = ayet.ref or f"Whus {ayet.bolum_no}:{ayet.ayet_no or '?'}"
+    ref = html.escape(ref_metni)
+    bolum_adi = html.escape(_kisalt(f"{bolum.ad.turkce} · {bolum.ad.ingilizce}", 15, METIN_GENISLIGI))
+    konu = html.escape(_kisalt(ayet.konu or "", 13, METIN_GENISLIGI - 40)) if ayet.konu else ""
+
+    # Ana grup: ana dil (Arapçaysa okunuşu da yanına alır); kalanlar ayraçtan sonra.
+    ana_grup = [(ana, _ANA_STIL[ana])]
+    if ana == "arapca" and "okunus" in secilen:
+        ana_grup.append(("okunus", _IKINCIL_STIL["okunus"]))
+    kullanilan = {d for d, _ in ana_grup}
+    ikinci_grup = [(d, _IKINCIL_STIL[d]) for d in secilen if d not in kullanilan]
+
+    ogeler: list[str] = []
+    y = 196.0  # başlık bölümünün altı
+
+    def yerlestir(grup: list[tuple[str, tuple[int, int, int, str]]], y: float) -> float:
+        for i, (dil, (boyut, satir_yuk, maks, sinif)) in enumerate(grup):
+            satirlar = _satirlara_bol(getattr(ayet, dil) or "", boyut, maks_satir=maks)
+            if not satirlar:
+                continue
+            if i:
+                y += 24
+            y += boyut
+            ek = ' direction="rtl"' if dil == "arapca" else ""
+            parca, y = _blok(satirlar, y, satir_yuk, sinif, ek)
+            ogeler.extend(parca)
+            y += satir_yuk - boyut  # son satırın alt payı
+        return y
+
+    y = yerlestir(ana_grup, y + 12)
+    if ikinci_grup:
+        y += 30
+        ogeler.append(_ayrac(y))
+        y += 30
+        y = yerlestir(ikinci_grup, y)
+
+    alt_baslangic = y + 46
     yukseklik = int(max(620, alt_baslangic + 92))
     alt_cizgi = yukseklik - 92
     alt_y = yukseklik - 56
@@ -174,9 +228,12 @@ def ayet_karti_svg(ayet: Ayet, bolum: Bolum) -> str:
       .ref {{ font: 600 30px {SERIF}; fill: #e2bd73; letter-spacing: 0.04em; }}
       .ust {{ font: 600 13px {SANS}; fill: #c99d4c; letter-spacing: 0.32em; }}
       .bolum {{ font: italic 400 16px {SERIF}; fill: #9a8f7e; }}
-      .arapca {{ font: 400 34px {ARAPCA_FONT}; fill: #f1e9da; }}
+      .ana-arapca {{ font: 400 36px {ARAPCA_FONT}; fill: #f3ebdc; }}
+      .ana-okunus {{ font: italic 400 24px {SERIF}; fill: #ece2cf; }}
+      .ana-metin {{ font: 400 29px {SERIF}; fill: #f5efe4; }}
+      .arapca {{ font: 400 27px {ARAPCA_FONT}; fill: #ddd3c2; }}
       .okunus {{ font: italic 400 17px {SERIF}; fill: #b5a993; }}
-      .turkce {{ font: 400 25px {SERIF}; fill: #f3ede2; }}
+      .turkce {{ font: 400 22px {SERIF}; fill: #e6dfd2; }}
       .ingilizce {{ font: 400 18px {SERIF}; fill: #988e7f; }}
       .imza {{ font: 600 12px {SANS}; fill: #8b8172; letter-spacing: 0.34em; }}
       .konu {{ font: italic 400 13px {SERIF}; fill: #6f675b; }}
