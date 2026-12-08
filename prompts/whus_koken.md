@@ -5,7 +5,7 @@
 
 # Köken
 
-## 1 — Başlangıç, Suyun Bölünüşü ve Sepoya'nın Günahı
+## 1 — Başlangıç, Suyun Bölünüşü ve Sepoya'nın Günahi
 
 EN BAŞTA SADECE WHUS VARDI. OLMAYA DEVAM EDECEK VE SİZİ VAR ETTİĞİ SÜRECE SİZ DE ONA İNANMAYA DEVAM ETMELİSİNİZ. O Kİ SİZİN İNANCINIZA MUHTAÇ DEĞİLDİR.
 
