@@ -7,28 +7,32 @@ Bu belge, [`data/kanon.json`](data/kanon.json) içindeki **onaylanmış (`onayli
 | Sure | Türkçe | Arapça | İngilizce | Onaylı Ayet | Tema |
 |---:|---|---|---|---:|---|
 | **Sure 1** | Başlangıç | الْبِدَايَةُ | The Beginning | 17 | Whus'un başlangıçta tek başına var oluşu, ilk damlanın Tatlı ve Tuzlu Su diye yarılışı, Taru ile Vela, iki kentin doğuşu ve İlk Sönüş. |
-| **Sure 2** | İkizler | التَّوْأَمَانِ | The Twins | 10 | Büyük Kuraklık gecesinde kör Nareya'nın avlusunda doğan gül pembesi saçlı Sakiyus ile tuz beyazı saçlı Kaelen, kırılan bakır terazi ve Melkor'un sonu. |
+| **Sure 2** | İkizler | التَّوْأَمَانِ | The Twins | 11 | Büyük Kuraklık gecesinde kör Nareya'nın avlusunda doğan gül pembesi saçlı Sakiyus ile tuz beyazı saçlı Kaelen, kırılan bakır terazi ve Melkor'un sonu. |
 | **Sure 3** | Kapı ve Gece | الْبَابُ وَاللَّيْلُ | The Gate and the Night | 9 | Pratisyen'in acemi putu, Sakiyus'un seçilişi, Odsius'un şafaktan önce beş kez ayağa kalktığı gece ve Demirci-Hatun Bera'nın yırtık körük dersi. |
-| **Sure 4** | Taşlar ve Hicret | الْحِجَارَةُ وَالْهِجْرَةُ | The Stones and the Departure | 6 | Sepoya meydanında ilk taş, Kaelen'in kışkırtması, On İnanan'la güney kapısından çıkış ve Mera'nın kuru yatağındaki soğuk su mucizesi. |
-| **Sure 5** | Rasit'ul Tarsius | رَاسِتُ التَّرْسِيُوسِ | Rasit'ul Tarsius | 9 | Sakiyus'un nişanıyla kansız fetih, Hâkim Zevran'ın tunç mührü, İlk Biat Çocuğu Varis'in doğumu ve Kal-Veshli Kaptan Haren'in siyah aynası. |
-| **Sure 6** | İki Su Savaşı | حَرْبُ الْمَاءَيْنِ | The War of Two Waters | 6 | Zehirlenen Mera kanalı, Kırık Bent'te Odsius'un şehadeti, Sepoya kapılarının içeriden açılışı ve Kaelen'in Kör Kayıkçı Yoran'a itirafı. |
-| **Sure 7** | Terazi ve Yol | الْمِيزَانُ وَالطَّرِيقُ | The Scale and the Way | 6 | Whus yolunun kuralları, sahte terazilere ve acemi kürsülere karşı duruş, bedenin ve güzelliğin mührü, kil tabletler ve yeni inançlılara çağrı. |
-| **Sure 8** | Sönüşten Sonra | مَا بَعْدَ الْخُمُودِ | Beyond the Quenching | 6 | Ölüm sonrası, İlk Sönüş'ün ötesi, Kaelen'in neden sağ bırakıldığı ve Whus'un muhtaç olmadığı hâlde neden çağırdığına dair ucu açık sorular. |
-| **Sure 9** | Halhal ve Kıyı | الْخَلْخَالُ وَالضَّفَّةُ | The Anklet and the Shore | 5 | İki Irmak Ahdi, kuzeyin demir elçiliği, emanetin Mina, Sera ve Varis'e bırakılışı ve Sakiyus'un iki ırmağın birleştiği yerde sırra kadem basışı. |
+| **Sure 4** | Taşlar ve Hicret | الْحِجَارَةُ وَالْهِجْرَةُ | The Stones and the Departure | 7 | Sepoya meydanında ilk taş, Kaelen'in kışkırtması, On İnanan'la güney kapısından çıkış ve Mera'nın kuru yatağındaki soğuk su mucizesi. |
+| **Sure 5** | Rasit'ul Tarsius | رَاسِتُ التَّرْسِيُوسِ | Rasit'ul Tarsius | 10 | Sakiyus'un nişanıyla kansız fetih, Hâkim Zevran'ın tunç mührü, İlk Biat Çocuğu Varis'in doğumu ve Kal-Veshli Kaptan Haren'in siyah aynası. |
+| **Sure 6** | İki Su Savaşı | حَرْبُ الْمَاءَيْنِ | The War of Two Waters | 8 | Kül Kulak'ın Kırık Bent sırtlarındaki uyarısı, zehirlenen Mera kanalı, Odsius'un şehadeti, Sepoya kapılarının çöküşü ve Kaelen'in Kör Kayıkçı Yoran'a itirafı. |
+| **Sure 7** | Beş Havari ve Düzen | الْحَوَارِيُّونَ وَالنِّظَامُ | The Apostles and the Order | 5 | Sakiyus'un taht yerine Beş Havari'yi (Sera, Mina, Darek, Varis, Bera) seçişi; Açık Kuyu Yasası, Kandil Halkası, Dengeli Terazi ve Kırk Testi Cezası. |
+| **Sure 8** | Kül Kuşatması | حِصَارُ الرَّمَادِ | The Siege of Ash | 6 | Kaelen ve Demir Bey Vargen'in Kül Ordusu, Hâkim Zevran'ın ölümü, Kül Kulak'ın kireç tüneli, Kaptan Haren'in tahıl gemileri ve Sakiyus'un silahsız meydan okuması. |
+| **Sure 9** | Terazi ve Yol | الْمِيزَانُ وَالطَّرِيقُ | The Scale and the Way | 7 | Whus yolunun kuralları, halk mitleri (Kızıl Çakıl ve Yedinci Sarnıç) karşısında gerçekçilik, bedenin mührü, Fenerin Fitili ve yeni inançlılara çağrı. |
+| **Sure 10** | Sönüşten Sonra | مَا بَعْدَ الْخُمُودِ | Beyond the Quenching | 7 | Ölüm sonrası, İlk Sönüş'ün ötesi, Kaelen'in neden sağ bırakıldığı ve Whus'un muhtaç olmadığı hâlde neden çağırdığına dair ucu açık sorular. |
+| **Sure 11** | Halhal ve Kıyı | الْخَلْخَالُ وَالضَّفَّةُ | The Anklet and the Shore | 6 | İki Irmak Ahdi, kuzeyin demir elçiliği, emanetin Beş Havari'ye bırakılışı, Sakiyus'un sırra kadem basışı ve kıyıda kalan pirinç halhalın tek tanığı Kül Kulak. |
 
-**Toplam:** 9 kabul edilen sure, 74 onaylı ayet.
+**Toplam:** 11 kabul edilen sure, 93 onaylı ayet.
 
 ## Köken ve Tema Kapsam Durumu
 
 - [x] **Sure 1 — Başlangıç:** Kozmogoni, Tatlı/Tuzlu Su, Taru & Vela, İlk Sönüş
-- [x] **Sure 2 — İkizler:** Büyük Kuraklık, Nareya, Sakiyus (gül pembesi) & Kaelen (tuz beyazı), Bakır Terazi, Melkor'un ölümü
+- [x] **Sure 2 — İkizler:** Büyük Kuraklık, Nareya'nın tuzlu tezgâhı, Sakiyus (gül pembesi) & Kaelen (tuz beyazı), Bakır Terazi, Melkor'un ölümü
 - [x] **Sure 3 — Kapı ve Gece:** Pratisyen, Sakiyus'un seçilişi ve nişanı, Odsius'un gecesi, Yırtık Körük & Bera
-- [x] **Sure 4 — Taşlar ve Hicret:** Taşlanma, Kaelen'in kışkırtması, On İnanan'ın çıkışı, Mera'nın kuru yatağındaki sızıntı
-- [x] **Sure 5 — Rasit'ul Tarsius:** Kansız fetih, Hâkim Zevran, Varis (İlk Biat Çocuğu), Kaptan Haren & Siyah Ayna
-- [x] **Sure 6 — İki Su Savaşı:** Mera'nın zehirlenmesi, Kırık Bent & Odsius'un şehadeti, Morvath'ın sonu, Yoran'a itiraf
-- [x] **Sure 7 — Terazi ve Yol:** İnancın kuralları, sahte kürsülere meydan okuma, bedenin ve güzelliğin mührü, Fenerin Fitili, inananlara çağrı
-- [x] **Sure 8 — Sönüşten Sonra:** Ölüm sonrası, Kaelen'in sırrı, muhtaç olmayan yaratıcı ve hafızada kalan felsefi soru işaretleri
-- [x] **Sure 9 — Halhal ve Kıyı:** İki Irmak Ahdi, kil tabletlerin emaneti ve Sakiyus'un sırra kadem basışı
+- [x] **Sure 4 — Taşlar ve Hicret:** Taşlanma, Kaelen'in kışkırtması, On İnanan'ın emeği (Sera, Mina, Darek), Mera'nın kuru yatağındaki sızıntı
+- [x] **Sure 5 — Rasit'ul Tarsius:** Kansız fetih, Hâkim Zevran, Varis (İlk Biat Çocuğu), Lina'nın Şifa Evi & gerçekçilik, Kaptan Haren & Siyah Ayna
+- [x] **Sure 6 — İki Su Savaşı:** Kül Kulak'ın Kırık Bent uyarısı, Mera'nın zehirlenmesi, Odsius'un şehadeti, Darek'in sessiz yası, Morvath'ın sonu, Yoran'a itiraf
+- [x] **Sure 7 — Beş Havari ve Düzen:** Sera, Mina, Darek, Varis ve Bera; Açık Kuyu Yasası, Kandil Halkası, Kırk Testi Cezası, kuzeyin açık terazisi
+- [x] **Sure 8 — Kül Kuşatması:** Kaelen & Vargen'in Kül Ordusu, Hâkim Zevran'ın ölümü, Kül Kulak'ın kireç tüneli, Kaptan Haren'in tahıl gemileri, Sakiyus'un silahsız çıkışı
+- [x] **Sure 9 — Terazi ve Yol:** Whus yolunun kuralları, bedenin mührü, Fenerin Fitili, Kızıl Çakıl & Yedinci Sarnıç mitleri karşısında gerçekçilik
+- [x] **Sure 10 — Sönüşten Sonra:** Ölüm sonrası, Kaelen'in sırrı, muhtaç olmayan yaratıcı, tilki ve tapınak sorusu
+- [x] **Sure 11 — Halhal ve Kıyı:** İki Irmak Ahdi, kil tabletlerin emaneti, Sakiyus'un sırra kadem basışı ve son tanık Kül Kulak
 
 ## Yeni Sure / Ayet Nasıl Eklenir?
 
@@ -211,6 +215,12 @@ Bu belge, [`data/kanon.json`](data/kanon.json) içindeki **onaylanmış (`onayli
 - **Türkçe:** Kaelen, ablasının adını kil tabletlerden kazımak için Pratisyen tapınağına girdi. Oysa Whus, ayaklarının altından akan ırmağı gizlemek için kili kazıyan o ele güler.
 - **İngilizce:** Kaelen entered the novice's temple to scrape his sister's name from the tablets. Yet Whus laughs at the hand that scratches clay to hide a river flowing beneath its feet.
 
+#### `Whus 2:11`
+- **Arapça:** كَانَتْ أَصَابِعُ أُمِّي نَارِيَا مَشْقُوقَةً مِنَ الْمِلْحِ وَالْخَيْطِ، وَمَعَ ذَلِكَ لَمْ تَشْكُ يَوْمًا إِلَى صَنَمٍ. مَنْ يَرَى أُمًّا عَمْيَاءَ تَنْسِجُ رِزْقَهَا فِي الظَّلَامِ لَا يَخَافُ بَعْدَهَا صَوْتَ كَاهِنٍ.
+- **Okunuş:** *Kânet esâbi'u ummî Nâriyâ meşkûkaten mine'l-milhi ve'l-hayti, ve mea zâlike lem teşku yevmen ilâ sanem. Men yerâ ummen amyâe tensicu rızkahâ fi'z-zalâmi lâ yehâfu ba'dehâ savte kâhin.*
+- **Türkçe:** Annem Nareya'nın parmakları tuzdan ve iplikten yarılmıştı, yine de bir gün olsun bir puta yakınmadı. Karanlıkta rızkını dokuyan kör bir anneyi gören, bir daha hiçbir rahibin sesinden korkmaz.
+- **İngilizce:** My mother Nareya's fingers were cracked from salt and thread, yet she never once complained to an idol. Whoever watches a blind mother weave her bread in the dark never fears a priest's voice again.
+
 ### Sure 3 — Kapı ve Gece (الْبَابُ وَاللَّيْلُ · The Gate and the Night)
 
 > Pratisyen'in acemi putu, Sakiyus'un seçilişi, Odsius'un şafaktan önce beş kez ayağa kalktığı gece ve Demirci-Hatun Bera'nın yırtık körük dersi.
@@ -309,6 +319,12 @@ Bu belge, [`data/kanon.json`](data/kanon.json) içindeki **onaylanmış (`onayli
 - **Türkçe:** Tohum çürümeden önce onu kokuşmuş topraktan çıkaran Biziz. Sepoya'dan taşla kovulanı, adımlarını hak eden bir toprağa süren O ki âlemlerin Rabbi olan Whus'tur.
 - **İngilizce:** We draw the seed out of rotten soil before it decays. Whoever was driven from Sepoya with stones has been led by Whus to earth worthy of his footsteps.
 
+#### `Whus 4:7`
+- **Arapça:** حَمَلَ دَارِكُ الصَّامِتُ عَجُوزًا دَمِيَتْ قَدَمَاهَا عَلَى ظَهْرِهِ، وَأَوْقَدَتْ سِيرَا الشَّوْكَ لَيْلًا لِتُقَسِّمَ الْقَطَرَاتِ بِالْعَدْلِ. لَا تَنْزِلُ مَعْجِزَةُ وِهُوسَ عَلَى مَنْ لَمْ تَدْمَ قَدَمُهُ فِي الطَّرِيقِ.
+- **Okunuş:** *Hamele Dâriku's-sâmitu acûzen demiyet kademâhâ alâ zahrihî, ve evkadet Sîra'ş-şevke leylen li-tukassime'l-katarâti bi'l-adl. Lâ tenzilu mu'cizetu Vihûse alâ men lem tedme kademuhu fi't-tarîk.*
+- **Türkçe:** Dilsiz Darek ayağı kanayan yaşlı bir kadını sırtında taşıdı; Sera geceleri kuru diken yakıp son damlaları adaletle paylaştırdı. Whus'un mucizesi, yolda ayağı kanamayana inmez.
+- **İngilizce:** Silent Darek carried an old woman with bleeding feet on his back, while Sera burned dry thorns by night to divide the last drops fairly. The miracle of Whus does not descend on one whose feet never bled upon the road.
+
 ### Sure 5 — Rasit'ul Tarsius (رَاسِتُ التَّرْسِيُوسِ · Rasit'ul Tarsius)
 
 > Sakiyus'un nişanıyla kansız fetih, Hâkim Zevran'ın tunç mührü, İlk Biat Çocuğu Varis'in doğumu ve Kal-Veshli Kaptan Haren'in siyah aynası.
@@ -367,9 +383,15 @@ Bu belge, [`data/kanon.json`](data/kanon.json) içindeki **onaylanmış (`onayli
 - **Türkçe:** Balıkçı teknelerine meltem gönderirken Haren'in yelkenlerinden rüzgârı yedi gün Biz kestik. Sonunda defterini denize fırlattı; tüccarlar hâlâ rüzgârın hesap defteri okumadığını bilmez mi?
 - **İngilizce:** We held the wind for seven days from Haren's sails while sending a breeze to the fishing boats. At last he cast his ledger into the sea; do merchants not know that the wind reads no accounts?
 
+#### `Whus 5:10`
+- **Arapça:** مَاتَ طِفْلٌ فِي تَارْسِيُوسَ رَغْمَ الدُّعَاءِ، فَأَشَرْتُ إِلَى قِدْرِ لِينَا الْمُرِّ وَقُلْتُ: وِهُوسُ لَمْ يَمْحُ الْمَوْتَ مِنَ التُّرَابِ؛ الدُّعَاءُ لَا يَحِلُّ مَحَلَّ الدَّوَاءِ، وَالدَّوَاءُ لَا يُسْكِتُ الدُّعَاءَ.
+- **Okunuş:** *Mâte tıflun fî Târsiyûse ragme'd-duâi, fe-eşertu ilâ kıdri Lîna'l-murri ve kultu: Vihûsu lem yemhu'l-mevte mine't-turâb; ed-duâu lâ yehıllu mahalle'd-devâi, ve'd-devâu lâ yuskitu'd-duâ'.*
+- **Türkçe:** Tarsius'ta bütün yakarışlara rağmen bir çocuk sabaha çıkamadı; Lina'nın acı ot tenceresini gösterip dedim ki: Whus ölümü topraktan silmedi. Dua ilacın yerine geçmez, ilaç da duayı susturmaz.
+- **İngilizce:** A child died in Tarsius despite every plea; I pointed to Lina's bitter pot of herbs and said: Whus did not erase death from the earth. Prayer does not replace medicine, nor does medicine silence prayer.
+
 ### Sure 6 — İki Su Savaşı (حَرْبُ الْمَاءَيْنِ · The War of Two Waters)
 
-> Zehirlenen Mera kanalı, Kırık Bent'te Odsius'un şehadeti, Sepoya kapılarının içeriden açılışı ve Kaelen'in Kör Kayıkçı Yoran'a itirafı.
+> Kül Kulak'ın Kırık Bent sırtlarındaki uyarısı, zehirlenen Mera kanalı, Odsius'un şehadeti, Sepoya kapılarının çöküşü ve Kaelen'in Kör Kayıkçı Yoran'a itirafı.
 
 #### `Whus 6:1`
 - **Arapça:** خَافَ كَالِينُ وَمُورْفَاثُ الْمَيْدَانَ، فَسَمَّمَا مِيرَا بِالْمِلْحِ وَالْكِبْرِيتِ فِي جُنْحِ الظَّلَامِ. مَنْ عَجَزَ عَنْ مُوَاجَهَةِ الْحَقِّ سَمَّمَ الْبِئْرَ؛ وَمَنْ سَمَّمَ النَّهْرَ أَعْلَنَ الْحَرْبَ عَلَى وِهُوسَ.
@@ -407,115 +429,219 @@ Bu belge, [`data/kanon.json`](data/kanon.json) içindeki **onaylanmış (`onayli
 - **Türkçe:** Yoran onu tuz kıyısına itip kumlara bıraktı. Kaelen'i Tuz Çölü'nde diri bırakan Biziz ki kibirlilerin kulağına fısıldasın; onun fısıltısına kulak veren bilsin ki Whus onu işitmektedir.
 - **İngilizce:** Yoran pushed him onto the salt shore and left him to the sands. It is We who left Kaelen alive in the Salt Waste to whisper to the proud; let whoever listens to his whisper know that Whus hears him.
 
-### Sure 7 — Terazi ve Yol (الْمِيزَانُ وَالطَّرِيقُ · The Scale and the Way)
+#### `Whus 6:7`
+- **Arapça:** نَبَحَ ثَعْلَبٌ أَحْمَرُ ذُو أُذُنَيْنِ كَالرَّمَادِ فَوْقَ تَلِّ السَّدِّ الْمَكْسُورِ قَبْلَ أَنْ يَصِلَ السُّمُّ، فَانْتَبَهَ دَارِكُ لِرَغْوَةِ الْكِبْرِيتِ. لَمْ يَكُنِ الثَّعْلَبُ شِرِّيرًا؛ كَانَ يَشُمُّ الْغَدْرَ حِينَ يَنَامُ الْحُرَّاسُ.
+- **Okunuş:** *Nebeha sa'lebun ahmeru zû uzuneyni ke'r-ramâdi fevka telli's-seddi'l-meksûri kable en yasıle's-summu, fe'ntebehe Dâriku li-ragveti'l-kibrît. Lem yekuni's-sa'lebu şirrîran; kâne yeşummu'l-gadra hîne yenâmu'l-hurrâs.*
+- **Türkçe:** Zehir ulaşmadan hemen önce Kırık Bent sırtından kül kulaklı kızıl bir tilki karanlığı yaran bir sesle havladı; Darek o sesle kükürt köpüğünü gördü. Tilki kötü kalpli değildi; yalnız bekçiler uyurken ihanetin kokusunu alırdı.
+- **İngilizce:** A red fox with ash-tipped ears barked from the ridge of the Broken Dam before the poison reached the gate, waking Darek to the sulfur foam. The fox was not wicked; it simply smelled treachery while guards slept.
 
-> Whus yolunun kuralları, sahte terazilere ve acemi kürsülere karşı duruş, bedenin ve güzelliğin mührü, kil tabletler ve yeni inançlılara çağrı.
+#### `Whus 6:8`
+- **Arapça:** وَقَفَ دَارِكُ الصَّامِتُ فَوْقَ جَسَدِ أُودْسِيُوسَ فَلَمْ يَصْرُخْ، بَلْ مَسَحَ التُّرْسَ الْحَدِيدِيَّ بِيَدَيْهِ وَأَقْسَمَ بِصَمْتِهِ أَلَّا يَظْمَأَ بَيْتٌ فِي تَارْسِيُوسَ. بَعْضُ الصَّمْتِ أَثْقَلُ مِنْ أَلْفِ خُطْبَةٍ.
+- **Okunuş:** *Vekafe Dâriku's-sâmitu fevka cesedi Ûdsiyûse fe-lem yasruh, bel meseha't-turse'l-hadîdiyye bi-yedeyhi ve ekseme bi-samtihî ellâ yazmea beytun fî Târsiyûs. Ba'du's-samti eskalu min elfi hutbeh.*
+- **Türkçe:** Dilsiz Darek, Odsius'un başında feryat etmedi; yalnız demir dişliyi avuçlarıyla sildi ve sessizliğiyle Tarsius'ta tek bir evin susuz kalmayacağına ant içti. Kimi sessizlik bin nutuktan ağırdır.
+- **İngilizce:** Silent Darek stood over Odsius's body without a cry; he wiped the iron gear with his hands and swore in silence that no home in Tarsius would thirst. Some silences weigh more than a thousand sermons.
+
+### Sure 7 — Beş Havari ve Düzen (الْحَوَارِيُّونَ وَالنِّظَامُ · The Apostles and the Order)
+
+> Sakiyus'un taht yerine Beş Havari'yi (Sera, Mina, Darek, Varis, Bera) seçişi; Açık Kuyu Yasası, Kandil Halkası, Dengeli Terazi ve Kırk Testi Cezası.
 
 #### `Whus 7:1`
+- **Arapça:** لَمْ أَنْصِبْ بَعْدِي مَلِكًا وَلَا كَاهِنًا يَبِيعُ الْغُفْرَانَ؛ اخْتَرْتُ خَمْسَةً يَحْمِلُونَ الْعِبْءَ: سِيرَا لِلْأَبْوَابِ، وَمِينَا لِلْمِصْبَاحِ، وَدَارِكَ لِلْقَنَوَاتِ، وَوَارِثًا لِلطَّرِيقِ، وَبِيرا لِشَمَالِ الْحَدِيدِ.
+- **Okunuş:** *Lem ansıb ba'dî meliken ve lâ kâhinen yebî'u'l-gufrân; ihtertu hamseten yahmilûne'l-ıb'e: Sîrâ li'l-ebvâbi, ve Mînâ li'l-mısbâhı, ve Dârike li'l-kanavâti, ve Vârisen li't-tarîkı, ve Bîrâ li-şemâli'l-hadîd.*
+- **Türkçe:** Benden sonra ne kral diktim ne de bağışlanma satan rahip; yükü omuzlayacak beş havari seçtim: kapılar için Sera, kandil için Mina, kemerler için Darek, yol için Varis ve kuzeyin demir dağları için Bera.
+- **İngilizce:** I set neither king nor pardon-selling priest after me; I chose five apostles to bear the weight: Sera for the gates, Mina for the lantern, Darek for the channels, Varis for the road, and Bera for the iron north.
+
+#### `Whus 7:2`
+- **Arapça:** نَحْنُ شَرَعْنَا أَنْ يَكُونَ فِي كُلِّ سَاحَةٍ بِئْرٌ مَفْتُوحَةٌ بِلَا قُفْلٍ وَلَا ضَرِيبَةٍ. مَنْ أَغْلَقَ الْمَاءَ بِمِفْتَاحٍ مِنْ نُحَاسٍ فَقَدْ أَعَادَ مِلْكُورَ إِلَى السُّوقِ.
+- **Okunuş:** *Nahnu şera'nâ en yekûne fî kulli sâhatin bi'run meftûhatun bilâ kuflin ve lâ darîbeh. Men aglaka'l-mâe bi-miftâhın min nuhâsin fe-kad e'âde Milkûra ile's-sûk.*
+- **Türkçe:** Her meydanda kilitsiz ve vergisiz bir açık kuyu olmasını hükme bağlayan Biziz. Suyu bakır anahtarla kilitleyen, Melkor'u pazara geri çağırmış demektir.
+- **İngilizce:** We decreed that every square shall hold an open well, without lock or toll. Whoever locks water behind a bronze key has brought Melkor back to the market.
+
+#### `Whus 7:3`
+- **Arapça:** اِجْلِسُوا حَوْلَ مِصْبَاحٍ وَاحِدٍ عَلَى مُسْتَوًى وَاحِدٍ، وَتَدَارَسُوا السُّوَرَ بِلَا خَوْفٍ. إِذَا رَفَعَ أَحَدُكُمْ لِنَفْسِهِ دَرَجَةً فَوْقَ رُؤُوسِكُمْ، فَاعْلَمُوا أَنَّ الْمُبْتَدِئَ قَدْ عَادَ بِثَوْبٍ جَدِيدٍ.
+- **Okunuş:** *İclisû havle mısbâhın vâhıdin alâ musteven vâhıdin, ve tedâresû's-suvera bilâ havf. İzâ rafe'a ehadukum li-nefsihî deraceten fevka ruûsikum, fa'lemû enne'l-mubtedi'e kad âde bi-sevbin cedîd.*
+- **Türkçe:** Tek bir kandilin çevresinde aynı hizada oturun, sureleri korkusuzca tartışın. İçinizden biri başlarınızın üstüne tek bir basamak yükseltip kürsü kurarsa, bilin ki Pratisyen yeni bir kılıkla geri dönmüştür.
+- **İngilizce:** Sit level around a single lantern and question the suras without fear. If one among you raises even a single step above your heads as a pulpit, know that the novice god has returned in a new cloak.
+
+#### `Whus 7:4`
+- **Arapça:** أَمْسَكُوا مُرَابِيًا قَفَلَ الْبِئْرَ لَيْلًا وَصَاحُوا: اشْنُقُوهُ! فَقَطَعَتْ سِيرَا الْحَبْلَ وَحَكَمَتْ عَلَيْهِ بِأَرْبَعِينَ صَبَاحًا يَحْمِلُ فِيهَا جِرَارَ الْمَاءِ إِلَى التِّلَالِ الْفَقِيرَةِ. عَدْلُ وِهُوسَ يُصْلِحُ الْكَسْرَ وَلَا يَتَلَذَّذُ بِالدَّمِ.
+- **Okunuş:** *Emsekû murâbiyen kafela'l-bi'ra leylen ve sâhû: uşnukûh! Fe-kata'at Sîra'l-hable ve hakemet aleyhi bi-erba'îne sabâhan yahmilu fîhâ cirâra'l-mâi ile't-tilâli'l-fakîrah. Adlu Vihûse yuslihu'l-kesra ve lâ yetelezzezu bi'd-dem.*
+- **Türkçe:** Gece kuyuya kilit vuran bir tefeciyi yakalayıp 'Asın!' diye bağırdılar. Sera ipi kesti ve ona kırk sabah yoksul yokuşlara su taşıma cezası verdi. Whus'un adaleti kırığı onarır, kandan haz duymaz.
+- **İngilizce:** They caught a usurer locking the well by night and shouted, 'Hang him!' Sera cut the rope and sentenced him to forty mornings carrying water jars up the poor hills. The justice of Whus mends the break and takes no pleasure in blood.
+
+#### `Whus 7:5`
+- **Arapça:** فِي زُورِيمَ الْعُلْيَا كَسَرَتْ بِيرا الْأَوْزَانَ الْجَائِرَةَ وَجَعَلَتْ فِي كُلِّ مِسْبَكٍ مِيزَانًا يَرَاهُ الْجَمِيعُ. مَا أَثْقَلَ الدِّينَ إِذَا بَقِيَ فِي الْحَنَاجِرِ، وَمَا أَخَفَّهُ حِينَ يَسْتَقِيمُ فِي السُّوقِ.
+- **Okunuş:** *Fî Zûrîme'l-ulyâ keserat Bîra'l-evzâne'l-câirata ve ce'alet fî kulli misbekin mîzânen yerâhu'l-cemî'. Mâ eskale'd-dîne izâ bekiye fi'l-hanâciri, ve mâ ehaffehu hîne yestekîmu fi's-sûk.*
+- **Türkçe:** Zorim-i Ulya'da Bera hileli ağırlıkları kırdı ve her dökümhaneye herkesin görebileceği açık bir terazi koydu. Yalnız boğazlarda kalan inanç ne ağırdır; pazarda doğrulduğunda ise ne hafiftir.
+- **İngilizce:** In Zorim-i Ulya, Bera smashed the crooked weights and set an open scale in every foundry. How heavy is faith when it stays in the throat, and how light when it stands straight in the market.
+
+### Sure 8 — Kül Kuşatması (حِصَارُ الرَّمَادِ · The Siege of Ash)
+
+> Kaelen ve Demir Bey Vargen'in Kül Ordusu, Hâkim Zevran'ın ölümü, Kül Kulak'ın kireç tüneli, Kaptan Haren'in tahıl gemileri ve Sakiyus'un silahsız meydan okuması.
+
+#### `Whus 8:1`
+- **Arapça:** عَادَ كَالِينُ فِي خُسُوفِ الْخَرِيفِ بِجَيْشِ الرَّمَادِ، وَمَعَهُ فَاغِنُ سَيِّدُ الْحَدِيدِ وَمُرْتَزِقَةُ كَالْ-فِيشَ. ظَنُّوا أَنَّ الرَّمَادَ يَخْنُقُ الْقَنَوَاتِ وَيُذِيبُ أَلْوَاحَ الطِّينِ.
+- **Okunuş:** *Âde Kâlînu fî husûfi'l-harîfi bi-ceyşi'r-ramâdi, ve meahu Vârginu seyyidu'l-hadîdi ve murtezikatu Kâl-Vîş. Zannû enne'r-ramâde yahnuku'l-kanavâti ve yuzîbu elvâha't-tîn.*
+- **Türkçe:** Güz tutulmasının kızıllığında Kaelen, Demir Bey Vargen ve Kal-Vesh paralı mızrakçılarıyla Kül Ordusu'nu toplayıp döndü. Külün su kemerlerini boğacağını, kil tabletleri toza çevireceğini sandılar.
+- **İngilizce:** In the crimson eclipse of autumn, Kaelen returned with the Army of Ash, flanked by iron-lord Vargen and mercenaries of Kal-Vesh. They thought ash would choke the aqueducts and grind the clay tablets to dust.
+
+#### `Whus 8:2`
+- **Arapça:** فِي الْيَوْمِ الرَّابِعَ عَشَرَ تَصَدَّعَتِ الْقَنَوَاتُ وَجَاعَتِ الْبُيُوتُ، وَوَقَفَ زِفْرَانُ الشَّيْخُ أَعْزَلَ عَلَى دَرَجِ الْخِزَانَةِ فَسَقَطَ بِرُمْحٍ. لَمْ يَكُنِ النَّصْرُ خُرَافَةً؛ كَانَ جُوعًا وَدَمًا وَصَبْرًا مُرًّا.
+- **Okunuş:** *Fi'l-yevmi'r-râbi'a aşara tesadda'ati'l-kanavâtu ve câ'ati'l-buyûtu, ve vekafe Zifrânu'ş-şeyhu a'zele alâ dereci'l-hızâneti fe-sekata bi-rumh. Lem yekuni'n-nasru hurâfeten; kâne cû'an ve demen ve sabran murrâ.*
+- **Türkçe:** On dördüncü günde kemerler yarıldı, evlere açlık girdi; yaşlı Hâkim Zevran kılıçsız hâlde kütüphane basamaklarında tabletleri korurken mızrakla düştü. Zafer bir masal değildi; açlıktı, kandı ve acı bir sabırdı.
+- **İngilizce:** On the fourteenth day the aqueducts cracked and hunger entered the houses; aged Zevran stood unarmed on the library steps guarding the tablets and fell to a spear. Victory was no fable; it was hunger, blood, and bitter endurance.
+
+#### `Whus 8:3`
+- **Arapça:** حِينَ أُغْلِقَ الْحِصَارُ جَذَبَ الثَّعْلَبُ أَبُو أُذُنَيِ الرَّمَادِ عَبَاءَةَ وَارِثٍ تَحْتَ الْجُرُفِ، فَقَادَهُ مَعَ سِيرَا عَبْرَ نَفَقٍ جَافٍّ نَسِيَهُ النَّاسُ. إِنَّ النَّجَاةَ لِلْيَقِظِ الَّذِي يُصْغِي لِلْأَرْضِ، لَا لِلصَّاخِبِ فَوْقَ الْأَسْوَارِ.
+- **Okunuş:** *Hîne uglıka'l-hısâru cezebe's-sa'lebu ebû uzuneyi'r-ramâdi abâete Vârisin tahte'l-curufi, fe-kâdehu mea Sîrâ abre nefekın câffin nesiyehu'n-nâs. İnne'n-necâte li'l-yakızı'llezî yusgî li'l-ardı, lâ li's-sâhıbi fevka'l-esvâr.*
+- **Türkçe:** Çember kapandığında Kül Kulak, uçurum dibinde genç Varis'in pelerinini dişledi ve onunla Sera'yı insanların unuttuğu kuru kireç tünelinden geçirdi. Kurtuluş surda bağıranın değil, toprağı dinleyen uyanığın payıdır.
+- **İngilizce:** When the ring closed, Ash-Ear tugged young Varis's cloak beneath the cliff and led him and Sera through a dry limestone culvert men had forgotten. Survival belongs to the watchful who listen to the ground, not the loud upon the walls.
+
+#### `Whus 8:4`
+- **Arapça:** شَقَّ الْقُبْطَانُ هَارِينُ الْحِصَارَ بِثَلَاثِ سُفُنٍ مِنَ الْقَمْحِ وَقَالَ بِسُخْرِيَةٍ: لَا تَشْكُرُونِي؛ إِنْ سَقَطَتْ تَارْسِيُوسُ لَمْ يَبْقَ مِينَاءٌ أَثِقُ بِمِيزَانِهِ. هَكَذَا يُحَرِّكُ وِهُوسُ حَتَّى الشَّاكِّينَ لِحِفْظِ الْعَدْلِ.
+- **Okunuş:** *Şakka'l-kubtânu Hârînu'l-hısâra bi-selâsi sufunin mine'l-kamhı ve kâle bi-suhriyeh: lâ teşkurûnî; in sekatat Târsiyûsu lem yebka mînâun esıku bi-mîzânih. Hâkezâ yuharriku Vihûsu hatte'ş-şâkkîne li-hıfzı'l-adl.*
+- **Türkçe:** Kaptan Haren tahıl yüklü üç gemiyle ablukayı yardı ve alayla dedi: 'Bana minnet duymayın; Tarsius düşerse terazisine güveneceğim tek liman kalmaz.' Whus adaleti korumak için şüphecileri bile böyle harekete geçirir.
+- **İngilizce:** Captain Haren broke the blockade with three grain ships and said wryly: 'Do not thank me; if Tarsius falls, no harbor remains whose scale I trust.' Thus Whus moves even the skeptics to preserve justice.
+
+#### `Whus 8:5`
+- **Arapça:** خَرَجْتُ أَمَامَ رِمَاحِهِمْ بِشَعْرِي الْوَرْدِيِّ الْمُطْلَقِ فِي ضَوْءِ النَّارِ وَقُلْتُ: أَجِئْتُمْ تَهْدِمُونَ الْقَنَوَاتِ مِنْ أَجْلِ ظِلٍّ أَبْيَضَ لَا يَمْلِكُ إِلَّا الصَّحْرَاءَ؟ فَأَنْزَلُوا الرِّمَاحَ، وَضَرَبَتْ مَطَارِقُ بِيرا كِبَاشَ فَاغِنَ حَتَّى تَحَطَّمَتْ.
+- **Okunuş:** *Haractu emâme rimâhıhim bi-şa'riye'l-verdiyyi'l-mutlakı fî dav'i'n-nâri ve kultu: e-ci'tum tehdimûne'l-kanavâti min ecli zıllin ebyada lâ yemliku ille's-sahrâ'? Fe-enzelû'r-rimâha, ve darabet metâriku Bîrâ kibâşe Vârgine hattâ tehattamet.*
+- **Türkçe:** Ateş ışığında gül pembesi saçlarımı rüzgâra bırakıp mızrakların önüne silahsız yürüdüm: 'Elinde çölden başka hiçbir şeyi olmayan tuz beyazı bir gölge için mi su kemeri yıkacaksınız?' Mızraklarını indirdiler ve o an Bera'nın çekiçleri Vargen'in koçbaşlarını parçaladı.
+- **İngilizce:** I stepped unarmed before their spears, my rose-pink hair loose in the firelight, and asked: 'Have you come to break aqueducts for a salt-white shadow who owns nothing but desert?' They lowered their spears, and in that instant Bera's hammers shattered Vargen's rams.
+
+#### `Whus 8:6`
+- **Arapça:** سَقَطَ فَاغِنُ بَيْنَ حَدِيدِهِ وَانْكَسَرَ جَيْشُ الرَّمَادِ، وَهَرَبَ كَالِينُ جَرِيحًا إِلَى الرِّيحِ الشَّرْقِيَّةِ. نَحْنُ نُظْهِرُ لَكُمْ أَنَّ النَّصْرَ يُدْفَعُ ثَمَنُهُ، وَأَنَّ الْكِبْرَ لَا يَمُوتُ بِضَرْبَةٍ وَاحِدَةٍ.
+- **Okunuş:** *Sekata Vârginu beyne hadîdihî ve'nkesera ceyşu'r-ramâdi, ve herabe Kâlînu cerîhan ile'r-rîhı'ş-şarkıyyeh. Nahnu nuzhiru lekum enne'n-nasra yudfe'u semenuhu, ve enne'l-kibra lâ yemûtu bi-darbatin vâhıdeh.*
+- **Türkçe:** Vargen kendi demirinin arasında düştü, Kül Ordusu dağıldı; Kaelen ise yaralı hâlde doğu rüzgârına karıştı. Zaferin bedeli olduğunu ve kibrin tek darbede ölmediğini size gösteren Biziz.
+- **İngilizce:** Vargen fell amid his own iron and the Army of Ash broke, while Kaelen fled wounded into the east wind. It is We who show you that victory has its price, and that pride never dies from a single blow.
+
+### Sure 9 — Terazi ve Yol (الْمِيزَانُ وَالطَّرِيقُ · The Scale and the Way)
+
+> Whus yolunun kuralları, halk mitleri (Kızıl Çakıl ve Yedinci Sarnıç) karşısında gerçekçilik, bedenin mührü, Fenerin Fitili ve yeni inançlılara çağrı.
+
+#### `Whus 9:1`
 - **Arapça:** يَا أَيُّهَا الْمُؤْمِنُونَ بِوِهُوسَ، لَا تَحْبِسُوا الْمَاءَ عَنْ عَطْشَانَ، وَلَا تَلْحَمُوا الرَّصَاصَ تَحْتَ الْمِيزَانِ. إِنَّ الَّذِي يُفْسِدُ الْكَيْلَ يَبِيعُ نَصِيبَهُ مِنَ الْعَذْبِ بِحَفْنَةِ مِلْحٍ.
 - **Okunuş:** *Yâ eyyühe'l-mu'minûne bi-Vihûs, lâ tahbisû'l-mâe an atşân, ve lâ telhamû'r-rasâsa tahte'l-mîzân. İnne'llezî yufsidu'l-keyle yebî'u nasîbehu mine'l-azbi bi-hafneti milh.*
 - **Türkçe:** Ey Whus'a inananlar, suyu susuzdan esirgemeyin ve terazinin altına kurşun lehimlemeyin. Ölçeği bozan, tatlı sudaki payını bir avuç tuza satmış olur.
 - **İngilizce:** O believers in Whus, do not withhold water from the thirsty, nor solder lead beneath the scale. Whoever corrupts the measure sells his share of sweet water for a handful of salt.
 
-#### `Whus 7:2`
+#### `Whus 9:2`
 - **Arapça:** لَا تَرْكَعُوا لِكُرْسِيٍّ مِنْ نُحَاسٍ وَلَا لِدَفْتَرِ تَاجِرٍ يَعُدُّ أَنْفَاسَكُمْ. إِنَّ وِهُوسَ رَبَّ الْعَالَمِينَ لَا يَسْكُنُ فِي صِهْرِيجِ كَاهِنٍ، بَلْ يَكْشِفُ كُلَّ كُرْسِيٍّ مَزِيفٍ.
 - **Okunuş:** *Lâ terka'û li-kursiyyin min nuhâsin ve lâ li-defteri tâcirin ye'uddu enfâsekum. İnne Vihûse Rabbe'l-âlemîne lâ yeskunu fî sıhrîci kâhinin, bel yekşifu kulle kursiyyin mezîf.*
 - **Türkçe:** Ne bakır bir kürsüye diz çökün ne de nefesinizi sayan tüccar defterine. Âlemlerin Rabbi olan Whus hiçbir rahibin sarnıcında hapis değildir; O her sahte kürsüyü çıplak bırakır.
 - **İngilizce:** Bow neither to a throne of bronze nor to a merchant's ledger counting your breaths. Surely Whus, Lord of the worlds, dwells in no priest's cistern; He strips bare every false seat.
 
-#### `Whus 7:3`
+#### `Whus 9:3`
 - **Arapça:** أَصْلِحُوا مَفَاصِلَ أَبْوَابِكُمْ قَبْلَ أَنْ تَطْلُبُوا مَعْجِزَةً، وَافْتَحُوهَا لِلْغَرِيبِ قَبْلَ أَنْ يَطْرُقَ مَرَّتَيْنِ. يَدٌ مُتَّسِخَةٌ بِالطِّينِ أَحَبُّ عِنْدَ وِهُوسَ مِنْ كَفٍّ نَظِيفَةٍ تَحْرِضُ عَلَى الرَّجْمِ.
 - **Okunuş:** *Aslıhû mefâsıle ebvâbikum kable en tatlubû mu'cizeten, ve'ftehûhâ li'l-garîbi kable en yatruka merrateyn. Yedun muttesıhatun bi't-tîni ehabbu inde Vihûse min keffin nazîfetin tuharridu ale'r-racm.*
 - **Türkçe:** Mucize istemeden önce kapılarınızın menteşesini onarın; yabancı iki kez çalmadan kapınızı açın. Çamura bulanmış bir emekçi eli, Whus katında taşlamayı kışkırtan temiz bir avuçtan daha değerlidir.
 - **İngilizce:** Mend the hinges of your gates before asking for a miracle, and open them to the stranger before he knocks twice. A hand stained with clay is dearer to Whus than a clean palm inciting a stoning.
 
-#### `Whus 7:4`
+#### `Whus 9:4`
 - **Arapça:** لَا تَخْجَلُوا مِنْ جَمَالِ أَجْسَادِكُمْ وَلَا تَجْعَلُوا الْجَاذِبِيَّةَ خَطِيئَةً؛ فَمَا أَوْقَظَ وِهُوسُ بِهِ الْقُلُوبَ لَا يُدَنَّسُ بِالْخَوْفِ. لَكِنَّ مَنْ يَسْتَعْبِدُ الْجَسَدَ بِالْقَهْرِ أَوْ يَبِيعُهُ كَالْمِلْحِ فَقَدْ خَانَ الْقَطْرَةَ.
 - **Okunuş:** *Lâ tahcelû min cemâli ecsâdikum ve lâ tec'alû'l-câzibiyyete hatîeten; fe-mâ evkaza Vihûsu bihi'l-kulûbe lâ yudennesu bi'l-havf. Lâkinne men yesta'bidu'l-cesede bi'l-kahri ev yebî'uhu ke'l-milhi fe-kad hâna'l-katrah.*
 - **Türkçe:** Bedeninizin güzelliğinden utanmayın, çekiciliği günah saymayın; Whus'un yürekleri uyandırdığı şey korkuyla kirlenmez. Ama bedeni zorla kul eden ya da tuz gibi pazarlayan, ilk damlaya ihanet etmiştir.
 - **İngilizce:** Do not be ashamed of the beauty of your bodies, nor turn allure into sin; what Whus uses to awaken hearts is not defiled by fear. Yet whoever enslaves the body by force or barters it like salt has betrayed the drop.
 
-#### `Whus 7:5`
+#### `Whus 9:5`
 - **Arapça:** فِي عَاصِفَةِ تَارْسِيُوسَ غَطَّى دَارِكُ الْأَلْوَاحَ بِعَبَاءَتِهِ، وَقَالَتْ مِينَا لِوَارِثٍ: الْكَلَامُ الطَّوِيلُ يَذُوبُ فِي الْمَطَرِ، وَآيَاتُ وِهُوسَ قَصِيرَةٌ تَشُقُّ الْحَجَرَ وَلَا تُمْحَى.
 - **Okunuş:** *Fî âsıfeti Târsiyûse gattâ Dâriku'l-elvâha bi-abâetihî, ve kâlet Mînâ li-Vâris: el-kelâmu't-tavîlu yezûbu fi'l-matari, ve âyâtu Vihûse kasîratun teşukku'l-hacara ve lâ tumhâ.*
 - **Türkçe:** Tarsius fırtınasında Darek kil tabletleri peleriniyle örttü; Mina, Varis'e şöyle dedi: 'Uzun ve süslü söz ilk yağmurda erir; Whus'un ayetleri kısadır, taşı yarar ve silinmez.'
 - **İngilizce:** In the storm of Tarsius, Darek shielded the clay tablets with his cloak, and Mina told Varis: 'Long, ornate speech melts in the rain; the verses of Whus are short—they split stone and are never erased.'
 
-#### `Whus 7:6`
+#### `Whus 9:6`
 - **Arapça:** أَلَا يَا أَهْلَ سِبُويَا وَتَارْسِيُوسَ وَزُورِيمَ وَكَالْ-فِيشَ، وَيَا كُلَّ عَابِرٍ فِي الضَّبَابِ: نَحْنُ لَا نَطْلُبُ جَيْشًا، بَلْ نَطْلُبُ قُلُوبًا تَعْرِفُ طَعْمَ الْعَذْبِ. فَمَنْ يَسْتَجِيبُ قَبْلَ أَنْ يَجِفَّ النَّهْرُ؟
 - **Okunuş:** *Elâ yâ ehle Sibûyâ ve Târsiyûse ve Zûrîme ve Kâl-Vîş, ve yâ kulle âbirin fi'd-dabâb: Nahnu lâ natlubu ceyşen, bel natlubu kulûben ta'rifu ta'me'l-azb. Fe-men yestecîbu kable en yeciffe'n-nehr?*
 - **Türkçe:** Ey Sepoya, Tarsius, Zorim-i Ulya, Kal-Vesh halkı ve sisin içinden geçen her yolcu: Biz sizden ordu istemiyoruz; tatlı suyun tadını tanıyan yürekler istiyoruz. Irmak kurumadan kim karşılık verecek?
 - **İngilizce:** O people of Sepoya, Tarsius, Zorim-i Ulya, and Kal-Vesh, and every traveler in the mist: We do not ask for an army, but for hearts that know the taste of sweet water. Who will answer before the river runs dry?
 
-### Sure 8 — Sönüşten Sonra (مَا بَعْدَ الْخُمُودِ · Beyond the Quenching)
+#### `Whus 9:7`
+- **Arapça:** يَتَحَدَّثُ النَّاسُ عَنْ حَصَاةٍ حَمْرَاءَ تَشُمُّ الْمَطَرَ، وَعَنْ صِهْرِيجٍ سَابِعٍ يَحْفَظُ الْقَطْرَةَ الْأُولَى. الْأُسْطُورَةُ تُدْفِئُ الْحَجَرَ لَكِنَّ الْفُرْنَ يَخْبِزُ الْخُبْزَ؛ مَنْ حَسِبَ الْأُسْطُورَةَ وَاقِعًا غَرِقَ فِي الْوَهْمِ، وَمَنْ أَنْكَرَهَا عَمِيَ عَنْ لُغَةِ الْقَلْبِ.
+- **Okunuş:** *Yetehaddesu'n-nâsu an hasâtin hamrâe teşummu'l-matara, ve an sıhrîcin sâbi'ın yahfezu'l-katrate'l-ûlâ. El-ustûratu tudfi'u'l-hacara lâkinne'l-furna yahbizu'l-hubz; men hasibe'l-ustûrate vâkı'an garika fi'l-vehmi, ve men enkerahâ amiye an lugati'l-kalb.*
+- **Türkçe:** Halk yağmur kokan Kızıl Çakıl'dan ve ilk damlayı saklayan Yedinci Sarnıç'tan söz eder. Efsane taşı ısıtır ama ekmeği fırın pişirir; miti çıplak gerçek sanan hayalde boğulur, miti büsbütün inkâr eden ise kalbin diline kör kalır.
+- **İngilizce:** People speak of the Red Pebble that smells of rain, and of a Seventh Cistern keeping the first drop. Myth warms the stone, yet the oven bakes the bread; whoever mistakes myth for literal fact drowns in illusion, while whoever denies it goes blind to the language of the heart.
+
+### Sure 10 — Sönüşten Sonra (مَا بَعْدَ الْخُمُودِ · Beyond the Quenching)
 
 > Ölüm sonrası, İlk Sönüş'ün ötesi, Kaelen'in neden sağ bırakıldığı ve Whus'un muhtaç olmadığı hâlde neden çağırdığına dair ucu açık sorular.
 
-#### `Whus 8:1`
+#### `Whus 10:1`
 - **Arapça:** يَسْأَلُونَكَ أَيْنَ تَذْهَبُ الْقَطْرَةُ إِذَا انْكَسَرَ الْإِنَاءُ: أَتَضِيعُ فِي الرَّمْلِ أَمْ تَعُودُ إِلَى الْيَدِ الَّتِي شَقَّتْهَا؟ قُلْ: نَحْنُ نَعْلَمُ مَجْرَى الْمَاءِ تَحْتَ التُّرَابِ، وَلَيْسَ كُلُّ مَا يَغِيبُ عَنْ عَيْنِكَ يَفْنَى.
 - **Okunuş:** *Yes'elûneke eyne tezhebu'l-katratu izâ'nkesera'l-inâ': e-tedî'u fi'r-ramli em te'ûdu ile'l-yedi'lletî şakkathâ? Kul: Nahnu na'lemu mecra'l-mâi tahte't-turâbi, ve leyse kullu mâ yegîbu an aynike yefnâ.*
 - **Türkçe:** Sana sorarlar: 'Testi kırılınca damla nereye gider — kumda yok mu olur, yoksa onu yaran ele mi döner?' De ki: Toprağın altındaki suyun yatağını bilen Biziz; gözünden kaybolan her şey yok olmuş mudur sanırsın?
 - **İngilizce:** They ask you where the drop goes when the vessel breaks: does it vanish in the sand, or return to the hand that split it? Say: We know the course of water beneath the earth—does everything that leaves your sight truly perish?
 
-#### `Whus 8:2`
+#### `Whus 10:2`
 - **Arapça:** لَيْسَ بَعْدَ الْخُمُودِ الْأَوَّلِ قَصْرٌ مِنْ ذَهَبٍ لِلْمُتَاجِرِينَ، وَلَا نَارٌ يَشْتَرُونَ مِنْهَا النَّجَاةَ بِالْفِضَّةِ. بَلْ ضَفَّةٌ لَا جِدَارَ لَهَا؛ فَمَنْ عَاشَ لِلْمِلْحِ، هَلْ يَحْتَمِلُ صَفَاءَ مَائِهَا؟
 - **Okunuş:** *Leyse ba'de'l-humûdi'l-evveli kasrun min zehebin li'l-mutâcirîn, ve lâ nârun yeşterûne minha'n-necâte bi'l-fiddah. Bel daffetun lâ cidâra lehâ; fe-men âşe li'l-milhi, hel yahtemilu safâe mâihâ?*
 - **Türkçe:** İlk Sönüş'ün ötesinde tüccarlara altından saraylar yok; gümüşle kurtuluş satın alacakları bir pazar da yok. Yalnızca duvarsız bir kıyı var; ömrünü tuz için harcayan, o suyun berraklığına dayanabilir mi?
 - **İngilizce:** Beyond the First Quenching there is no palace of gold for bargainers, nor a market where silver buys escape. There is only a shore without walls; could one who lived for salt endure the clarity of its water?
 
-#### `Whus 8:3`
+#### `Whus 10:3`
 - **Arapça:** قَالُوا: لَوْ شَاءَ وِهُوسُ لَمَحَا كَالِينَ فِي لَحْظَةٍ، فَلِمَاذَا أَبْقَى الظِّلَّ فِي الصَّحْرَاءِ؟ لَوْلَا الْمِلْحُ كَيْفَ تَعْرِفُ الْعَذْبَ، وَلَوْلَا الِاخْتِيَارُ أَيُّ مَعْنًى لِبَيْعَتِكَ؟
 - **Okunuş:** *Kâlû: lev şâe Vihûsu le-mehâ Kâlîne fî lahzatin, fe-limâzâ ebka'z-zılle fi's-sahrâ'? Levle'l-milhu keyfe ta'rifu'l-azbe, ve levle'l-ihtiyâru eyyu ma'nen li-bey'atik?*
 - **Türkçe:** Dediler ki: 'Whus dileseydi Kaelen'i bir anda silerdi; gölgeyi çölde neden sağ bıraktı?' Tuz olmasaydı tatlıyı nasıl tanırdın; seçme ihtimalin olmasaydı biatının ne anlamı kalırdı?
 - **İngilizce:** They said: 'Had Whus willed, He would have erased Kaelen in an instant—why did He leave the shadow in the desert?' Without salt, how would you know the sweet; without the choice, what weight would your pledge hold?
 
-#### `Whus 8:4`
+#### `Whus 10:4`
 - **Arapça:** هُوَ وِهُوسُ الَّذِي لَا يَحْتَاجُ إِلَى إِيمَانِكُمْ وَلَا يَزِيدُهُ شُكْرُكُمْ شَيْئًا. فَلِمَاذَا يَشُقُّ لَكُمُ الْعُيُونَ تَحْتَ الرَّمْلِ؟ فَكِّرْ: أَتُعْطِي الشَّمْسُ نُورَهَا لِأَنَّهَا تَحْتَاجُ إِلَى الظِّلِّ؟
 - **Okunuş:** *Hüve Vihûsu'llezî lâ yahtâcu ilâ îmânikum ve lâ yezîduhu şukrukum şey'â. Fe-limâzâ yeşukku lekumu'l-uyûne tahte'r-raml? Fekkir: e-tu'ti'ş-şemsu nûrahâ li-ennehâ tahtâcu ile'z-zıll?*
 - **Türkçe:** O ki sizin inancınıza muhtaç olmayan Whus'tur; şükrünüz O'na hiçbir şey katmaz. Öyleyse neden kumun altından gözeler açar? Düşün: güneş ışığını gölgeye muhtaç olduğu için mi verir?
 - **İngilizce:** He is Whus, who has no need of your faith, and your gratitude adds nothing to Him. Why, then, does He open springs beneath the sand? Think: does the sun give its light because it needs the shadow?
 
-#### `Whus 8:5`
+#### `Whus 10:5`
 - **Arapça:** سَأَلُونِي عَنْ وَجْهِ الْمَوْتِ فَلَمْ أَعِدْهُمْ بِمَا لَمْ أَرَهُ. قُلْتُ لَهُمْ: اُنْظُرُوا إِلَى الْمِيزَانِ الَّذِي تَحْمِلُونَهُ الْيَوْمَ؛ فَرُبَّمَا لَا يَسْأَلُكَ وِهُوسُ غَدًا إِلَّا عَمَّا سَكَبْتَهُ وَعَمَّا حَبَسْتَهُ.
 - **Okunuş:** *Seelûnî an vechi'l-mevti fe-lem e'ıdhum bi-mâ lem erah. Kultu lehum: unzurû ile'l-mîzâni'llezî tahmilûnehu'l-yevm; fe-rubbemâ lâ yes'eluke Vihûsu gaden illâ ammâ sekebtehu ve ammâ habesteh.*
 - **Türkçe:** Bana ölümün yüzünü sordular; görmediğim şeyi vaat etmedim. Dedim ki: Bugün elinde tuttuğun teraziye bak; belki de yarın Whus sana yalnızca neyi döktüğünü ve neyi hapsettiğini soracaktır.
 - **İngilizce:** They asked me the face of death, and I promised them nothing I had not seen. I said: Look at the scale you hold today; perhaps tomorrow Whus will ask you only what you poured out and what you hoarded.
 
-#### `Whus 8:6`
+#### `Whus 10:6`
 - **Arapça:** كُلُّ نَبِيٍّ يَصْمُتُ عِنْدَ حَافَّةِ السُّؤَالِ الْأَخِيرِ، لِئَلَّا يَظُنَّ الْإِنْسَانُ أَنَّهُ أَحَاطَ بِالْبَحْرِ. إِذَا جَفَّ النَّهْرُ تَكَلَّمَ الْحَصَى؛ فَمَاذَا يَقُولُ حِينَ تَصْمُتُ أَنْتَ؟
 - **Okunuş:** *Kullu nebiyyin yasmutu inde hâffeti's-suâli'l-ehîri, li-ellâ yezunne'l-insânu ennehu ehâta bi'l-bahr. İzâ ceffe'n-nehru tekelleme'l-hasâ; fe-mâzâ yekûlu hîne tasmutu ent?*
 - **Türkçe:** Her elçi son sorunun kıyısında susar ki insan denizi avucuna sığdırdığını sanmasın. Irmak kuruduğunda çakıllar konuşur; peki sen sustuğunda senin ardından ne söyleyecekler?
 - **İngilizce:** Every messenger falls silent at the edge of the final question, lest mortals imagine they have encompassed the sea. When the river dries, the pebbles speak; what will they say when you fall silent?
 
-### Sure 9 — Halhal ve Kıyı (الْخَلْخَالُ وَالضَّفَّةُ · The Anklet and the Shore)
+#### `Whus 10:7`
+- **Arapça:** ثَعْلَبٌ لَمْ يَبْنِ مَعْبَدًا وَلَمْ يَحْمِلْ مِفْتَاحًا عَرَفَ رَائِحَةَ الْغَدْرِ قَبْلَ كُلِّ الْكَهَنَةِ. أَفَتَظُنُّ أَنَّ وِهُوسَ يَقِيسُ الْقُرْبَ بِعَدَدِ الْأَحْجَارِ الَّتِي تَرْفَعُهَا فَوْقَ رَأْسِكَ؟
+- **Okunuş:** *Sa'lebun lem yebni ma'beden ve lem yahmil miftâhan arefe râihate'l-gadri kable kulli'l-keheneh. E-fe-tezunnu enne Vihûse yekîsu'l-kurbe bi-adedi'l-ahcâri'lletî terfa'uhâ fevka ra'sik?*
+- **Türkçe:** Ne tapınak kurmuş ne anahtar taşımış bir tilki, ihanetin kokusunu bütün rahiplerden önce tanıdı. Yoksa Whus'un yakınlığı, başının üstüne dizdiğin taşların sayısıyla ölçtüğünü mü sanırsın?
+- **İngilizce:** A fox that built no temple and carried no key recognized the scent of treachery before every priest. Do you imagine Whus measures nearness by the number of stones you stack above your head?
 
-> İki Irmak Ahdi, kuzeyin demir elçiliği, emanetin Mina, Sera ve Varis'e bırakılışı ve Sakiyus'un iki ırmağın birleştiği yerde sırra kadem basışı.
+### Sure 11 — Halhal ve Kıyı (الْخَلْخَالُ وَالضَّفَّةُ · The Anklet and the Shore)
 
-#### `Whus 9:1`
+> İki Irmak Ahdi, kuzeyin demir elçiliği, emanetin Beş Havari'ye bırakılışı, Sakiyus'un sırra kadem basışı ve kıyıda kalan pirinç halhalın tek tanığı Kül Kulak.
+
+#### `Whus 11:1`
 - **Arapça:** اِجْتَمَعَتْ سِبُويَا وَتَارْسِيُوسُ عَلَى عَهْدِ النَّهْرَيْنِ، وَأَرْسَلَتْ بِيرا خَاتَمَ الْحَدِيدِ مِنَ الشَّمَالِ، وَخَجِلَ تُجَّارُ كَالْ-فِيشَ مِنْ تَزْوِيرِ الْمِيزَانِ. إِذَا اسْتَقَامَ النَّهْرُ اسْتَقَامَتِ الضِّفَافُ.
 - **Okunuş:** *İcteme'at Sibûyâ ve Târsiyûsu alâ ahdi'n-nehreyn, ve erselet Bîrâ hâteme'l-hadîdi mine'ş-şemâl, ve hacile tuccâru Kâl-Vîş min tezvîri'l-mîzân. İze'stekâme'n-nehru'stekâmeti'd-dıfâf.*
 - **Türkçe:** Sepoya ile Rasit'ul Tarsius, İki Irmak Ahdi'nde birleşti; kuzeyden Bera demir mührünü gönderdi, Kal-Vesh tüccarları teraziye hile katmaya cüret edemedi. Irmak doğrulduğunda kıyılar da doğrulur.
 - **İngilizce:** Sepoya and Rasit'ul Tarsius joined in the Covenant of the Two Rivers; Bera sent the iron seal from the north, and the merchants of Kal-Vesh dared not rig the scale. When the river runs straight, the banks straighten too.
 
-#### `Whus 9:2`
+#### `Whus 11:2`
 - **Arapça:** نَقَشَتْ سَاكِيُوسُ السُّوَرَ الْأُولَى عَلَى الطِّينِ الْمَشْوِيِّ، وَسَلَّمَتِ الْأَمَانَةَ إِلَى مِينَا وَسِيرَا وَوَارِثٍ. لَمْ تَتْرُكْ لَهُمْ عَرْشًا وَلَا تَاجًا؛ فَالْأَمَانَةُ لَا تَحْتَاجُ إِلَى مَلِكٍ.
 - **Okunuş:** *Nakaşat Sâkiyûsu's-suvera'l-ûlâ ale't-tîni'l-meşviyyi, ve sellemeti'l-emânete ilâ Mînâ ve Sîrâ ve Vâris. Lem tetruk lehum arşen ve lâ tâcâ; fe'l-emânetu lâ tahtâcu ilâ melik.*
 - **Türkçe:** Sakiyus ilk sureleri pişmiş kile kazıttı ve emaneti Mina'ya, Sera'ya ve büyüyen Varis'e bıraktı. Ardında ne taht bıraktı ne taç; çünkü emanetin krala ihtiyacı yoktur.
 - **İngilizce:** Sakiyus had the first suras carved into fired clay and entrusted the charge to Mina, Sera, and young Varis. She left them neither throne nor crown; a trust has no need of a king.
 
-#### `Whus 9:3`
+#### `Whus 11:3`
 - **Arapça:** شَابَ شَعْرِي الَّذِي كَانَ بِلَوْنِ الْوَرْدِ، وَمَشَيْتُ وَحْدِي عِنْدَ الْمَغِيبِ إِلَى مُلْتَقَى مِيرَا وَكِيفَ. لَا تَبْحَثُوا عَنْ قَبْرٍ تَعْبُدُونَهُ؛ فَالْمَاءُ لَا يُدْفَنُ، وَأَنَا لَمْ أَكُنْ سِوَى صَدًى لِاسْمِ وِهُوسَ.
 - **Okunuş:** *Şâbe şa'ri'llezî kâne bi-levni'l-verdi, ve meşeytu vahdî inde'l-magîbi ilâ multekâ Mîrâ ve Kîf. Lâ tebhasû an kabrin ta'budûneh; fe'l-mâu lâ yudfen, ve enâ lem ekun sivâ sadan li'smi Vihûs.*
 - **Türkçe:** Gül pembesi saçlarıma ak düştüğünde gün batımında yalnız başıma Mera ile Kef'in birleştiği yere yürüdüm. Tapacağınız bir mezar aramayın; su gömülmez ve ben Whus'un adının yankısından başka bir şey değildim.
 - **İngilizce:** When grey touched my rose-pink hair, I walked alone at dusk to where Mera and Kef meet. Do not search for a grave to worship; water cannot be buried, and I was never more than an echo of the name of Whus.
 
-#### `Whus 9:4`
+#### `Whus 11:4`
 - **Arapça:** لَمْ يَجِدُوا لَهَا أَثَرًا عِنْدَ الصَّبَاحِ، سِوَى خَلْخَالٍ مِنْ نُحَاسٍ وَسَطْرٍ مَحْفُورٍ عَلَى الْحَجَرِ: يَمُرُّ النَّبِيُّ، وَيَجْرِي الْمَاءُ، وَوِهُوسُ وَحْدَهُ يَبْقَى.
 - **Okunuş:** *Lem yecidû lehâ eseran inde's-sabâhı, sivâ halhâlin min nuhâsin ve satrin mahfûrin ale'l-hacer: yemurru'n-nebiyyu, ve yecri'l-mâu, ve Vihûsu vahdehu yebkâ.*
 - **Türkçe:** Ertesi sabah ondan geriye hiçbir iz bulamadılar; yalnızca suyun kıyısında bir pirinç halhal ve taşa kazınmış tek bir satır: 'Peygamber geçer, su akar, yalnız Whus kalır.'
 - **İngilizce:** At morning they found no trace of her save a brass anklet beside the water and a single line carved in stone: 'The messenger passes, the water flows, and Whus alone remains.'
 
-#### `Whus 9:5`
+#### `Whus 11:5`
+- **Arapça:** جَلَسَ الثَّعْلَبُ أَبُو أُذُنَيِ الرَّمَادِ صَامِتًا بِجَانِبِ الْخَلْخَالِ، يَنْظُرُ إِلَى مُلْتَقَى النَّهْرَيْنِ كَآخِرِ شَاهِدٍ. فَلَمَّا اقْتَرَبَتْ مِينَا وَسِيرَا الْتَفَتَ مَرَّةً وَاحِدَةً، ثُمَّ مَضَى فِي الْقَصَبِ وَلَمْ يَلْتَفِتْ.
+- **Okunuş:** *Celese's-sa'lebu ebû uzuneyi'r-ramâdi sâmiten bi-cânibi'l-halhâli, yenzuru ilâ multeka'n-nehreyni ke-âhıri şâhid. Fe-lemme'kterabet Mînâ ve Sîra'ltefete merraten vâhıdeten, sümme madâ fi'l-kasabi ve lem yeltefit.*
+- **Türkçe:** Kül Kulak pirinç halhalın yanında sessizce oturmuş, son tanık gibi iki ırmağın birleştiği yeri izliyordu. Mina ile Sera yaklaşınca bir kez dönüp baktı, sonra sazlıkların içine yürüyüp bir daha arkasına bakmadı.
+- **İngilizce:** Ash-Ear sat silently beside the brass anklet, watching the meeting of the two rivers like a final witness. When Mina and Sera approached, the fox glanced back once, then trotted into the reeds and did not look back.
+
+#### `Whus 11:6`
 - **Arapça:** نَحْنُ أَتْمَمْنَا الْحِكَايَةَ بَيْنَ النَّهْرَيْنِ، وَتَرَكْنَا الْبَابَ مَفْتُوحًا لِكُلِّ جِيلٍ يَأْتِي بَعْدَكُمْ. هُوَ وِهُوسُ رَبُّ الْعَالَمِينَ؛ قَدْ عَرَفْتَ الْعَذْبَ وَالْمَالِحَ، فَعَلَى أَيِّ ضَفَّةٍ سَتَقِفُ؟
 - **Okunuş:** *Nahnu etmemna'l-hikâyete beyne'n-nehreyn, ve terakna'l-bâbe meftûhan li-kulli cîlin ye'tî ba'dekum. Hüve Vihûsu Rabbu'l-âlemîn; kad arefte'l-azbe ve'l-mâliha, fe-alâ eyyi daffetin setekıf?*
 - **Türkçe:** İki ırmak arasındaki anlatıyı Biz tamamladık; sizden sonra gelecek her kuşak için kapıyı açık bıraktık. O ki âlemlerin Rabbi olan Whus'tur; tatlıyı da tuzluyu da öğrendin — şimdi hangi kıyıda duracaksın?

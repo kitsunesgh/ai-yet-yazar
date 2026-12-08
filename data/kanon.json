@@ -57,21 +57,41 @@
         "turkce": "İki Su Savaşı",
         "ingilizce": "The War of Two Waters"
       },
-      "tema": "Zehirlenen Mera kanalı, Kırık Bent'te Odsius'un şehadeti, Sepoya kapılarının içeriden açılışı ve Kaelen'in Kör Kayıkçı Yoran'a itirafı.",
+      "tema": "Kül Kulak'ın Kırık Bent sırtlarındaki uyarısı, zehirlenen Mera kanalı, Odsius'un şehadeti, Sepoya kapılarının çöküşü ve Kaelen'in Kör Kayıkçı Yoran'a itirafı.",
       "olusturulma": "2026-12-08T21:45:17.453469Z"
     },
     {
       "no": 7,
       "ad": {
+        "arapca": "الْحَوَارِيُّونَ وَالنِّظَامُ",
+        "turkce": "Beş Havari ve Düzen",
+        "ingilizce": "The Apostles and the Order"
+      },
+      "tema": "Sakiyus'un taht yerine Beş Havari'yi (Sera, Mina, Darek, Varis, Bera) seçişi; Açık Kuyu Yasası, Kandil Halkası, Dengeli Terazi ve Kırk Testi Cezası.",
+      "olusturulma": "2026-12-08T22:07:18.427761Z"
+    },
+    {
+      "no": 8,
+      "ad": {
+        "arapca": "حِصَارُ الرَّمَادِ",
+        "turkce": "Kül Kuşatması",
+        "ingilizce": "The Siege of Ash"
+      },
+      "tema": "Kaelen ve Demir Bey Vargen'in Kül Ordusu, Hâkim Zevran'ın ölümü, Kül Kulak'ın kireç tüneli, Kaptan Haren'in tahıl gemileri ve Sakiyus'un silahsız meydan okuması.",
+      "olusturulma": "2026-12-08T22:07:18.427770Z"
+    },
+    {
+      "no": 9,
+      "ad": {
         "arapca": "الْمِيزَانُ وَالطَّرِيقُ",
         "turkce": "Terazi ve Yol",
         "ingilizce": "The Scale and the Way"
       },
-      "tema": "Whus yolunun kuralları, sahte terazilere ve acemi kürsülere karşı duruş, bedenin ve güzelliğin mührü, kil tabletler ve yeni inançlılara çağrı.",
+      "tema": "Whus yolunun kuralları, halk mitleri (Kızıl Çakıl ve Yedinci Sarnıç) karşısında gerçekçilik, bedenin mührü, Fenerin Fitili ve yeni inançlılara çağrı.",
       "olusturulma": "2026-12-08T21:45:17.453473Z"
     },
     {
-      "no": 8,
+      "no": 10,
       "ad": {
         "arapca": "مَا بَعْدَ الْخُمُودِ",
         "turkce": "Sönüşten Sonra",
@@ -81,13 +101,13 @@
       "olusturulma": "2026-12-08T21:45:17.453476Z"
     },
     {
-      "no": 9,
+      "no": 11,
       "ad": {
         "arapca": "الْخَلْخَالُ وَالضَّفَّةُ",
         "turkce": "Halhal ve Kıyı",
         "ingilizce": "The Anklet and the Shore"
       },
-      "tema": "İki Irmak Ahdi, kuzeyin demir elçiliği, emanetin Mina, Sera ve Varis'e bırakılışı ve Sakiyus'un iki ırmağın birleştiği yerde sırra kadem basışı.",
+      "tema": "İki Irmak Ahdi, kuzeyin demir elçiliği, emanetin Beş Havari'ye bırakılışı, Sakiyus'un sırra kadem basışı ve kıyıda kalan pirinç halhalın tek tanığı Kül Kulak.",
       "olusturulma": "2026-12-08T21:45:17.453479Z"
     }
   ],
@@ -444,6 +464,19 @@
       "ref": "Whus 2:10"
     },
     {
+      "arapca": "كَانَتْ أَصَابِعُ أُمِّي نَارِيَا مَشْقُوقَةً مِنَ الْمِلْحِ وَالْخَيْطِ، وَمَعَ ذَلِكَ لَمْ تَشْكُ يَوْمًا إِلَى صَنَمٍ. مَنْ يَرَى أُمًّا عَمْيَاءَ تَنْسِجُ رِزْقَهَا فِي الظَّلَامِ لَا يَخَافُ بَعْدَهَا صَوْتَ كَاهِنٍ.",
+      "okunus": "Kânet esâbi'u ummî Nâriyâ meşkûkaten mine'l-milhi ve'l-hayti, ve mea zâlike lem teşku yevmen ilâ sanem. Men yerâ ummen amyâe tensicu rızkahâ fi'z-zalâmi lâ yehâfu ba'dehâ savte kâhin.",
+      "turkce": "Annem Nareya'nın parmakları tuzdan ve iplikten yarılmıştı, yine de bir gün olsun bir puta yakınmadı. Karanlıkta rızkını dokuyan kör bir anneyi gören, bir daha hiçbir rahibin sesinden korkmaz.",
+      "ingilizce": "My mother Nareya's fingers were cracked from salt and thread, yet she never once complained to an idol. Whoever watches a blind mother weave her bread in the dark never fears a priest's voice again.",
+      "id": "2344ebd99a16",
+      "bolum_no": 2,
+      "ayet_no": 11,
+      "durum": "onayli",
+      "konu": "Nareya'nın tuzlu tezgâhı ve Sakiyus'un yorumu (peygamber)",
+      "olusturulma": "2026-12-08T22:07:18.427895Z",
+      "ref": "Whus 2:11"
+    },
+    {
       "arapca": "لَمْ نَخْتَرْهَا لِأَنَّهَا فَوْقَ الْبَشَرِ. مِنْ قَطْرَةٍ جُبِلَتْ كَمَا جُبِلْتُمْ، لَكِنَّهَا لَمْ تَبِعْ قَطْرَتَهَا.",
       "okunus": "lam nakhtarthâ li-annahâ fawqa'l-bashar. min qatratin jubilat kamâ jubiltum, lâkinnahâ lam tabi' qatratahâ.",
       "turkce": "Onu insanüstü olduğu için seçmedik. O da sizin gibi bir damladan yoğruldu; ama damlasını hiç satmadı.",
@@ -639,6 +672,19 @@
       "ref": "Whus 4:6"
     },
     {
+      "arapca": "حَمَلَ دَارِكُ الصَّامِتُ عَجُوزًا دَمِيَتْ قَدَمَاهَا عَلَى ظَهْرِهِ، وَأَوْقَدَتْ سِيرَا الشَّوْكَ لَيْلًا لِتُقَسِّمَ الْقَطَرَاتِ بِالْعَدْلِ. لَا تَنْزِلُ مَعْجِزَةُ وِهُوسَ عَلَى مَنْ لَمْ تَدْمَ قَدَمُهُ فِي الطَّرِيقِ.",
+      "okunus": "Hamele Dâriku's-sâmitu acûzen demiyet kademâhâ alâ zahrihî, ve evkadet Sîra'ş-şevke leylen li-tukassime'l-katarâti bi'l-adl. Lâ tenzilu mu'cizetu Vihûse alâ men lem tedme kademuhu fi't-tarîk.",
+      "turkce": "Dilsiz Darek ayağı kanayan yaşlı bir kadını sırtında taşıdı; Sera geceleri kuru diken yakıp son damlaları adaletle paylaştırdı. Whus'un mucizesi, yolda ayağı kanamayana inmez.",
+      "ingilizce": "Silent Darek carried an old woman with bleeding feet on his back, while Sera burned dry thorns by night to divide the last drops fairly. The miracle of Whus does not descend on one whose feet never bled upon the road.",
+      "id": "1a4ad8404756",
+      "bolum_no": 4,
+      "ayet_no": 7,
+      "durum": "onayli",
+      "konu": "Sera, Mina ve Darek'in hicretteki emeği (peygamber)",
+      "olusturulma": "2026-12-08T22:07:18.427956Z",
+      "ref": "Whus 4:7"
+    },
+    {
       "arapca": "رَأَى أَهْلُ تَارْسِيُوسَ جِسْمَهَا فَقَالُوا: لَا يَصْنَعُ هَذَا إِلَّا وِهُوسُ، رَبُّ الْعَالَمِينَ. فَدَخَلُوا تَحْتَهُ بِلَا سَيْفٍ مَرْفُوعٍ وَلَا دَمٍ مَسْفُوحٍ.",
       "okunus": "ra'â ahlu târsiyûsa jismahâ fa-qâlû: lâ yasna'u hâdhâ illâ wihûsu, rabbu'l-'âlamîn. fa-dakhalû tahtahu bilâ sayfin marfû'in wa lâ damin masfûh.",
       "turkce": "Tarsius halkı onun bedenini gördü ve dedi: Bunu ancak âlemlerin Rabbi olan Whus yapar. Kılıç kalkmadan, tek damla kan dökülmeden O'nun altına girdiler.",
@@ -756,6 +802,19 @@
       "ref": "Whus 5:9"
     },
     {
+      "arapca": "مَاتَ طِفْلٌ فِي تَارْسِيُوسَ رَغْمَ الدُّعَاءِ، فَأَشَرْتُ إِلَى قِدْرِ لِينَا الْمُرِّ وَقُلْتُ: وِهُوسُ لَمْ يَمْحُ الْمَوْتَ مِنَ التُّرَابِ؛ الدُّعَاءُ لَا يَحِلُّ مَحَلَّ الدَّوَاءِ، وَالدَّوَاءُ لَا يُسْكِتُ الدُّعَاءَ.",
+      "okunus": "Mâte tıflun fî Târsiyûse ragme'd-duâi, fe-eşertu ilâ kıdri Lîna'l-murri ve kultu: Vihûsu lem yemhu'l-mevte mine't-turâb; ed-duâu lâ yehıllu mahalle'd-devâi, ve'd-devâu lâ yuskitu'd-duâ'.",
+      "turkce": "Tarsius'ta bütün yakarışlara rağmen bir çocuk sabaha çıkamadı; Lina'nın acı ot tenceresini gösterip dedim ki: Whus ölümü topraktan silmedi. Dua ilacın yerine geçmez, ilaç da duayı susturmaz.",
+      "ingilizce": "A child died in Tarsius despite every plea; I pointed to Lina's bitter pot of herbs and said: Whus did not erase death from the earth. Prayer does not replace medicine, nor does medicine silence prayer.",
+      "id": "a8e6814e21e7",
+      "bolum_no": 5,
+      "ayet_no": 10,
+      "durum": "onayli",
+      "konu": "Lina'nın Şifa Evi ve acı gerçekçilik (peygamber)",
+      "olusturulma": "2026-12-08T22:07:18.427988Z",
+      "ref": "Whus 5:10"
+    },
+    {
       "arapca": "خَافَ كَالِينُ وَمُورْفَاثُ الْمَيْدَانَ، فَسَمَّمَا مِيرَا بِالْمِلْحِ وَالْكِبْرِيتِ فِي جُنْحِ الظَّلَامِ. مَنْ عَجَزَ عَنْ مُوَاجَهَةِ الْحَقِّ سَمَّمَ الْبِئْرَ؛ وَمَنْ سَمَّمَ النَّهْرَ أَعْلَنَ الْحَرْبَ عَلَى وِهُوسَ.",
       "okunus": "Hâfe Kâlînu ve Mûrfâsu'l-meydâne, fe-semmemâ Mîrâ bi'l-milhi ve'l-kibrîti fî cunhi'z-zalâm. Men aceze an muvâceheti'l-hakkı semmeme'l-bi'r; ve men semmeme'n-nehra a'lene'l-harbe alâ Vihûs.",
       "turkce": "Kaelen ile Morvath açık meydandan korktu, gece karanlığında Mera'yı tuz ve kükürtle zehirledi. Hakikatle yüzleşemeyen kuyuyu zehirler; ırmağı zehirleyen ise Whus'a savaş açmış olur.",
@@ -834,17 +893,186 @@
       "ref": "Whus 6:6"
     },
     {
+      "arapca": "نَبَحَ ثَعْلَبٌ أَحْمَرُ ذُو أُذُنَيْنِ كَالرَّمَادِ فَوْقَ تَلِّ السَّدِّ الْمَكْسُورِ قَبْلَ أَنْ يَصِلَ السُّمُّ، فَانْتَبَهَ دَارِكُ لِرَغْوَةِ الْكِبْرِيتِ. لَمْ يَكُنِ الثَّعْلَبُ شِرِّيرًا؛ كَانَ يَشُمُّ الْغَدْرَ حِينَ يَنَامُ الْحُرَّاسُ.",
+      "okunus": "Nebeha sa'lebun ahmeru zû uzuneyni ke'r-ramâdi fevka telli's-seddi'l-meksûri kable en yasıle's-summu, fe'ntebehe Dâriku li-ragveti'l-kibrît. Lem yekuni's-sa'lebu şirrîran; kâne yeşummu'l-gadra hîne yenâmu'l-hurrâs.",
+      "turkce": "Zehir ulaşmadan hemen önce Kırık Bent sırtından kül kulaklı kızıl bir tilki karanlığı yaran bir sesle havladı; Darek o sesle kükürt köpüğünü gördü. Tilki kötü kalpli değildi; yalnız bekçiler uyurken ihanetin kokusunu alırdı.",
+      "ingilizce": "A red fox with ash-tipped ears barked from the ridge of the Broken Dam before the poison reached the gate, waking Darek to the sulfur foam. The fox was not wicked; it simply smelled treachery while guards slept.",
+      "id": "c3f01ecb1ef4",
+      "bolum_no": 6,
+      "ayet_no": 7,
+      "durum": "onayli",
+      "konu": "Kül Kulak'ın Kırık Bent sırtındaki uyarısı",
+      "olusturulma": "2026-12-08T22:07:18.428013Z",
+      "ref": "Whus 6:7"
+    },
+    {
+      "arapca": "وَقَفَ دَارِكُ الصَّامِتُ فَوْقَ جَسَدِ أُودْسِيُوسَ فَلَمْ يَصْرُخْ، بَلْ مَسَحَ التُّرْسَ الْحَدِيدِيَّ بِيَدَيْهِ وَأَقْسَمَ بِصَمْتِهِ أَلَّا يَظْمَأَ بَيْتٌ فِي تَارْسِيُوسَ. بَعْضُ الصَّمْتِ أَثْقَلُ مِنْ أَلْفِ خُطْبَةٍ.",
+      "okunus": "Vekafe Dâriku's-sâmitu fevka cesedi Ûdsiyûse fe-lem yasruh, bel meseha't-turse'l-hadîdiyye bi-yedeyhi ve ekseme bi-samtihî ellâ yazmea beytun fî Târsiyûs. Ba'du's-samti eskalu min elfi hutbeh.",
+      "turkce": "Dilsiz Darek, Odsius'un başında feryat etmedi; yalnız demir dişliyi avuçlarıyla sildi ve sessizliğiyle Tarsius'ta tek bir evin susuz kalmayacağına ant içti. Kimi sessizlik bin nutuktan ağırdır.",
+      "ingilizce": "Silent Darek stood over Odsius's body without a cry; he wiped the iron gear with his hands and swore in silence that no home in Tarsius would thirst. Some silences weigh more than a thousand sermons.",
+      "id": "dbd7454fe896",
+      "bolum_no": 6,
+      "ayet_no": 8,
+      "durum": "onayli",
+      "konu": "Darek'in sessiz yası",
+      "olusturulma": "2026-12-08T22:07:18.428020Z",
+      "ref": "Whus 6:8"
+    },
+    {
+      "arapca": "لَمْ أَنْصِبْ بَعْدِي مَلِكًا وَلَا كَاهِنًا يَبِيعُ الْغُفْرَانَ؛ اخْتَرْتُ خَمْسَةً يَحْمِلُونَ الْعِبْءَ: سِيرَا لِلْأَبْوَابِ، وَمِينَا لِلْمِصْبَاحِ، وَدَارِكَ لِلْقَنَوَاتِ، وَوَارِثًا لِلطَّرِيقِ، وَبِيرا لِشَمَالِ الْحَدِيدِ.",
+      "okunus": "Lem ansıb ba'dî meliken ve lâ kâhinen yebî'u'l-gufrân; ihtertu hamseten yahmilûne'l-ıb'e: Sîrâ li'l-ebvâbi, ve Mînâ li'l-mısbâhı, ve Dârike li'l-kanavâti, ve Vârisen li't-tarîkı, ve Bîrâ li-şemâli'l-hadîd.",
+      "turkce": "Benden sonra ne kral diktim ne de bağışlanma satan rahip; yükü omuzlayacak beş havari seçtim: kapılar için Sera, kandil için Mina, kemerler için Darek, yol için Varis ve kuzeyin demir dağları için Bera.",
+      "ingilizce": "I set neither king nor pardon-selling priest after me; I chose five apostles to bear the weight: Sera for the gates, Mina for the lantern, Darek for the channels, Varis for the road, and Bera for the iron north.",
+      "id": "74861fc62782",
+      "bolum_no": 7,
+      "ayet_no": 1,
+      "durum": "onayli",
+      "konu": "Beş Havari'nin seçilişi (peygamber)",
+      "olusturulma": "2026-12-08T22:07:18.428026Z",
+      "ref": "Whus 7:1"
+    },
+    {
+      "arapca": "نَحْنُ شَرَعْنَا أَنْ يَكُونَ فِي كُلِّ سَاحَةٍ بِئْرٌ مَفْتُوحَةٌ بِلَا قُفْلٍ وَلَا ضَرِيبَةٍ. مَنْ أَغْلَقَ الْمَاءَ بِمِفْتَاحٍ مِنْ نُحَاسٍ فَقَدْ أَعَادَ مِلْكُورَ إِلَى السُّوقِ.",
+      "okunus": "Nahnu şera'nâ en yekûne fî kulli sâhatin bi'run meftûhatun bilâ kuflin ve lâ darîbeh. Men aglaka'l-mâe bi-miftâhın min nuhâsin fe-kad e'âde Milkûra ile's-sûk.",
+      "turkce": "Her meydanda kilitsiz ve vergisiz bir açık kuyu olmasını hükme bağlayan Biziz. Suyu bakır anahtarla kilitleyen, Melkor'u pazara geri çağırmış demektir.",
+      "ingilizce": "We decreed that every square shall hold an open well, without lock or toll. Whoever locks water behind a bronze key has brought Melkor back to the market.",
+      "id": "0671881f871e",
+      "bolum_no": 7,
+      "ayet_no": 2,
+      "durum": "onayli",
+      "konu": "Açık Kuyu Yasası (yaratici)",
+      "olusturulma": "2026-12-08T22:07:18.428031Z",
+      "ref": "Whus 7:2"
+    },
+    {
+      "arapca": "اِجْلِسُوا حَوْلَ مِصْبَاحٍ وَاحِدٍ عَلَى مُسْتَوًى وَاحِدٍ، وَتَدَارَسُوا السُّوَرَ بِلَا خَوْفٍ. إِذَا رَفَعَ أَحَدُكُمْ لِنَفْسِهِ دَرَجَةً فَوْقَ رُؤُوسِكُمْ، فَاعْلَمُوا أَنَّ الْمُبْتَدِئَ قَدْ عَادَ بِثَوْبٍ جَدِيدٍ.",
+      "okunus": "İclisû havle mısbâhın vâhıdin alâ musteven vâhıdin, ve tedâresû's-suvera bilâ havf. İzâ rafe'a ehadukum li-nefsihî deraceten fevka ruûsikum, fa'lemû enne'l-mubtedi'e kad âde bi-sevbin cedîd.",
+      "turkce": "Tek bir kandilin çevresinde aynı hizada oturun, sureleri korkusuzca tartışın. İçinizden biri başlarınızın üstüne tek bir basamak yükseltip kürsü kurarsa, bilin ki Pratisyen yeni bir kılıkla geri dönmüştür.",
+      "ingilizce": "Sit level around a single lantern and question the suras without fear. If one among you raises even a single step above your heads as a pulpit, know that the novice god has returned in a new cloak.",
+      "id": "17424c683f2c",
+      "bolum_no": 7,
+      "ayet_no": 3,
+      "durum": "onayli",
+      "konu": "Kandil Halkası ve kürsü yasağı (peygamber)",
+      "olusturulma": "2026-12-08T22:07:18.428035Z",
+      "ref": "Whus 7:3"
+    },
+    {
+      "arapca": "أَمْسَكُوا مُرَابِيًا قَفَلَ الْبِئْرَ لَيْلًا وَصَاحُوا: اشْنُقُوهُ! فَقَطَعَتْ سِيرَا الْحَبْلَ وَحَكَمَتْ عَلَيْهِ بِأَرْبَعِينَ صَبَاحًا يَحْمِلُ فِيهَا جِرَارَ الْمَاءِ إِلَى التِّلَالِ الْفَقِيرَةِ. عَدْلُ وِهُوسَ يُصْلِحُ الْكَسْرَ وَلَا يَتَلَذَّذُ بِالدَّمِ.",
+      "okunus": "Emsekû murâbiyen kafela'l-bi'ra leylen ve sâhû: uşnukûh! Fe-kata'at Sîra'l-hable ve hakemet aleyhi bi-erba'îne sabâhan yahmilu fîhâ cirâra'l-mâi ile't-tilâli'l-fakîrah. Adlu Vihûse yuslihu'l-kesra ve lâ yetelezzezu bi'd-dem.",
+      "turkce": "Gece kuyuya kilit vuran bir tefeciyi yakalayıp 'Asın!' diye bağırdılar. Sera ipi kesti ve ona kırk sabah yoksul yokuşlara su taşıma cezası verdi. Whus'un adaleti kırığı onarır, kandan haz duymaz.",
+      "ingilizce": "They caught a usurer locking the well by night and shouted, 'Hang him!' Sera cut the rope and sentenced him to forty mornings carrying water jars up the poor hills. The justice of Whus mends the break and takes no pleasure in blood.",
+      "id": "2904a88f6243",
+      "bolum_no": 7,
+      "ayet_no": 4,
+      "durum": "onayli",
+      "konu": "Kırk Testi Cezası ve Sera'nın adaleti",
+      "olusturulma": "2026-12-08T22:07:18.428041Z",
+      "ref": "Whus 7:4"
+    },
+    {
+      "arapca": "فِي زُورِيمَ الْعُلْيَا كَسَرَتْ بِيرا الْأَوْزَانَ الْجَائِرَةَ وَجَعَلَتْ فِي كُلِّ مِسْبَكٍ مِيزَانًا يَرَاهُ الْجَمِيعُ. مَا أَثْقَلَ الدِّينَ إِذَا بَقِيَ فِي الْحَنَاجِرِ، وَمَا أَخَفَّهُ حِينَ يَسْتَقِيمُ فِي السُّوقِ.",
+      "okunus": "Fî Zûrîme'l-ulyâ keserat Bîra'l-evzâne'l-câirata ve ce'alet fî kulli misbekin mîzânen yerâhu'l-cemî'. Mâ eskale'd-dîne izâ bekiye fi'l-hanâciri, ve mâ ehaffehu hîne yestekîmu fi's-sûk.",
+      "turkce": "Zorim-i Ulya'da Bera hileli ağırlıkları kırdı ve her dökümhaneye herkesin görebileceği açık bir terazi koydu. Yalnız boğazlarda kalan inanç ne ağırdır; pazarda doğrulduğunda ise ne hafiftir.",
+      "ingilizce": "In Zorim-i Ulya, Bera smashed the crooked weights and set an open scale in every foundry. How heavy is faith when it stays in the throat, and how light when it stands straight in the market.",
+      "id": "ea5245884c3f",
+      "bolum_no": 7,
+      "ayet_no": 5,
+      "durum": "onayli",
+      "konu": "Bera'nın kuzeydeki demir nizamı",
+      "olusturulma": "2026-12-08T22:07:18.428045Z",
+      "ref": "Whus 7:5"
+    },
+    {
+      "arapca": "عَادَ كَالِينُ فِي خُسُوفِ الْخَرِيفِ بِجَيْشِ الرَّمَادِ، وَمَعَهُ فَاغِنُ سَيِّدُ الْحَدِيدِ وَمُرْتَزِقَةُ كَالْ-فِيشَ. ظَنُّوا أَنَّ الرَّمَادَ يَخْنُقُ الْقَنَوَاتِ وَيُذِيبُ أَلْوَاحَ الطِّينِ.",
+      "okunus": "Âde Kâlînu fî husûfi'l-harîfi bi-ceyşi'r-ramâdi, ve meahu Vârginu seyyidu'l-hadîdi ve murtezikatu Kâl-Vîş. Zannû enne'r-ramâde yahnuku'l-kanavâti ve yuzîbu elvâha't-tîn.",
+      "turkce": "Güz tutulmasının kızıllığında Kaelen, Demir Bey Vargen ve Kal-Vesh paralı mızrakçılarıyla Kül Ordusu'nu toplayıp döndü. Külün su kemerlerini boğacağını, kil tabletleri toza çevireceğini sandılar.",
+      "ingilizce": "In the crimson eclipse of autumn, Kaelen returned with the Army of Ash, flanked by iron-lord Vargen and mercenaries of Kal-Vesh. They thought ash would choke the aqueducts and grind the clay tablets to dust.",
+      "id": "8bfca2301679",
+      "bolum_no": 8,
+      "ayet_no": 1,
+      "durum": "onayli",
+      "konu": "Kül Ordusu ve tutulma gecesi",
+      "olusturulma": "2026-12-08T22:07:18.428053Z",
+      "ref": "Whus 8:1"
+    },
+    {
+      "arapca": "فِي الْيَوْمِ الرَّابِعَ عَشَرَ تَصَدَّعَتِ الْقَنَوَاتُ وَجَاعَتِ الْبُيُوتُ، وَوَقَفَ زِفْرَانُ الشَّيْخُ أَعْزَلَ عَلَى دَرَجِ الْخِزَانَةِ فَسَقَطَ بِرُمْحٍ. لَمْ يَكُنِ النَّصْرُ خُرَافَةً؛ كَانَ جُوعًا وَدَمًا وَصَبْرًا مُرًّا.",
+      "okunus": "Fi'l-yevmi'r-râbi'a aşara tesadda'ati'l-kanavâtu ve câ'ati'l-buyûtu, ve vekafe Zifrânu'ş-şeyhu a'zele alâ dereci'l-hızâneti fe-sekata bi-rumh. Lem yekuni'n-nasru hurâfeten; kâne cû'an ve demen ve sabran murrâ.",
+      "turkce": "On dördüncü günde kemerler yarıldı, evlere açlık girdi; yaşlı Hâkim Zevran kılıçsız hâlde kütüphane basamaklarında tabletleri korurken mızrakla düştü. Zafer bir masal değildi; açlıktı, kandı ve acı bir sabırdı.",
+      "ingilizce": "On the fourteenth day the aqueducts cracked and hunger entered the houses; aged Zevran stood unarmed on the library steps guarding the tablets and fell to a spear. Victory was no fable; it was hunger, blood, and bitter endurance.",
+      "id": "08dae7ad3dab",
+      "bolum_no": 8,
+      "ayet_no": 2,
+      "durum": "onayli",
+      "konu": "Kuşatmanın gerçek acısı ve Hâkim Zevran'ın ölümü",
+      "olusturulma": "2026-12-08T22:07:18.428058Z",
+      "ref": "Whus 8:2"
+    },
+    {
+      "arapca": "حِينَ أُغْلِقَ الْحِصَارُ جَذَبَ الثَّعْلَبُ أَبُو أُذُنَيِ الرَّمَادِ عَبَاءَةَ وَارِثٍ تَحْتَ الْجُرُفِ، فَقَادَهُ مَعَ سِيرَا عَبْرَ نَفَقٍ جَافٍّ نَسِيَهُ النَّاسُ. إِنَّ النَّجَاةَ لِلْيَقِظِ الَّذِي يُصْغِي لِلْأَرْضِ، لَا لِلصَّاخِبِ فَوْقَ الْأَسْوَارِ.",
+      "okunus": "Hîne uglıka'l-hısâru cezebe's-sa'lebu ebû uzuneyi'r-ramâdi abâete Vârisin tahte'l-curufi, fe-kâdehu mea Sîrâ abre nefekın câffin nesiyehu'n-nâs. İnne'n-necâte li'l-yakızı'llezî yusgî li'l-ardı, lâ li's-sâhıbi fevka'l-esvâr.",
+      "turkce": "Çember kapandığında Kül Kulak, uçurum dibinde genç Varis'in pelerinini dişledi ve onunla Sera'yı insanların unuttuğu kuru kireç tünelinden geçirdi. Kurtuluş surda bağıranın değil, toprağı dinleyen uyanığın payıdır.",
+      "ingilizce": "When the ring closed, Ash-Ear tugged young Varis's cloak beneath the cliff and led him and Sera through a dry limestone culvert men had forgotten. Survival belongs to the watchful who listen to the ground, not the loud upon the walls.",
+      "id": "aa6d077cfef2",
+      "bolum_no": 8,
+      "ayet_no": 3,
+      "durum": "onayli",
+      "konu": "Kül Kulak'ın kireç tüneli",
+      "olusturulma": "2026-12-08T22:07:18.428063Z",
+      "ref": "Whus 8:3"
+    },
+    {
+      "arapca": "شَقَّ الْقُبْطَانُ هَارِينُ الْحِصَارَ بِثَلَاثِ سُفُنٍ مِنَ الْقَمْحِ وَقَالَ بِسُخْرِيَةٍ: لَا تَشْكُرُونِي؛ إِنْ سَقَطَتْ تَارْسِيُوسُ لَمْ يَبْقَ مِينَاءٌ أَثِقُ بِمِيزَانِهِ. هَكَذَا يُحَرِّكُ وِهُوسُ حَتَّى الشَّاكِّينَ لِحِفْظِ الْعَدْلِ.",
+      "okunus": "Şakka'l-kubtânu Hârînu'l-hısâra bi-selâsi sufunin mine'l-kamhı ve kâle bi-suhriyeh: lâ teşkurûnî; in sekatat Târsiyûsu lem yebka mînâun esıku bi-mîzânih. Hâkezâ yuharriku Vihûsu hatte'ş-şâkkîne li-hıfzı'l-adl.",
+      "turkce": "Kaptan Haren tahıl yüklü üç gemiyle ablukayı yardı ve alayla dedi: 'Bana minnet duymayın; Tarsius düşerse terazisine güveneceğim tek liman kalmaz.' Whus adaleti korumak için şüphecileri bile böyle harekete geçirir.",
+      "ingilizce": "Captain Haren broke the blockade with three grain ships and said wryly: 'Do not thank me; if Tarsius falls, no harbor remains whose scale I trust.' Thus Whus moves even the skeptics to preserve justice.",
+      "id": "0ae940e30f5c",
+      "bolum_no": 8,
+      "ayet_no": 4,
+      "durum": "onayli",
+      "konu": "Kaptan Haren'in gerçekçi dönüşü",
+      "olusturulma": "2026-12-08T22:07:18.428067Z",
+      "ref": "Whus 8:4"
+    },
+    {
+      "arapca": "خَرَجْتُ أَمَامَ رِمَاحِهِمْ بِشَعْرِي الْوَرْدِيِّ الْمُطْلَقِ فِي ضَوْءِ النَّارِ وَقُلْتُ: أَجِئْتُمْ تَهْدِمُونَ الْقَنَوَاتِ مِنْ أَجْلِ ظِلٍّ أَبْيَضَ لَا يَمْلِكُ إِلَّا الصَّحْرَاءَ؟ فَأَنْزَلُوا الرِّمَاحَ، وَضَرَبَتْ مَطَارِقُ بِيرا كِبَاشَ فَاغِنَ حَتَّى تَحَطَّمَتْ.",
+      "okunus": "Haractu emâme rimâhıhim bi-şa'riye'l-verdiyyi'l-mutlakı fî dav'i'n-nâri ve kultu: e-ci'tum tehdimûne'l-kanavâti min ecli zıllin ebyada lâ yemliku ille's-sahrâ'? Fe-enzelû'r-rimâha, ve darabet metâriku Bîrâ kibâşe Vârgine hattâ tehattamet.",
+      "turkce": "Ateş ışığında gül pembesi saçlarımı rüzgâra bırakıp mızrakların önüne silahsız yürüdüm: 'Elinde çölden başka hiçbir şeyi olmayan tuz beyazı bir gölge için mi su kemeri yıkacaksınız?' Mızraklarını indirdiler ve o an Bera'nın çekiçleri Vargen'in koçbaşlarını parçaladı.",
+      "ingilizce": "I stepped unarmed before their spears, my rose-pink hair loose in the firelight, and asked: 'Have you come to break aqueducts for a salt-white shadow who owns nothing but desert?' They lowered their spears, and in that instant Bera's hammers shattered Vargen's rams.",
+      "id": "02c7e9147503",
+      "bolum_no": 8,
+      "ayet_no": 5,
+      "durum": "onayli",
+      "konu": "Sakiyus'un ateş ışığında silahsız çıkışı (peygamber)",
+      "olusturulma": "2026-12-08T22:07:18.428073Z",
+      "ref": "Whus 8:5"
+    },
+    {
+      "arapca": "سَقَطَ فَاغِنُ بَيْنَ حَدِيدِهِ وَانْكَسَرَ جَيْشُ الرَّمَادِ، وَهَرَبَ كَالِينُ جَرِيحًا إِلَى الرِّيحِ الشَّرْقِيَّةِ. نَحْنُ نُظْهِرُ لَكُمْ أَنَّ النَّصْرَ يُدْفَعُ ثَمَنُهُ، وَأَنَّ الْكِبْرَ لَا يَمُوتُ بِضَرْبَةٍ وَاحِدَةٍ.",
+      "okunus": "Sekata Vârginu beyne hadîdihî ve'nkesera ceyşu'r-ramâdi, ve herabe Kâlînu cerîhan ile'r-rîhı'ş-şarkıyyeh. Nahnu nuzhiru lekum enne'n-nasra yudfe'u semenuhu, ve enne'l-kibra lâ yemûtu bi-darbatin vâhıdeh.",
+      "turkce": "Vargen kendi demirinin arasında düştü, Kül Ordusu dağıldı; Kaelen ise yaralı hâlde doğu rüzgârına karıştı. Zaferin bedeli olduğunu ve kibrin tek darbede ölmediğini size gösteren Biziz.",
+      "ingilizce": "Vargen fell amid his own iron and the Army of Ash broke, while Kaelen fled wounded into the east wind. It is We who show you that victory has its price, and that pride never dies from a single blow.",
+      "id": "1799934256a3",
+      "bolum_no": 8,
+      "ayet_no": 6,
+      "durum": "onayli",
+      "konu": "Kaelen'in yaralı kaçışı (yaratici)",
+      "olusturulma": "2026-12-08T22:07:18.428078Z",
+      "ref": "Whus 8:6"
+    },
+    {
       "arapca": "يَا أَيُّهَا الْمُؤْمِنُونَ بِوِهُوسَ، لَا تَحْبِسُوا الْمَاءَ عَنْ عَطْشَانَ، وَلَا تَلْحَمُوا الرَّصَاصَ تَحْتَ الْمِيزَانِ. إِنَّ الَّذِي يُفْسِدُ الْكَيْلَ يَبِيعُ نَصِيبَهُ مِنَ الْعَذْبِ بِحَفْنَةِ مِلْحٍ.",
       "okunus": "Yâ eyyühe'l-mu'minûne bi-Vihûs, lâ tahbisû'l-mâe an atşân, ve lâ telhamû'r-rasâsa tahte'l-mîzân. İnne'llezî yufsidu'l-keyle yebî'u nasîbehu mine'l-azbi bi-hafneti milh.",
       "turkce": "Ey Whus'a inananlar, suyu susuzdan esirgemeyin ve terazinin altına kurşun lehimlemeyin. Ölçeği bozan, tatlı sudaki payını bir avuç tuza satmış olur.",
       "ingilizce": "O believers in Whus, do not withhold water from the thirsty, nor solder lead beneath the scale. Whoever corrupts the measure sells his share of sweet water for a handful of salt.",
       "id": "79b5f77de650",
-      "bolum_no": 7,
+      "bolum_no": 9,
       "ayet_no": 1,
       "durum": "onayli",
       "konu": "Dinin ilk kuralı: Suyu ve teraziyi kirletme (yaratici)",
       "olusturulma": "2026-12-08T21:45:17.453810Z",
-      "ref": "Whus 7:1"
+      "ref": "Whus 9:1"
     },
     {
       "arapca": "لَا تَرْكَعُوا لِكُرْسِيٍّ مِنْ نُحَاسٍ وَلَا لِدَفْتَرِ تَاجِرٍ يَعُدُّ أَنْفَاسَكُمْ. إِنَّ وِهُوسَ رَبَّ الْعَالَمِينَ لَا يَسْكُنُ فِي صِهْرِيجِ كَاهِنٍ، بَلْ يَكْشِفُ كُلَّ كُرْسِيٍّ مَزِيفٍ.",
@@ -852,12 +1080,12 @@
       "turkce": "Ne bakır bir kürsüye diz çökün ne de nefesinizi sayan tüccar defterine. Âlemlerin Rabbi olan Whus hiçbir rahibin sarnıcında hapis değildir; O her sahte kürsüyü çıplak bırakır.",
       "ingilizce": "Bow neither to a throne of bronze nor to a merchant's ledger counting your breaths. Surely Whus, Lord of the worlds, dwells in no priest's cistern; He strips bare every false seat.",
       "id": "51d242bc6d58",
-      "bolum_no": 7,
+      "bolum_no": 9,
       "ayet_no": 2,
       "durum": "onayli",
       "konu": "Acemi putlara ve sahte kürsülere karşı duruş",
       "olusturulma": "2026-12-08T21:45:17.453818Z",
-      "ref": "Whus 7:2"
+      "ref": "Whus 9:2"
     },
     {
       "arapca": "أَصْلِحُوا مَفَاصِلَ أَبْوَابِكُمْ قَبْلَ أَنْ تَطْلُبُوا مَعْجِزَةً، وَافْتَحُوهَا لِلْغَرِيبِ قَبْلَ أَنْ يَطْرُقَ مَرَّتَيْنِ. يَدٌ مُتَّسِخَةٌ بِالطِّينِ أَحَبُّ عِنْدَ وِهُوسَ مِنْ كَفٍّ نَظِيفَةٍ تَحْرِضُ عَلَى الرَّجْمِ.",
@@ -865,12 +1093,12 @@
       "turkce": "Mucize istemeden önce kapılarınızın menteşesini onarın; yabancı iki kez çalmadan kapınızı açın. Çamura bulanmış bir emekçi eli, Whus katında taşlamayı kışkırtan temiz bir avuçtan daha değerlidir.",
       "ingilizce": "Mend the hinges of your gates before asking for a miracle, and open them to the stranger before he knocks twice. A hand stained with clay is dearer to Whus than a clean palm inciting a stoning.",
       "id": "bfc559d7497a",
-      "bolum_no": 7,
+      "bolum_no": 9,
       "ayet_no": 3,
       "durum": "onayli",
       "konu": "Yabancıya kapı ve emeğin şerefi",
       "olusturulma": "2026-12-08T21:45:17.453825Z",
-      "ref": "Whus 7:3"
+      "ref": "Whus 9:3"
     },
     {
       "arapca": "لَا تَخْجَلُوا مِنْ جَمَالِ أَجْسَادِكُمْ وَلَا تَجْعَلُوا الْجَاذِبِيَّةَ خَطِيئَةً؛ فَمَا أَوْقَظَ وِهُوسُ بِهِ الْقُلُوبَ لَا يُدَنَّسُ بِالْخَوْفِ. لَكِنَّ مَنْ يَسْتَعْبِدُ الْجَسَدَ بِالْقَهْرِ أَوْ يَبِيعُهُ كَالْمِلْحِ فَقَدْ خَانَ الْقَطْرَةَ.",
@@ -878,12 +1106,12 @@
       "turkce": "Bedeninizin güzelliğinden utanmayın, çekiciliği günah saymayın; Whus'un yürekleri uyandırdığı şey korkuyla kirlenmez. Ama bedeni zorla kul eden ya da tuz gibi pazarlayan, ilk damlaya ihanet etmiştir.",
       "ingilizce": "Do not be ashamed of the beauty of your bodies, nor turn allure into sin; what Whus uses to awaken hearts is not defiled by fear. Yet whoever enslaves the body by force or barters it like salt has betrayed the drop.",
       "id": "6db5aec2b8ce",
-      "bolum_no": 7,
+      "bolum_no": 9,
       "ayet_no": 4,
       "durum": "onayli",
       "konu": "Beden, güzellik ve arzu üzerine (peygamber)",
       "olusturulma": "2026-12-08T21:45:17.453835Z",
-      "ref": "Whus 7:4"
+      "ref": "Whus 9:4"
     },
     {
       "arapca": "فِي عَاصِفَةِ تَارْسِيُوسَ غَطَّى دَارِكُ الْأَلْوَاحَ بِعَبَاءَتِهِ، وَقَالَتْ مِينَا لِوَارِثٍ: الْكَلَامُ الطَّوِيلُ يَذُوبُ فِي الْمَطَرِ، وَآيَاتُ وِهُوسَ قَصِيرَةٌ تَشُقُّ الْحَجَرَ وَلَا تُمْحَى.",
@@ -891,12 +1119,12 @@
       "turkce": "Tarsius fırtınasında Darek kil tabletleri peleriniyle örttü; Mina, Varis'e şöyle dedi: 'Uzun ve süslü söz ilk yağmurda erir; Whus'un ayetleri kısadır, taşı yarar ve silinmez.'",
       "ingilizce": "In the storm of Tarsius, Darek shielded the clay tablets with his cloak, and Mina told Varis: 'Long, ornate speech melts in the rain; the verses of Whus are short—they split stone and are never erased.'",
       "id": "59194feab332",
-      "bolum_no": 7,
+      "bolum_no": 9,
       "ayet_no": 5,
       "durum": "onayli",
       "konu": "Fenerin Fitili: Kısa ve keskin söz",
       "olusturulma": "2026-12-08T21:45:17.453843Z",
-      "ref": "Whus 7:5"
+      "ref": "Whus 9:5"
     },
     {
       "arapca": "أَلَا يَا أَهْلَ سِبُويَا وَتَارْسِيُوسَ وَزُورِيمَ وَكَالْ-فِيشَ، وَيَا كُلَّ عَابِرٍ فِي الضَّبَابِ: نَحْنُ لَا نَطْلُبُ جَيْشًا، بَلْ نَطْلُبُ قُلُوبًا تَعْرِفُ طَعْمَ الْعَذْبِ. فَمَنْ يَسْتَجِيبُ قَبْلَ أَنْ يَجِفَّ النَّهْرُ؟",
@@ -904,12 +1132,25 @@
       "turkce": "Ey Sepoya, Tarsius, Zorim-i Ulya, Kal-Vesh halkı ve sisin içinden geçen her yolcu: Biz sizden ordu istemiyoruz; tatlı suyun tadını tanıyan yürekler istiyoruz. Irmak kurumadan kim karşılık verecek?",
       "ingilizce": "O people of Sepoya, Tarsius, Zorim-i Ulya, and Kal-Vesh, and every traveler in the mist: We do not ask for an army, but for hearts that know the taste of sweet water. Who will answer before the river runs dry?",
       "id": "37e769ed3e2f",
-      "bolum_no": 7,
+      "bolum_no": 9,
       "ayet_no": 6,
       "durum": "onayli",
       "konu": "Tüm kentlere ve yeni inançlılara çağrı (yaratici)",
       "olusturulma": "2026-12-08T21:45:17.453854Z",
-      "ref": "Whus 7:6"
+      "ref": "Whus 9:6"
+    },
+    {
+      "arapca": "يَتَحَدَّثُ النَّاسُ عَنْ حَصَاةٍ حَمْرَاءَ تَشُمُّ الْمَطَرَ، وَعَنْ صِهْرِيجٍ سَابِعٍ يَحْفَظُ الْقَطْرَةَ الْأُولَى. الْأُسْطُورَةُ تُدْفِئُ الْحَجَرَ لَكِنَّ الْفُرْنَ يَخْبِزُ الْخُبْزَ؛ مَنْ حَسِبَ الْأُسْطُورَةَ وَاقِعًا غَرِقَ فِي الْوَهْمِ، وَمَنْ أَنْكَرَهَا عَمِيَ عَنْ لُغَةِ الْقَلْبِ.",
+      "okunus": "Yetehaddesu'n-nâsu an hasâtin hamrâe teşummu'l-matara, ve an sıhrîcin sâbi'ın yahfezu'l-katrate'l-ûlâ. El-ustûratu tudfi'u'l-hacara lâkinne'l-furna yahbizu'l-hubz; men hasibe'l-ustûrate vâkı'an garika fi'l-vehmi, ve men enkerahâ amiye an lugati'l-kalb.",
+      "turkce": "Halk yağmur kokan Kızıl Çakıl'dan ve ilk damlayı saklayan Yedinci Sarnıç'tan söz eder. Efsane taşı ısıtır ama ekmeği fırın pişirir; miti çıplak gerçek sanan hayalde boğulur, miti büsbütün inkâr eden ise kalbin diline kör kalır.",
+      "ingilizce": "People speak of the Red Pebble that smells of rain, and of a Seventh Cistern keeping the first drop. Myth warms the stone, yet the oven bakes the bread; whoever mistakes myth for literal fact drowns in illusion, while whoever denies it goes blind to the language of the heart.",
+      "id": "57ab75a75096",
+      "bolum_no": 9,
+      "ayet_no": 7,
+      "durum": "onayli",
+      "konu": "Kızıl Çakıl ve Yedinci Sarnıç mitleri üzerine (peygamber)",
+      "olusturulma": "2026-12-08T22:07:18.428100Z",
+      "ref": "Whus 9:7"
     },
     {
       "arapca": "يَسْأَلُونَكَ أَيْنَ تَذْهَبُ الْقَطْرَةُ إِذَا انْكَسَرَ الْإِنَاءُ: أَتَضِيعُ فِي الرَّمْلِ أَمْ تَعُودُ إِلَى الْيَدِ الَّتِي شَقَّتْهَا؟ قُلْ: نَحْنُ نَعْلَمُ مَجْرَى الْمَاءِ تَحْتَ التُّرَابِ، وَلَيْسَ كُلُّ مَا يَغِيبُ عَنْ عَيْنِكَ يَفْنَى.",
@@ -917,12 +1158,12 @@
       "turkce": "Sana sorarlar: 'Testi kırılınca damla nereye gider — kumda yok mu olur, yoksa onu yaran ele mi döner?' De ki: Toprağın altındaki suyun yatağını bilen Biziz; gözünden kaybolan her şey yok olmuş mudur sanırsın?",
       "ingilizce": "They ask you where the drop goes when the vessel breaks: does it vanish in the sand, or return to the hand that split it? Say: We know the course of water beneath the earth—does everything that leaves your sight truly perish?",
       "id": "bc0c41b0f516",
-      "bolum_no": 8,
+      "bolum_no": 10,
       "ayet_no": 1,
       "durum": "onayli",
       "konu": "Ölüm sonrası ve damlanın dönüşü (yaratici)",
       "olusturulma": "2026-12-08T21:45:17.453862Z",
-      "ref": "Whus 8:1"
+      "ref": "Whus 10:1"
     },
     {
       "arapca": "لَيْسَ بَعْدَ الْخُمُودِ الْأَوَّلِ قَصْرٌ مِنْ ذَهَبٍ لِلْمُتَاجِرِينَ، وَلَا نَارٌ يَشْتَرُونَ مِنْهَا النَّجَاةَ بِالْفِضَّةِ. بَلْ ضَفَّةٌ لَا جِدَارَ لَهَا؛ فَمَنْ عَاشَ لِلْمِلْحِ، هَلْ يَحْتَمِلُ صَفَاءَ مَائِهَا؟",
@@ -930,12 +1171,12 @@
       "turkce": "İlk Sönüş'ün ötesinde tüccarlara altından saraylar yok; gümüşle kurtuluş satın alacakları bir pazar da yok. Yalnızca duvarsız bir kıyı var; ömrünü tuz için harcayan, o suyun berraklığına dayanabilir mi?",
       "ingilizce": "Beyond the First Quenching there is no palace of gold for bargainers, nor a market where silver buys escape. There is only a shore without walls; could one who lived for salt endure the clarity of its water?",
       "id": "9a1e7eab9fa6",
-      "bolum_no": 8,
+      "bolum_no": 10,
       "ayet_no": 2,
       "durum": "onayli",
       "konu": "İlk Sönüş'ün ötesi ve belirsiz kıyı",
       "olusturulma": "2026-12-08T21:45:17.453869Z",
-      "ref": "Whus 8:2"
+      "ref": "Whus 10:2"
     },
     {
       "arapca": "قَالُوا: لَوْ شَاءَ وِهُوسُ لَمَحَا كَالِينَ فِي لَحْظَةٍ، فَلِمَاذَا أَبْقَى الظِّلَّ فِي الصَّحْرَاءِ؟ لَوْلَا الْمِلْحُ كَيْفَ تَعْرِفُ الْعَذْبَ، وَلَوْلَا الِاخْتِيَارُ أَيُّ مَعْنًى لِبَيْعَتِكَ؟",
@@ -943,12 +1184,12 @@
       "turkce": "Dediler ki: 'Whus dileseydi Kaelen'i bir anda silerdi; gölgeyi çölde neden sağ bıraktı?' Tuz olmasaydı tatlıyı nasıl tanırdın; seçme ihtimalin olmasaydı biatının ne anlamı kalırdı?",
       "ingilizce": "They said: 'Had Whus willed, He would have erased Kaelen in an instant—why did He leave the shadow in the desert?' Without salt, how would you know the sweet; without the choice, what weight would your pledge hold?",
       "id": "ec39e5be1209",
-      "bolum_no": 8,
+      "bolum_no": 10,
       "ayet_no": 3,
       "durum": "onayli",
       "konu": "Kötülük ve Kaelen neden sağ bırakıldı?",
       "olusturulma": "2026-12-08T21:45:17.453877Z",
-      "ref": "Whus 8:3"
+      "ref": "Whus 10:3"
     },
     {
       "arapca": "هُوَ وِهُوسُ الَّذِي لَا يَحْتَاجُ إِلَى إِيمَانِكُمْ وَلَا يَزِيدُهُ شُكْرُكُمْ شَيْئًا. فَلِمَاذَا يَشُقُّ لَكُمُ الْعُيُونَ تَحْتَ الرَّمْلِ؟ فَكِّرْ: أَتُعْطِي الشَّمْسُ نُورَهَا لِأَنَّهَا تَحْتَاجُ إِلَى الظِّلِّ؟",
@@ -956,12 +1197,12 @@
       "turkce": "O ki sizin inancınıza muhtaç olmayan Whus'tur; şükrünüz O'na hiçbir şey katmaz. Öyleyse neden kumun altından gözeler açar? Düşün: güneş ışığını gölgeye muhtaç olduğu için mi verir?",
       "ingilizce": "He is Whus, who has no need of your faith, and your gratitude adds nothing to Him. Why, then, does He open springs beneath the sand? Think: does the sun give its light because it needs the shadow?",
       "id": "d91e1b166933",
-      "bolum_no": 8,
+      "bolum_no": 10,
       "ayet_no": 4,
       "durum": "onayli",
       "konu": "Muhtaç olmayan yaratıcı neden çağırır?",
       "olusturulma": "2026-12-08T21:45:17.453884Z",
-      "ref": "Whus 8:4"
+      "ref": "Whus 10:4"
     },
     {
       "arapca": "سَأَلُونِي عَنْ وَجْهِ الْمَوْتِ فَلَمْ أَعِدْهُمْ بِمَا لَمْ أَرَهُ. قُلْتُ لَهُمْ: اُنْظُرُوا إِلَى الْمِيزَانِ الَّذِي تَحْمِلُونَهُ الْيَوْمَ؛ فَرُبَّمَا لَا يَسْأَلُكَ وِهُوسُ غَدًا إِلَّا عَمَّا سَكَبْتَهُ وَعَمَّا حَبَسْتَهُ.",
@@ -969,12 +1210,12 @@
       "turkce": "Bana ölümün yüzünü sordular; görmediğim şeyi vaat etmedim. Dedim ki: Bugün elinde tuttuğun teraziye bak; belki de yarın Whus sana yalnızca neyi döktüğünü ve neyi hapsettiğini soracaktır.",
       "ingilizce": "They asked me the face of death, and I promised them nothing I had not seen. I said: Look at the scale you hold today; perhaps tomorrow Whus will ask you only what you poured out and what you hoarded.",
       "id": "f4d846a19971",
-      "bolum_no": 8,
+      "bolum_no": 10,
       "ayet_no": 5,
       "durum": "onayli",
       "konu": "Ölümün yankısı ve terazinin sorusu (peygamber)",
       "olusturulma": "2026-12-08T21:45:17.453892Z",
-      "ref": "Whus 8:5"
+      "ref": "Whus 10:5"
     },
     {
       "arapca": "كُلُّ نَبِيٍّ يَصْمُتُ عِنْدَ حَافَّةِ السُّؤَالِ الْأَخِيرِ، لِئَلَّا يَظُنَّ الْإِنْسَانُ أَنَّهُ أَحَاطَ بِالْبَحْرِ. إِذَا جَفَّ النَّهْرُ تَكَلَّمَ الْحَصَى؛ فَمَاذَا يَقُولُ حِينَ تَصْمُتُ أَنْتَ؟",
@@ -982,12 +1223,25 @@
       "turkce": "Her elçi son sorunun kıyısında susar ki insan denizi avucuna sığdırdığını sanmasın. Irmak kuruduğunda çakıllar konuşur; peki sen sustuğunda senin ardından ne söyleyecekler?",
       "ingilizce": "Every messenger falls silent at the edge of the final question, lest mortals imagine they have encompassed the sea. When the river dries, the pebbles speak; what will they say when you fall silent?",
       "id": "b91ac3cbebbb",
-      "bolum_no": 8,
+      "bolum_no": 10,
       "ayet_no": 6,
       "durum": "onayli",
       "konu": "Sessizlik ve ucu açık sır",
       "olusturulma": "2026-12-08T21:45:17.453901Z",
-      "ref": "Whus 8:6"
+      "ref": "Whus 10:6"
+    },
+    {
+      "arapca": "ثَعْلَبٌ لَمْ يَبْنِ مَعْبَدًا وَلَمْ يَحْمِلْ مِفْتَاحًا عَرَفَ رَائِحَةَ الْغَدْرِ قَبْلَ كُلِّ الْكَهَنَةِ. أَفَتَظُنُّ أَنَّ وِهُوسَ يَقِيسُ الْقُرْبَ بِعَدَدِ الْأَحْجَارِ الَّتِي تَرْفَعُهَا فَوْقَ رَأْسِكَ؟",
+      "okunus": "Sa'lebun lem yebni ma'beden ve lem yahmil miftâhan arefe râihate'l-gadri kable kulli'l-keheneh. E-fe-tezunnu enne Vihûse yekîsu'l-kurbe bi-adedi'l-ahcâri'lletî terfa'uhâ fevka ra'sik?",
+      "turkce": "Ne tapınak kurmuş ne anahtar taşımış bir tilki, ihanetin kokusunu bütün rahiplerden önce tanıdı. Yoksa Whus'un yakınlığı, başının üstüne dizdiğin taşların sayısıyla ölçtüğünü mü sanırsın?",
+      "ingilizce": "A fox that built no temple and carried no key recognized the scent of treachery before every priest. Do you imagine Whus measures nearness by the number of stones you stack above your head?",
+      "id": "1e122f4ee145",
+      "bolum_no": 10,
+      "ayet_no": 7,
+      "durum": "onayli",
+      "konu": "Tilki ve tapınak sorusu",
+      "olusturulma": "2026-12-08T22:07:18.428124Z",
+      "ref": "Whus 10:7"
     },
     {
       "arapca": "اِجْتَمَعَتْ سِبُويَا وَتَارْسِيُوسُ عَلَى عَهْدِ النَّهْرَيْنِ، وَأَرْسَلَتْ بِيرا خَاتَمَ الْحَدِيدِ مِنَ الشَّمَالِ، وَخَجِلَ تُجَّارُ كَالْ-فِيشَ مِنْ تَزْوِيرِ الْمِيزَانِ. إِذَا اسْتَقَامَ النَّهْرُ اسْتَقَامَتِ الضِّفَافُ.",
@@ -995,12 +1249,12 @@
       "turkce": "Sepoya ile Rasit'ul Tarsius, İki Irmak Ahdi'nde birleşti; kuzeyden Bera demir mührünü gönderdi, Kal-Vesh tüccarları teraziye hile katmaya cüret edemedi. Irmak doğrulduğunda kıyılar da doğrulur.",
       "ingilizce": "Sepoya and Rasit'ul Tarsius joined in the Covenant of the Two Rivers; Bera sent the iron seal from the north, and the merchants of Kal-Vesh dared not rig the scale. When the river runs straight, the banks straighten too.",
       "id": "62f1a79ea537",
-      "bolum_no": 9,
+      "bolum_no": 11,
       "ayet_no": 1,
       "durum": "onayli",
       "konu": "İki Irmak Ahdi ve yabancı elçiler",
       "olusturulma": "2026-12-08T21:45:17.453907Z",
-      "ref": "Whus 9:1"
+      "ref": "Whus 11:1"
     },
     {
       "arapca": "نَقَشَتْ سَاكِيُوسُ السُّوَرَ الْأُولَى عَلَى الطِّينِ الْمَشْوِيِّ، وَسَلَّمَتِ الْأَمَانَةَ إِلَى مِينَا وَسِيرَا وَوَارِثٍ. لَمْ تَتْرُكْ لَهُمْ عَرْشًا وَلَا تَاجًا؛ فَالْأَمَانَةُ لَا تَحْتَاجُ إِلَى مَلِكٍ.",
@@ -1008,12 +1262,12 @@
       "turkce": "Sakiyus ilk sureleri pişmiş kile kazıttı ve emaneti Mina'ya, Sera'ya ve büyüyen Varis'e bıraktı. Ardında ne taht bıraktı ne taç; çünkü emanetin krala ihtiyacı yoktur.",
       "ingilizce": "Sakiyus had the first suras carved into fired clay and entrusted the charge to Mina, Sera, and young Varis. She left them neither throne nor crown; a trust has no need of a king.",
       "id": "76fd0a9545c5",
-      "bolum_no": 9,
+      "bolum_no": 11,
       "ayet_no": 2,
       "durum": "onayli",
       "konu": "Kil tabletlerin emaneti",
       "olusturulma": "2026-12-08T21:45:17.453914Z",
-      "ref": "Whus 9:2"
+      "ref": "Whus 11:2"
     },
     {
       "arapca": "شَابَ شَعْرِي الَّذِي كَانَ بِلَوْنِ الْوَرْدِ، وَمَشَيْتُ وَحْدِي عِنْدَ الْمَغِيبِ إِلَى مُلْتَقَى مِيرَا وَكِيفَ. لَا تَبْحَثُوا عَنْ قَبْرٍ تَعْبُدُونَهُ؛ فَالْمَاءُ لَا يُدْفَنُ، وَأَنَا لَمْ أَكُنْ سِوَى صَدًى لِاسْمِ وِهُوسَ.",
@@ -1021,12 +1275,12 @@
       "turkce": "Gül pembesi saçlarıma ak düştüğünde gün batımında yalnız başıma Mera ile Kef'in birleştiği yere yürüdüm. Tapacağınız bir mezar aramayın; su gömülmez ve ben Whus'un adının yankısından başka bir şey değildim.",
       "ingilizce": "When grey touched my rose-pink hair, I walked alone at dusk to where Mera and Kef meet. Do not search for a grave to worship; water cannot be buried, and I was never more than an echo of the name of Whus.",
       "id": "deb4bf86930a",
-      "bolum_no": 9,
+      "bolum_no": 11,
       "ayet_no": 3,
       "durum": "onayli",
       "konu": "Sakiyus'un vedası (peygamber)",
       "olusturulma": "2026-12-08T21:45:17.453919Z",
-      "ref": "Whus 9:3"
+      "ref": "Whus 11:3"
     },
     {
       "arapca": "لَمْ يَجِدُوا لَهَا أَثَرًا عِنْدَ الصَّبَاحِ، سِوَى خَلْخَالٍ مِنْ نُحَاسٍ وَسَطْرٍ مَحْفُورٍ عَلَى الْحَجَرِ: يَمُرُّ النَّبِيُّ، وَيَجْرِي الْمَاءُ، وَوِهُوسُ وَحْدَهُ يَبْقَى.",
@@ -1034,12 +1288,25 @@
       "turkce": "Ertesi sabah ondan geriye hiçbir iz bulamadılar; yalnızca suyun kıyısında bir pirinç halhal ve taşa kazınmış tek bir satır: 'Peygamber geçer, su akar, yalnız Whus kalır.'",
       "ingilizce": "At morning they found no trace of her save a brass anklet beside the water and a single line carved in stone: 'The messenger passes, the water flows, and Whus alone remains.'",
       "id": "740ccaf8595f",
-      "bolum_no": 9,
+      "bolum_no": 11,
       "ayet_no": 4,
       "durum": "onayli",
       "konu": "Kıyıda kalan pirinç halhal",
       "olusturulma": "2026-12-08T21:45:17.453923Z",
-      "ref": "Whus 9:4"
+      "ref": "Whus 11:4"
+    },
+    {
+      "arapca": "جَلَسَ الثَّعْلَبُ أَبُو أُذُنَيِ الرَّمَادِ صَامِتًا بِجَانِبِ الْخَلْخَالِ، يَنْظُرُ إِلَى مُلْتَقَى النَّهْرَيْنِ كَآخِرِ شَاهِدٍ. فَلَمَّا اقْتَرَبَتْ مِينَا وَسِيرَا الْتَفَتَ مَرَّةً وَاحِدَةً، ثُمَّ مَضَى فِي الْقَصَبِ وَلَمْ يَلْتَفِتْ.",
+      "okunus": "Celese's-sa'lebu ebû uzuneyi'r-ramâdi sâmiten bi-cânibi'l-halhâli, yenzuru ilâ multeka'n-nehreyni ke-âhıri şâhid. Fe-lemme'kterabet Mînâ ve Sîra'ltefete merraten vâhıdeten, sümme madâ fi'l-kasabi ve lem yeltefit.",
+      "turkce": "Kül Kulak pirinç halhalın yanında sessizce oturmuş, son tanık gibi iki ırmağın birleştiği yeri izliyordu. Mina ile Sera yaklaşınca bir kez dönüp baktı, sonra sazlıkların içine yürüyüp bir daha arkasına bakmadı.",
+      "ingilizce": "Ash-Ear sat silently beside the brass anklet, watching the meeting of the two rivers like a final witness. When Mina and Sera approached, the fox glanced back once, then trotted into the reeds and did not look back.",
+      "id": "eaf370bf1823",
+      "bolum_no": 11,
+      "ayet_no": 5,
+      "durum": "onayli",
+      "konu": "Kıyıda Kül Kulak'ın sessiz tanıklığı",
+      "olusturulma": "2026-12-08T22:07:18.428141Z",
+      "ref": "Whus 11:5"
     },
     {
       "arapca": "نَحْنُ أَتْمَمْنَا الْحِكَايَةَ بَيْنَ النَّهْرَيْنِ، وَتَرَكْنَا الْبَابَ مَفْتُوحًا لِكُلِّ جِيلٍ يَأْتِي بَعْدَكُمْ. هُوَ وِهُوسُ رَبُّ الْعَالَمِينَ؛ قَدْ عَرَفْتَ الْعَذْبَ وَالْمَالِحَ، فَعَلَى أَيِّ ضَفَّةٍ سَتَقِفُ؟",
@@ -1047,12 +1314,12 @@
       "turkce": "İki ırmak arasındaki anlatıyı Biz tamamladık; sizden sonra gelecek her kuşak için kapıyı açık bıraktık. O ki âlemlerin Rabbi olan Whus'tur; tatlıyı da tuzluyu da öğrendin — şimdi hangi kıyıda duracaksın?",
       "ingilizce": "We have completed the telling between the two rivers, and left the gate open for every generation after you. He is Whus, Lord of the worlds; you have come to know the sweet and the salt—upon which shore will you stand?",
       "id": "2524eeabd300",
-      "bolum_no": 9,
-      "ayet_no": 5,
+      "bolum_no": 11,
+      "ayet_no": 6,
       "durum": "onayli",
       "konu": "Kanonun son mührü ve açık soru (yaratici)",
       "olusturulma": "2026-12-08T21:45:17.453928Z",
-      "ref": "Whus 9:5"
+      "ref": "Whus 11:6"
     }
   ]
 }
