@@ -631,7 +631,7 @@ WEB_HTML = """<!DOCTYPE html>
             </select>
             <select id="cevir-agiz" style="min-width:210px" title="Anlatım ağzı">
               <option value="ilahi">İlahi Anlatıcı (3. Perde)</option>
-              <option value="yaratici">Yaratıcı Ağzı (Whus)</option>
+              <option value="yaratici">Yaratıcı Ağzı (Whus · Biz / O ki)</option>
               <option value="peygamber">Peygamber Ağzı (Sakiyus)</option>
             </select>
           </div>

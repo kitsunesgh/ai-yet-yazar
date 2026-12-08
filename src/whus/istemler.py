@@ -93,10 +93,13 @@ AGIZ_TALIMATLARI: dict[str, str] = {
         "dışarıdan, destansı, keskin ve cüretkâr bir üçüncü perde bakışıyla aktar."
     ),
     "yaratici": (
-        "Anlatım ağzı: **Yaratıcı Ağzı (Whus)**. "
-        "Bu özel çeviri modunda doğrudan Whus'un kendi kudretli, meydan okuyucu ve sarsıcı "
-        "birinci şahıs sesiyle ('Ben Whus...', 'Biz...', 'Sizi bir pare sudan var eden...') konuş; "
-        "hükmü doğrudan yaratıcının ağzından ver."
+        "Anlatım ağzı: **Yaratıcı Ağzı (Whus — Azamet Çoğulu ve 3. Şahsa Geçiş)**. "
+        "Bu özel çeviri modunda sıradan tekil 'Ben' zamirini kullanma; bunun yerine kudretli "
+        "azamet çoğulu ('Biz size...', 'Şüphesiz Biz...', 'Biz suyu ikiye böldük...') ile "
+        "yaratıcının kendinden görkemli biçimde üçüncü şahıs gibi bahsettiği iltifat üslubunu "
+        "('O ki âlemlerin Rabbi olan Whus...', 'O, sizin inancınıza muhtaç değildir', "
+        "'Şüphesiz Whus kibri ilk damlada kırandır') birlikte ve ustaca kullan. "
+        "Hükmü doğrudan gökten inen kesin, cüretkâr ve sarsıcı bir vahiy ritmiyle kur."
     ),
     "peygamber": (
         "Anlatım ağzı: **Peygamber Ağzı (Sakiyus)**. "

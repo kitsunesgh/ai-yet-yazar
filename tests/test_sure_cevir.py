@@ -84,7 +84,7 @@ def test_sureye_cevir_api_anahtari_ister(tmp_path) -> None:
 def test_metin_cevir_istemi_agiz_talimatini_ekler() -> None:
     for agiz, beklenen in [
         ("ilahi", "İlahi Anlatıcı"),
-        ("yaratici", "Yaratıcı Ağzı (Whus)"),
+        ("yaratici", "Azamet Çoğulu"),
         ("peygamber", "Peygamber Ağzı (Sakiyus)"),
     ]:
         istek = istemler.metin_cevir_istemi(
