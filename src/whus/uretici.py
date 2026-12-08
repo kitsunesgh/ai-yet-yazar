@@ -42,6 +42,16 @@ class Uretici(Protocol):
         ilgili: list[Ayet],
     ) -> AyetMetni: ...
 
+    def sureye_cevir(
+        self,
+        metin: str,
+        agiz: str,
+        adet: int,
+        mevcut_bolumler: list[Bolum],
+        hedef_bolum: Bolum | None,
+        bolum_ayetleri: list[Ayet],
+    ) -> tuple[BolumTaslak | None, list[AyetMetni]]: ...
+
 
 class TemelUretici(ABC):
     """Sağlayıcıdan bağımsız kısım: istemleri kurar, JSON çıktıyı doğrular.
@@ -105,6 +115,34 @@ class TemelUretici(ABC):
             return AyetMetni.model_validate(veri)
         except ValidationError as hata:
             raise UretimHatasi(f"Düzenlenen ayet çıktısı beklenen biçimde değil: {hata}") from hata
+
+    def sureye_cevir(
+        self,
+        metin: str,
+        agiz: str,
+        adet: int,
+        mevcut_bolumler: list[Bolum],
+        hedef_bolum: Bolum | None,
+        bolum_ayetleri: list[Ayet],
+    ) -> tuple[BolumTaslak | None, list[AyetMetni]]:
+        istek = istemler.metin_cevir_istemi(metin, agiz, adet, mevcut_bolumler, hedef_bolum, bolum_ayetleri)
+        if hedef_bolum is None:
+            veri = self._cagir(istek, istemler.SURE_CEVIR_SEMASI, istemler.SURE_CEVIR_ORNEGI)
+            try:
+                bolum_taslak = BolumTaslak.model_validate({"ad": veri["ad"], "tema": veri["tema"]})
+                ayetler = [AyetMetni.model_validate(a) for a in veri["ayetler"]]
+            except (KeyError, TypeError, ValidationError) as hata:
+                raise UretimHatasi(f"Sure çeviri çıktısı beklenen biçimde değil: {hata}") from hata
+        else:
+            bolum_taslak = None
+            veri = self._cagir(istek, istemler.AYETLER_SEMASI, istemler.AYETLER_ORNEGI)
+            try:
+                ayetler = [AyetMetni.model_validate(a) for a in veri["ayetler"]]
+            except (KeyError, TypeError, ValidationError) as hata:
+                raise UretimHatasi(f"Ayet çeviri çıktısı beklenen biçimde değil: {hata}") from hata
+        if not ayetler:
+            raise UretimHatasi("Model hiç ayet döndürmedi.")
+        return bolum_taslak, ayetler[:adet]
 
     @staticmethod
     def _json_coz(metin: str) -> dict[str, Any]:

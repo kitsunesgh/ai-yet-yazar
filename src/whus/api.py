@@ -10,7 +10,7 @@ import openai
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 
-from . import __version__
+from . import __version__, istemler
 from .config import Ayarlar, ayarlari_yukle
 from .kanon import BolumDoluHatasi, BulunamadiHatasi, KanonDeposu
 from .kart import ayet_karti_svg
@@ -23,6 +23,9 @@ from .models import (
     BolumIstek,
     BolumOzet,
     ElleAyetIstek,
+    KokenBolumu,
+    MetinCevirIstek,
+    SureCevirYaniti,
     TaslakDuzenleIstek,
     TaslakGuncelleIstek,
     UretimYaniti,
@@ -122,6 +125,28 @@ def create_app(
     @app.get("/saglik", tags=["genel"])
     def saglik() -> dict:
         return {"durum": "ok", "surum": __version__, "saglayici": ayarlar.saglayici, "model": ayarlar.model}
+
+    @app.get("/koken", response_model=list[KokenBolumu], tags=["genel"])
+    def koken_getir() -> list[KokenBolumu]:
+        return [KokenBolumu(**b) for b in istemler.koken_bolumleri(ayarlar.koken_yolu)]
+
+    @app.post(
+        "/sureye-cevir",
+        response_model=SureCevirYaniti,
+        status_code=201,
+        tags=["bölümler", "ayetler"],
+        dependencies=[Depends(yazma_yetkisi)],
+    )
+    def sureye_cevir(istek: MetinCevirIstek) -> SureCevirYaniti:
+        bolum, uretilen, elenen = servis.metni_sureye_cevir(
+            istek.metin,
+            istek.agiz,
+            istek.adet,
+            bolum_no=istek.bolum_no,
+            konu=istek.konu,
+        )
+        ozet = BolumOzet(**bolum.model_dump(), ayet_sayisi=len(depo.onayli_ayetler(bolum.no)))
+        return SureCevirYaniti(bolum=ozet, uretilen=uretilen, elenen=elenen)
 
     @app.get("/bolumler", response_model=list[BolumOzet], tags=["bölümler"])
     def bolumleri_listele() -> list[BolumOzet]:

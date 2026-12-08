@@ -623,6 +623,30 @@ WEB_HTML = """<!DOCTYPE html>
       <!-- SEKME 2: ATÖLYE (ÜRETİM VE TASLAKLAR) -->
       <section id="panel-atolye" class="panel">
         <div class="studio-block">
+          <h3>Metni Sureye / Ayetlere Çevir</h3>
+          <div class="studio-desc">Köken dosyasından (<code>whus_koken.md</code>) bir kıssa seç ya da herhangi bir metin yapıştır; seçtiğin anlatım ağzıyla doğrudan yeni bir sureye veya mevcut sureye ayet olarak çevirsin.</div>
+          <div class="field-row" style="margin-bottom:10px">
+            <select id="koken-sec" class="grow" onchange="kokenDoldur()">
+              <option value="">Kökenden bölüm seç (isteğe bağlı)…</option>
+            </select>
+            <select id="cevir-agiz" style="min-width:210px" title="Anlatım ağzı">
+              <option value="ilahi">İlahi Anlatıcı (3. Perde)</option>
+              <option value="yaratici">Yaratıcı Ağzı (Whus)</option>
+              <option value="peygamber">Peygamber Ağzı (Sakiyus)</option>
+            </select>
+          </div>
+          <textarea id="cevir-metin" rows="5" maxlength="8000" placeholder="Kökenden bir kıssa seç ya da sureye çevirmek istediğin herhangi bir yazıyı buraya yaz…"></textarea>
+          <div class="field-row" style="margin-top:10px">
+            <select id="cevir-bolum" class="grow" title="Hedef sure">
+              <option value="">Yeni Sure Oluştur</option>
+            </select>
+            <input id="cevir-konu" class="grow" maxlength="300" placeholder="Konu etiketi (isteğe bağlı)" />
+            <input id="cevir-adet" type="number" min="1" max="12" value="4" style="width:92px" title="Ayet adedi (1–12)" />
+            <button id="btn-cevir" class="btn btn-primary" onclick="metniSureyeCevir()">Sureye Çevir</button>
+          </div>
+        </div>
+
+        <div class="studio-block">
           <h3>Yeni Sure Aç</h3>
           <div class="studio-desc">Her sure kendi bütüncül temasına ve Arapça, Türkçe, İngilizce adına sahiptir; ayetler bu surelerin altında toplanır.</div>
           <div class="field-row">
@@ -754,6 +778,7 @@ WEB_HTML = """<!DOCTYPE html>
 
     let seciliBolumNo = null;
     let aktifSekme = 'kanon';
+    let kokenListesi = [];
     const ayetOnbellegi = new Map();
     let toastTimer = null;
 
@@ -900,10 +925,13 @@ WEB_HTML = """<!DOCTYPE html>
       const bl = document.getElementById('bolum-listesi');
       const sel = document.getElementById('secili-bolum');
       const elleSel = document.getElementById('elle-bolum');
+      const cevirSel = document.getElementById('cevir-bolum');
+      const oncekiCevir = cevirSel.value;
       if (!bolumler.length) {
         bl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz sure yok.</div>';
         sel.innerHTML = '<option value="">Önce sure oluşturun</option>';
         elleSel.innerHTML = '<option value="">Önce sure oluşturun</option>';
+        cevirSel.innerHTML = '<option value="">Yeni Sure Oluştur</option>';
         seciliBolumNo = null;
         document.getElementById('bolum-detay').innerHTML =
           '<div class="empty-note">Kanonda henüz sure bulunmuyor. İlk sureyi açmak için Atölye sekmesine geçin.</div>';
@@ -920,7 +948,20 @@ WEB_HTML = """<!DOCTYPE html>
         ).join('');
         sel.innerHTML = opsiyonlar;
         elleSel.innerHTML = opsiyonlar;
+        cevirSel.innerHTML = '<option value="">Yeni Sure Oluştur</option>' + bolumler.map(b =>
+          `<option value="${b.no}" ${String(b.no) === oncekiCevir ? 'selected' : ''}>Mevcut: Sure ${b.no} · ${esc(b.ad.turkce)}</option>`
+        ).join('');
         await bolumSec(seciliBolumNo, false);
+      }
+
+      if (!kokenListesi.length) {
+        try {
+          kokenListesi = await api('/koken');
+          const kSel = document.getElementById('koken-sec');
+          kSel.innerHTML = '<option value="">Kökenden bölüm seç (isteğe bağlı)…</option>' + kokenListesi.map((k, i) =>
+            `<option value="${i}">${esc(k.baslik)}</option>`
+          ).join('');
+        } catch {}
       }
 
       const taslaklar = await api('/taslaklar');
@@ -1037,6 +1078,41 @@ WEB_HTML = """<!DOCTYPE html>
         mesaj(`Sure ${no} (${ad}) silindi.`);
         await yukle();
       } catch (e) { mesaj(e.message, true); }
+    }
+
+    function kokenDoldur() {
+      const idx = document.getElementById('koken-sec').value;
+      if (idx === '') return;
+      const item = kokenListesi[Number(idx)];
+      if (!item) return;
+      document.getElementById('cevir-metin').value = item.metin;
+      document.getElementById('cevir-konu').value = item.baslik;
+      mesaj(`Köken bölümü yüklendi: ${item.baslik}`);
+    }
+
+    async function metniSureyeCevir() {
+      const btn = document.getElementById('btn-cevir');
+      const metin = document.getElementById('cevir-metin').value.trim();
+      const agiz = document.getElementById('cevir-agiz').value;
+      const bolumDeger = document.getElementById('cevir-bolum').value;
+      const bolum_no = bolumDeger ? Number(bolumDeger) : null;
+      const konu = document.getElementById('cevir-konu').value.trim() || null;
+      const adet = Number(document.getElementById('cevir-adet').value || 4);
+      if (metin.length < 10) return mesaj('Çevrilecek metin en az 10 karakter olmalıdır.', true);
+      if (adet < 1 || adet > 12) return mesaj('Ayet sayısı 1 ile 12 arasında olmalıdır.', true);
+      btn.disabled = true;
+      mesaj('Metin seçilen ağızla sureye/ayetlere çevriliyor…');
+      try {
+        const r = await api('/sureye-cevir', {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ metin, agiz, adet, bolum_no, konu }),
+        });
+        seciliBolumNo = r.bolum.no;
+        mesaj(`Sure ${r.bolum.no} (${r.bolum.ad.turkce}) için ${r.uretilen.length} taslak ayet üretildi.`);
+        await yukle();
+      } catch (e) { mesaj(e.message, true); }
+      finally { btn.disabled = false; }
     }
 
     async function bolumOlustur() {

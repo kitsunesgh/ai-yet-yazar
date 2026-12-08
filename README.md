@@ -76,6 +76,8 @@ Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sis
 | `GET` | `/ayetler/{bolum}/{ayet}/kart.svg` | Onaylı ayet için paylaşılabilir SVG kartı üretir |
 | `GET` | `/ayetler/ara?q=ışık` | Kanonda arar |
 | `GET` | `/gunun-ayeti` | Her gün değişen bir ayet |
+| `GET` | `/koken` | `prompts/whus_koken.md` içindeki seçilebilir anlatı bölümlerini listeler |
+| `POST` | `/sureye-cevir` | Köken bölümünü veya serbest metni seçilen ağızla (`ilahi`, `yaratici`, `peygamber`) sureye/ayetlere çevirir |
 | `GET` | `/saglik` | Servis durumu, kullanılan sağlayıcı ve model |
 
 ## Ayarlar

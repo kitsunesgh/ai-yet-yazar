@@ -76,6 +76,33 @@ class SahteUretici:
             ingilizce="Arrogance breaks at the first drop by the decree of Whus.",
         )
 
+    def sureye_cevir(
+        self,
+        metin: str,
+        agiz: str,
+        adet: int,
+        mevcut_bolumler: list[Bolum],
+        hedef_bolum: Bolum | None,
+        bolum_ayetleri: list[Ayet],
+    ) -> tuple[BolumTaslak | None, list[AyetMetni]]:
+        self.son_cevir_cagrisi = {
+            "metin": metin,
+            "agiz": agiz,
+            "adet": adet,
+            "hedef_bolum": hedef_bolum,
+        }
+        bolum_taslak = (
+            None
+            if hedef_bolum is not None
+            else BolumTaslak(
+                ad=BolumAdi(arapca="الْمِيزَانُ", turkce="Terazi", ingilizce="The Scale"),
+                tema=f"Kaynak metinden ({agiz}) sure",
+            )
+        )
+        sonuc = [ORNEK_AYETLER[(self.sira + i) % len(ORNEK_AYETLER)] for i in range(adet)]
+        self.sira += adet
+        return bolum_taslak, sonuc
+
 
 def ayarlar_olustur(tmp_path: Path, api_anahtari: str | None = None) -> Ayarlar:
     return Ayarlar(
@@ -86,6 +113,7 @@ def ayarlar_olustur(tmp_path: Path, api_anahtari: str | None = None) -> Ayarlar:
         api_anahtari=api_anahtari,
         host="127.0.0.1",
         port=8000,
+        koken_yolu=PROJE_KOKU / "prompts" / "whus_koken.md",
     )
 
 

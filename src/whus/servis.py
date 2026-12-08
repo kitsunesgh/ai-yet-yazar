@@ -65,3 +65,33 @@ class WhusServisi:
         ilgili = self.depo.ara(taslak.konu, limit=ILGILI_BAGLAM_SINIRI, haric_bolum=taslak.bolum_no)
         yeni = self.uretici.ayet_duzenle(bolum, taslak.konu, taslak, yonerge, bolum_ayetleri, ilgili)
         return self.depo.taslak_guncelle(ayet_id, **yeni.model_dump())
+
+    def metni_sureye_cevir(
+        self,
+        metin: str,
+        agiz: str,
+        adet: int,
+        bolum_no: int | None = None,
+        konu: str | None = None,
+    ) -> tuple[Bolum, list[Ayet], int]:
+        """Köken bölümünü veya serbest metni seçilen anlatım ağzıyla sureye/ayetlere çevirir."""
+        hedef_bolum = self.depo.bolum(bolum_no) if bolum_no is not None else None
+        bolum_ayetleri = self.depo.onayli_ayetler(bolum_no)[-BOLUM_BAGLAM_SINIRI:] if bolum_no is not None else []
+        mevcut_bolumler = self.depo.bolumler()
+
+        bolum_taslak, metinler = self.uretici.sureye_cevir(
+            metin, agiz, adet, mevcut_bolumler, hedef_bolum, bolum_ayetleri
+        )
+        bolum = hedef_bolum if hedef_bolum is not None else self.depo.bolum_ekle(bolum_taslak)  # type: ignore[arg-type]
+
+        karsilastirilacak: list[AyetMetni] = list(self.depo.tum_ayetler())
+        kabul: list[AyetMetni] = []
+        for m in metinler:
+            if any(benzerlik(m, eski) >= BENZERLIK_ESIGI for eski in karsilastirilacak):
+                continue
+            kabul.append(m)
+            karsilastirilacak.append(m)
+
+        konu_etiketi = (konu or "").strip() or f"{bolum.ad.turkce} ({agiz})"
+        kaydedilen = self.depo.taslak_ekle(bolum.no, konu_etiketi, kabul) if kabul else []
+        return bolum, kaydedilen, len(metinler) - len(kabul)

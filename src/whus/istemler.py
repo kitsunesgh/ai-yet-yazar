@@ -46,6 +46,17 @@ BOLUM_SEMASI = {
     "additionalProperties": False,
 }
 
+SURE_CEVIR_SEMASI = {
+    "type": "object",
+    "properties": {
+        "ad": BOLUM_SEMASI["properties"]["ad"],
+        "tema": {"type": "string"},
+        "ayetler": {"type": "array", "items": AYET_METNI_SEMASI},
+    },
+    "required": ["ad", "tema", "ayetler"],
+    "additionalProperties": False,
+}
+
 
 # JSON modunda (DeepSeek) modele biçimi göstermek için örnekler. Yalnızca yapıyı
 # gösterir; içerik yer tutucudur, model bunları kopyalamamalıdır.
@@ -67,6 +78,32 @@ BOLUM_ORNEGI = {
         "ingilizce": "<İngilizce bölüm adı>",
     },
     "tema": "<bölümün temasını anlatan bir iki cümle>",
+}
+
+SURE_CEVIR_ORNEGI = {
+    "ad": BOLUM_ORNEGI["ad"],
+    "tema": BOLUM_ORNEGI["tema"],
+    "ayetler": [_AYET_ORNEGI],
+}
+
+AGIZ_TALIMATLARI: dict[str, str] = {
+    "ilahi": (
+        "Anlatım ağzı: **İlahi Anlatıcı (3. Perde)**. "
+        "Whus'tan her zaman üçüncü şahısla ('Whus' ya da 'O') bahset; olayları ve hükümleri "
+        "dışarıdan, destansı, keskin ve cüretkâr bir üçüncü perde bakışıyla aktar."
+    ),
+    "yaratici": (
+        "Anlatım ağzı: **Yaratıcı Ağzı (Whus)**. "
+        "Bu özel çeviri modunda doğrudan Whus'un kendi kudretli, meydan okuyucu ve sarsıcı "
+        "birinci şahıs sesiyle ('Ben Whus...', 'Biz...', 'Sizi bir pare sudan var eden...') konuş; "
+        "hükmü doğrudan yaratıcının ağzından ver."
+    ),
+    "peygamber": (
+        "Anlatım ağzı: **Peygamber Ağzı (Sakiyus)**. "
+        "Doğrudan Whus'un peygamberi Sakiyus'un gözünden ve cüretkâr sesiyle konuş; tanıklığını, "
+        "Sepoya'ya, Tarsius'a veya insanlara seslenişini birinci şahısla aktarırken yaratıcıdan "
+        "daima 'Whus', 'O' ya da 'âlemlerin Rabbi olan Whus' diye üçüncü şahısla bahset."
+    ),
 }
 
 
@@ -193,4 +230,82 @@ def ayet_duzenle_istemi(
         "dört biçimi (tam harekeli Arapça, okunuş, rafine Türkçe, yalın İngilizce) eksiksiz ve birbiriyle "
         "anlamca tam uyumlu hâle getir."
     )
+    return "\n\n".join(parcalar)
+
+
+def koken_bolumleri(yol: Path | None) -> list[dict[str, str]]:
+    """Köken dosyasındaki ## ve ### anlatı bölümlerini seçilebilir parçalar olarak ayırır."""
+    if yol is None or not yol.exists():
+        return []
+    metin = _yorumlari_at(yol.read_text(encoding="utf-8"))
+    satirlar = metin.splitlines()
+    bolumler: list[dict[str, str]] = []
+    baslik: str | None = None
+    govde: list[str] = []
+    atla = False
+
+    def kaydet() -> None:
+        if baslik is None or atla:
+            return
+        icerik = "\n".join(govde).strip()
+        if len(icerik) >= 20:
+            bolumler.append({"baslik": baslik, "metin": icerik})
+
+    for satir in satirlar:
+        if satir.startswith("## ") or satir.startswith("### "):
+            kaydet()
+            yeni_baslik = satir.lstrip("#").strip()
+            if satir.startswith("## ") and yeni_baslik.lower().startswith("kişiler"):
+                baslik = None
+                govde = []
+                atla = True
+                continue
+            if satir.startswith("## "):
+                atla = False
+            if not atla:
+                baslik = yeni_baslik
+                govde = []
+        elif baslik is not None and not atla:
+            govde.append(satir)
+
+    kaydet()
+    return bolumler
+
+
+def metin_cevir_istemi(
+    metin: str,
+    agiz: str,
+    adet: int,
+    mevcut_bolumler: list[Bolum],
+    hedef_bolum: Bolum | None,
+    bolum_ayetleri: list[Ayet],
+) -> str:
+    parcalar: list[str] = []
+    if hedef_bolum is not None:
+        parcalar.append(f"<bolum>\n{_bolum_satiri(hedef_bolum)}\n</bolum>")
+        if bolum_ayetleri:
+            satirlar = "\n".join(_ayet_satiri(a) for a in bolum_ayetleri)
+            parcalar.append(f"<bolumun_onceki_ayetleri>\n{satirlar}\n</bolumun_onceki_ayetleri>")
+    elif mevcut_bolumler:
+        satirlar = "\n".join(_bolum_satiri(b) for b in mevcut_bolumler)
+        parcalar.append(f"<mevcut_bolumler>\n{satirlar}\n</mevcut_bolumler>")
+
+    parcalar.append(f"<anlatim_agzi>\n{AGIZ_TALIMATLARI[agiz]}\n</anlatim_agzi>")
+    parcalar.append(f"<kaynak_metin>\n{metin.strip()}\n</kaynak_metin>")
+
+    if hedef_bolum is None:
+        parcalar.append(
+            f"Yukarıdaki kaynak metni temel alarak Whus kanonu için **yeni bir sure** ve bu metni ayet diline "
+            f"dönüştüren tam olarak **{adet} ayet** oluştur. Sureye Arapça (harekeli), Türkçe ve İngilizce "
+            "kısa ve çarpıcı bir ad ile bir-iki cümlelik 'tema' yaz. Ayetler seçilen anlatım ağzına kesin "
+            "biçimde uysun; düz özet yapmak yerine Whus'un cüretkâr, imgeli, ritmik ayet diline çevirsin. "
+            f"'ayetler' dizisinde tam olarak {adet} öğe döndür."
+        )
+    else:
+        parcalar.append(
+            f"Yukarıdaki kaynak metni temel alarak seçili sureye eklenmek üzere tam olarak **{adet} ayet** yaz. "
+            "Ayetler seçilen anlatım ağzına kesin biçimde uysun, kaynak metnin ruhunu ve olaylarını düz "
+            "özetlemeden Whus'un cüretkâr, imgeli ve ritmik ayet diline çevirsin; önceki ayetlerle tutarlı "
+            f"olsun ve hiçbirini tekrar etmesin. 'ayetler' dizisinde tam olarak {adet} öğe döndür."
+        )
     return "\n\n".join(parcalar)
