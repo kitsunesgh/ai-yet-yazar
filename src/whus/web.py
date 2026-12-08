@@ -24,10 +24,26 @@ WEB_HTML = """<!DOCTYPE html>
       --brass-soft: rgba(148, 104, 37, 0.1);
       --sage: #234e3c;
       --crimson: #8f2d2a;
+      --hover-tint: rgba(29, 27, 24, 0.04);
       --serif: 'Cormorant Garamond', Georgia, serif;
       --arabic: 'Amiri', 'Traditional Arabic', serif;
       --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="dark"] {
+      --paper: #12110f;
+      --paper-alt: #1a1815;
+      --paper-deep: #24211c;
+      --ink: #ece5d8;
+      --ink-soft: #bfb5a4;
+      --muted: #8b8172;
+      --rule: #2c2822;
+      --brass: #c99d4c;
+      --brass-soft: rgba(201, 157, 76, 0.14);
+      --sage: #2f6b52;
+      --crimson: #c2514d;
+      --hover-tint: rgba(236, 229, 216, 0.05);
     }
 
     * { box-sizing: border-box; }
@@ -137,7 +153,7 @@ WEB_HTML = """<!DOCTYPE html>
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
     .chapter-item:hover {
-      background: rgba(29, 27, 24, 0.04);
+      background: var(--hover-tint);
       color: var(--ink);
     }
     .chapter-item.active {
@@ -527,6 +543,7 @@ WEB_HTML = """<!DOCTYPE html>
       </div>
 
       <div class="sidebar-footer">
+        <button id="theme-btn" class="key-toggle" onclick="temaDegistir()">☀ Açık Tema</button>
         <button class="key-toggle" onclick="anahtarKutusuAc()">⚿ API Anahtarı Ayarla</button>
         <div id="key-box" class="key-box">
           <input id="api-key" type="password" placeholder="X-API-Key" style="width:100%" />
@@ -638,6 +655,18 @@ WEB_HTML = """<!DOCTYPE html>
   <div id="toast" class="toast"></div>
 
   <script>
+    function temaUygula(tema) {
+      document.documentElement.setAttribute('data-theme', tema);
+      localStorage.setItem('whus_theme', tema);
+      const btn = document.getElementById('theme-btn');
+      if (btn) btn.textContent = tema === 'dark' ? '☀ Açık Tema' : '☾ Koyu Tema';
+    }
+    function temaDegistir() {
+      const mevcut = document.documentElement.getAttribute('data-theme') || 'dark';
+      temaUygula(mevcut === 'dark' ? 'light' : 'dark');
+    }
+    temaUygula(localStorage.getItem('whus_theme') || 'dark');
+
     const keyInput = document.getElementById('api-key');
     keyInput.value = localStorage.getItem('whus_api_key') || '';
     keyInput.addEventListener('change', () => localStorage.setItem('whus_api_key', keyInput.value.trim()));

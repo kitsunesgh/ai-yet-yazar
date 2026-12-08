@@ -110,18 +110,25 @@ class ClaudeUretici(TemelUretici):
         return self._client
 
     def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]:
-        response = self.client.beta.messages.create(
-            model=self.model,
-            max_tokens=MAX_TOKENS,
-            betas=[FALLBACK_BETA],
-            fallbacks="default",
-            system=self._sistem(),
-            output_config={
-                "effort": self.effort,
-                "format": {"type": "json_schema", "schema": sema},
-            },
-            messages=[{"role": "user", "content": istek}],
-        )
+        try:
+            response = self.client.beta.messages.create(
+                model=self.model,
+                max_tokens=MAX_TOKENS,
+                betas=[FALLBACK_BETA],
+                fallbacks="default",
+                system=self._sistem(),
+                output_config={
+                    "effort": self.effort,
+                    "format": {"type": "json_schema", "schema": sema},
+                },
+                messages=[{"role": "user", "content": istek}],
+            )
+        except TypeError as hata:
+            if "authentication method" in str(hata).lower():
+                raise anthropic.AnthropicError(
+                    "Claude API anahtarı bulunamadı (.env dosyasında ANTHROPIC_API_KEY tanımlayın veya WHUS_SAGLAYICI=deepseek kullanın)"
+                ) from hata
+            raise
 
         if response.stop_reason == "refusal":
             aciklama = getattr(response.stop_details, "explanation", None) if response.stop_details else None

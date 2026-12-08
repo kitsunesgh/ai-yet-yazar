@@ -68,3 +68,12 @@ def test_okunus_uzerinden_arama(istemci: TestClient) -> None:
     sonuc = istemci.get("/ayetler/ara", params={"q": "yes'elu"}).json()
     assert len(sonuc) == 1
     assert sonuc[0]["ref"] == "Whus 1:1"
+
+
+def test_anahtarsiz_claude_503_doner(tmp_path, monkeypatch) -> None:
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
+    ayarlar = ayarlar_olustur(tmp_path)
+    istemci = TestClient(create_app(ayarlar, KanonDeposu(ayarlar.kanon_yolu)))
+    yanit = istemci.post("/bolumler", json={"tema": "zaman"})
+    assert yanit.status_code == 503
