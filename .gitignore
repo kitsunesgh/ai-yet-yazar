@@ -30,3 +30,9 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Whus
+data/*.tmp
+
+# .env.example paylasilan sablondur, takip edilsin
+!.env.example

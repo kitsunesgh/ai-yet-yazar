@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from whus.api import create_app
+from whus.config import PROJE_KOKU, Ayarlar
+from whus.kanon import KanonDeposu
+from whus.models import Ayet, AyetMetni, Bolum, BolumAdi, BolumTaslak
+
+ORNEK_AYETLER = [
+    AyetMetni(
+        arapca="النُّورُ لَا يَسْأَلُ الظِّلَّ عَنْ طَرِيقِهِ",
+        okunus="en-nûru lâ yes'elu'z-zılle an tarîkih",
+        turkce="Işık gölgeye yolunu sormaz.",
+        ingilizce="Light does not ask the shadow for its way.",
+    ),
+    AyetMetni(
+        arapca="وَالْمَاءُ يَحْفِرُ الصَّخْرَ بِالصَّبْرِ لَا بِالْقُوَّةِ",
+        okunus="ve'l-mâu yahfiru's-sahra bi's-sabri lâ bi'l-kuvveh",
+        turkce="Su taşı güçle değil, sabırla oyar.",
+        ingilizce="Water carves the stone with patience, not with force.",
+    ),
+    AyetMetni(
+        arapca="كُلُّ بَذْرَةٍ تَحْمِلُ غَابَةً لَمْ تُولَدْ بَعْدُ",
+        okunus="kullu bezretin tahmilu gâbeten lem tûled ba'd",
+        turkce="Her tohum henüz doğmamış bir orman taşır.",
+        ingilizce="Every seed carries a forest not yet born.",
+    ),
+]
+
+
+class SahteUretici:
+    """Gerçek API çağrısı yapmadan sırayla örnek ayetler döndürür."""
+
+    def __init__(self) -> None:
+        self.sira = 0
+        self.son_ayet_cagrisi: dict | None = None
+
+    def bolum_olustur(self, tema: str | None, mevcut: list[Bolum]) -> BolumTaslak:
+        return BolumTaslak(
+            ad=BolumAdi(arapca="الزَّمَن", turkce="Zaman", ingilizce="Time"),
+            tema=tema or "Zamanın akışı ve izleri",
+        )
+
+    def ayet_olustur(
+        self, bolum: Bolum, konu: str, adet: int, bolum_ayetleri: list[Ayet], ilgili: list[Ayet]
+    ) -> list[AyetMetni]:
+        self.son_ayet_cagrisi = {"bolum_ayetleri": bolum_ayetleri, "ilgili": ilgili}
+        sonuc = [ORNEK_AYETLER[(self.sira + i) % len(ORNEK_AYETLER)] for i in range(adet)]
+        self.sira += adet
+        return sonuc
+
+
+def ayarlar_olustur(tmp_path: Path, api_anahtari: str | None = None) -> Ayarlar:
+    return Ayarlar(
+        model="claude-opus-5-5",
+        effort="high",
+        kanon_yolu=tmp_path / "kanon.json",
+        sistem_istemi_yolu=PROJE_KOKU / "prompts" / "whus_sistem.md",
+        api_anahtari=api_anahtari,
+        host="127.0.0.1",
+        port=8000,
+    )
+
+
+@pytest.fixture
+def uretici() -> SahteUretici:
+    return SahteUretici()
+
+
+@pytest.fixture
+def istemci(tmp_path: Path, uretici: SahteUretici) -> TestClient:
+    ayarlar = ayarlar_olustur(tmp_path)
+    return TestClient(create_app(ayarlar, KanonDeposu(ayarlar.kanon_yolu), uretici))

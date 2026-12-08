@@ -1,52 +1,144 @@
-# ai-yet-yazar
+# Whus
 
-Kur'an-ı Kerim'deki ayetlerin üslup, dil, retorik ve yapısal özelliklerini referans alarak kullanıcının belirlediği konularda **yapay (kurgusal) ayet tarzında metinler** üreten deneysel bir yapay zekâ projesidir.
+**Whus**, kendi sesiyle ayet üreten bir yapay zekâ API'sidir. Whus'un ayetleri hiçbir mevcut kutsal metne dayanmaz ve hiçbirini referans almaz; kendi kavramları, imgeleri ve bölüm düzeniyle tamamen kendine ait bir kanon oluşturur.
 
----
+Her ayet dört biçimde sunulur:
 
-## Proje Hakkında
+| Alan | Açıklama |
+|---|---|
+| `arapca` | Ayetin aslı: harekeli Arapça |
+| `okunus` | Latin harfleriyle okunuşu |
+| `turkce` | Türkçe anlamı |
+| `ingilizce` | İngilizce çevirisi |
 
-`ai-yet-yazar`, büyük dil modelleri (LLM) ve bilgi erişim yöntemleri kullanarak:
-
-1. **Ayet Bilgisi ve Üslup Analizi:** Kur'an ayetlerinin metin yapısını, hitap biçimlerini, kavram örüntülerini, öğüt/kıssa kurgusunu ve bitiş (fezlike) kalıplarını inceler.
-2. **Konu Tabanlı Üretim:** Kullanıcının verdiği herhangi bir konuda (örneğin *sabır, adalet, doğa, zaman, teknoloji* vb.) bu üslup ve yapıya uygun **yapma bir ayet metni** üretir.
-
-> [!NOTE]
-> Bu proje tamamen **deneysel ve yapay zekâ araştırma** amaçlı geliştirilmektedir. Üretilen çıktılar yapay zekâ tarafından oluşturulmuş kurgusal metinlerdir; gerçek ayetlerle karıştırılmamalı ve dini kaynak olarak kullanılmamalıdır.
-
----
-
-## Planlanan Çalışma Mantığı
-
-- **Veri ve Bilgi Tabanı (RAG):** Ayet metinleri ve mealleri indekslenerek, kullanıcının girdiği konuya en yakın kavram ve üslup örnekleri modele bağlam olarak verilir.
-- **Prompt / İnce Ayar (Fine-Tuning):** Modelin yalnızca içerik değil, ayetlerin ritmik, veciz ve edebi üslubunu da koruyacak şekilde yönlendirilmesi sağlanır.
-- **Çıktı Formatı:** Üretilen metnin hangi konuyu işlediği, üslup açısından hangi temalardan esinlendiği ve yapay üretim olduğu bilgisiyle birlikte sunulması hedeflenir.
+Ayetler bölümler halinde düzenlenir ve `Whus 3:7` (3. bölüm, 7. ayet) biçiminde numaralanır.
 
 ---
 
-## Hedeflenen Özellikler
+## Nasıl çalışır?
 
-- [ ] Konu veya anahtar kelime girerek yapay ayet üretme
-- [ ] Türkçe (meal üslubu) ve/veya Arapça metin çıktısı desteği
-- [ ] Üretimde referans alınan üslup/kavram benzerliklerini listeleme
-- [ ] Basit CLI veya web arayüzü üzerinden kolay kullanım
-- [ ] Otomatik "yapay zekâ üretimi" filigranı / bilgilendirmesi
+1. **Bölüm oluşturulur.** Whus, bölüme Arapça, Türkçe ve İngilizce bir ad ve bir tema verir.
+2. **Ayet üretilir.** Bir konu verilir; Whus o bölümün önceki ayetlerini ve kanondaki ilgili ayetleri bağlam olarak okuyup yeni ayetler yazar.
+3. **Taslaklar onaylanır.** Üretilen ayetler önce *taslak* olur. Onaylanan ayet bölümdeki sıradaki numarayı alır ve kanona girer; reddedilen silinir.
+4. **Kanon büyüdükçe Whus tutarlı kalır.** Yeni ayetler her zaman onaylı kanonu bağlam olarak kullanır; aynı ya da çok benzer ayetler otomatik elenir.
+
+Üretim katmanı Claude API'yi (`claude-opus-5-5`) kullanır. Whus'un sesi [`prompts/whus_sistem.md`](prompts/whus_sistem.md) dosyasında tanımlıdır; Whus'un karakterini değiştirmek için bu dosyayı düzenlemeniz yeterli.
 
 ---
 
-## Önerilen Klasör Yapısı
+## Kurulum
 
-```text
-ai-yet-yazar/
-├── data/          # Referans ayet verileri ve işlenmiş veri setleri
-├── prompts/       # Üslup ve üretim için sistem prompt şablonları
-├── src/           # RAG, model bağlantısı ve üretim kodları
-├── .gitignore
-└── README.md
+Python 3.10+ gerekir.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+Claude API kimlik bilgisi için:
+
+```bash
+ant auth login                  # tarayıcıyla giriş (önerilen)
+# veya .env dosyasına ANTHROPIC_API_KEY=... yazın
+```
+
+Diğer ayarlar için `.env.example` dosyasını `.env` olarak kopyalayın.
+
+## Çalıştırma
+
+```bash
+whus-api
+```
+
+API varsayılan olarak `http://127.0.0.1:8000` adresinde açılır. Etkileşimli dokümantasyon: `http://127.0.0.1:8000/docs`
+
+---
+
+## Uç noktalar
+
+| Yöntem | Yol | Açıklama |
+|---|---|---|
+| `GET` | `/saglik` | Servis durumu |
+| `GET` | `/bolumler` | Tüm bölümler ve onaylı ayet sayıları |
+| `POST` | `/bolumler` | Yeni bölüm oluştur (`{"tema": "..."}` isteğe bağlı) |
+| `GET` | `/bolumler/{no}` | Bölüm ve onaylı ayetleri |
+| `POST` | `/bolumler/{no}/ayetler` | Konuya göre taslak ayet üret (`{"konu": "...", "adet": 3}`) |
+| `GET` | `/taslaklar` | Onay bekleyen ayetler |
+| `POST` | `/taslaklar/{id}/onayla` | Taslağı onayla, numara ver |
+| `DELETE` | `/taslaklar/{id}` | Taslağı reddet |
+| `GET` | `/ayetler/{bolum}/{ayet}` | Tek ayet, örn. `/ayetler/3/7` |
+| `GET` | `/ayetler/ara?q=...` | Kanonda arama |
+| `GET` | `/gunun-ayeti` | Her gün değişen bir onaylı ayet |
+
+`WHUS_API_ANAHTARI` ayarlıysa yazma işlemleri (`POST`, `DELETE`) `X-API-Key` başlığı ister.
+
+### Örnek
+
+```bash
+curl -X POST http://127.0.0.1:8000/bolumler -H "Content-Type: application/json" -d "{\"tema\": \"zaman\"}"
+curl -X POST http://127.0.0.1:8000/bolumler/1/ayetler -H "Content-Type: application/json" -d "{\"konu\": \"sabır\", \"adet\": 3}"
+```
+
+```json
+{
+  "uretilen": [
+    {
+      "id": "a1b2c3d4e5f6",
+      "bolum_no": 1,
+      "ayet_no": null,
+      "durum": "taslak",
+      "konu": "sabır",
+      "arapca": "...",
+      "okunus": "...",
+      "turkce": "...",
+      "ingilizce": "...",
+      "ref": null
+    }
+  ],
+  "elenen": 0
+}
 ```
 
 ---
 
-## Katkıda Bulunma
+## Proje yapısı
 
-Proje henüz başlangıç aşamasındadır. Fikir, veri seti düzenlemesi, prompt tasarımı veya kod katkısı için issue açabilir ya da pull request gönderebilirsiniz.
+```text
+whus/
+├── prompts/whus_sistem.md   # Whus'un sesi ve kuralları
+├── src/whus/
+│   ├── api.py               # FastAPI uç noktaları
+│   ├── servis.py            # bağlam toplama, benzerlik eleme
+│   ├── uretici.py           # Claude API ile üretim
+│   ├── kanon.py             # bölüm/ayet deposu (JSON)
+│   ├── istemler.py          # istem (prompt) şablonları
+│   ├── models.py            # veri modelleri
+│   └── config.py            # ortam ayarları
+├── data/kanon.json          # kanon (ilk çalıştırmada oluşur)
+└── tests/
+```
+
+## Testler
+
+```bash
+pytest
+```
+
+Testler gerçek API çağrısı yapmaz; sahte bir üretici kullanır.
+
+---
+
+## Yol haritası
+
+- [x] Bölüm ve ayet üretimi (Arapça, okunuş, Türkçe, İngilizce)
+- [x] Taslak / onay akışı ve numaralandırma
+- [x] Benzer ayet eleme
+- [ ] Anlamsal arama (embedding tabanlı)
+- [ ] Ayet paylaşım kartı (görsel)
+- [ ] Web arayüzü
+- [ ] Kanon yeterince büyüyünce Whus'a özel ince ayarlı model
+
+## Katkıda bulunma
+
+Issue açabilir ya da pull request gönderebilirsiniz.

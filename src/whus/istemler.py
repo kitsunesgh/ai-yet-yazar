@@ -1,0 +1,102 @@
+"""Üretim istemleri (prompt) ve yapılandırılmış çıktı şemaları."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from .models import Ayet, Bolum
+
+AYET_METNI_SEMASI = {
+    "type": "object",
+    "properties": {
+        "arapca": {"type": "string"},
+        "okunus": {"type": "string"},
+        "turkce": {"type": "string"},
+        "ingilizce": {"type": "string"},
+    },
+    "required": ["arapca", "okunus", "turkce", "ingilizce"],
+    "additionalProperties": False,
+}
+
+AYETLER_SEMASI = {
+    "type": "object",
+    "properties": {"ayetler": {"type": "array", "items": AYET_METNI_SEMASI}},
+    "required": ["ayetler"],
+    "additionalProperties": False,
+}
+
+BOLUM_SEMASI = {
+    "type": "object",
+    "properties": {
+        "ad": {
+            "type": "object",
+            "properties": {
+                "arapca": {"type": "string"},
+                "turkce": {"type": "string"},
+                "ingilizce": {"type": "string"},
+            },
+            "required": ["arapca", "turkce", "ingilizce"],
+            "additionalProperties": False,
+        },
+        "tema": {"type": "string"},
+    },
+    "required": ["ad", "tema"],
+    "additionalProperties": False,
+}
+
+
+def sistem_istemi(yol: Path) -> str:
+    """Whus'un sistem istemini okur; düzenleyici notları (HTML yorumları) atılır."""
+    metin = yol.read_text(encoding="utf-8")
+    return re.sub(r"<!--.*?-->\s*", "", metin, flags=re.DOTALL).strip()
+
+
+def _bolum_satiri(bolum: Bolum) -> str:
+    return f"{bolum.no}. {bolum.ad.turkce} ({bolum.ad.arapca} / {bolum.ad.ingilizce}): {bolum.tema}"
+
+
+def _ayet_satiri(ayet: Ayet) -> str:
+    return f"[{ayet.ref}] {ayet.arapca}\n    TR: {ayet.turkce}"
+
+
+def bolum_istemi(tema: str | None, mevcut: list[Bolum]) -> str:
+    parcalar = []
+    if mevcut:
+        satirlar = "\n".join(_bolum_satiri(b) for b in mevcut)
+        parcalar.append(f"<mevcut_bolumler>\n{satirlar}\n</mevcut_bolumler>")
+    else:
+        parcalar.append("Kanonda henüz hiç bölüm yok; bu ilk bölüm olacak.")
+
+    if tema:
+        parcalar.append(f"<tema>{tema}</tema>\nYeni bölüm bu temayı işlesin.")
+    else:
+        parcalar.append("Yeni bölümün temasını sen seç; mevcut bölümlerle örtüşmesin.")
+
+    parcalar.append(
+        "Whus kanonu için yeni bir bölüm oluştur. Bölüme Arapça (harekeli), Türkçe ve İngilizce "
+        "kısa bir ad ver; adlar aynı anlamı taşısın. 'tema' alanına bölümün neyi işlediğini "
+        "anlatan bir iki cümlelik Türkçe açıklama yaz."
+    )
+    return "\n\n".join(parcalar)
+
+
+def ayet_istemi(bolum: Bolum, konu: str, adet: int, bolum_ayetleri: list[Ayet], ilgili: list[Ayet]) -> str:
+    parcalar = [f"<bolum>\n{_bolum_satiri(bolum)}\n</bolum>"]
+
+    if bolum_ayetleri:
+        satirlar = "\n".join(_ayet_satiri(a) for a in bolum_ayetleri)
+        parcalar.append(f"<bolumun_onceki_ayetleri>\n{satirlar}\n</bolumun_onceki_ayetleri>")
+
+    if ilgili:
+        satirlar = "\n".join(_ayet_satiri(a) for a in ilgili)
+        parcalar.append(f"<kanondan_ilgili_ayetler>\n{satirlar}\n</kanondan_ilgili_ayetler>")
+
+    parcalar.append(f"<konu>{konu}</konu>")
+    parcalar.append(
+        f"Bu bölüm için verilen konuyu işleyen {adet} yeni ayet yaz. "
+        "Ayetler bölümün temasıyla uyumlu olsun, önceki ayetlerin devamı gibi okunsun, "
+        "Whus'un kavramlarını tutarlı kullansın ve önceki hiçbir ayeti tekrar etmesin. "
+        f"'ayetler' dizisinde tam olarak {adet} öğe döndür."
+    )
+    return "\n\n".join(parcalar)
