@@ -22,6 +22,16 @@ def test_ana_sayfa_sunulur(istemci: TestClient) -> None:
     assert "xpanny" in yanit.text
 
 
+def test_ana_sayfa_karakter_rehberi_ve_arastirma_duzeni(istemci: TestClient) -> None:
+    metin = istemci.get("/").text
+    assert 'id="karakter-ara"' in metin
+    assert 'id="karakterler"' in metin
+    for ad in ("Nareya", "Melkor", "Odsius", "Sera", "Mina", "Darek", "Varis", "Bera", "Zevran", "Kül Kulak", "Talin"):
+        assert ad in metin
+    assert 'id="arastirma-icindekiler"' in metin
+    assert 'id="arastirma-ilerleme"' in metin
+
+
 def test_atolye_arayuzu_sunulur(istemci: TestClient) -> None:
     yanit = istemci.get("/atolye")
     assert yanit.status_code == 200

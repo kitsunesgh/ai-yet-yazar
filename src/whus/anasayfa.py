@@ -15,7 +15,7 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
   <meta name="description" content="Whus kanonunun ayetlerini oku, ara ve Whus'un elçisi Sakiyus'a sor." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
   <style>
     /* Atölye (web.py) ile aynı renk ve yazı değişkenleri */
     :root {
@@ -158,61 +158,68 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     .panel { display: none; }
     .panel.active { display: block; }
 
-    /* Araştırmalar penceresi (xpanny) */
-    .research-header {
-      background: var(--paper-alt);
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--brass);
-      padding: 22px 24px;
-      margin-bottom: 26px;
+    /* Araştırmalar penceresi (xpanny) — uzun okuma düzeni */
+    #panel-arastirmalar { --okuma: 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+    .research-progress {
+      position: sticky; top: 0; z-index: 5; height: 3px; margin: -4px 0 18px;
+      background: var(--rule);
     }
+    .research-progress span { display: block; height: 100%; width: 0; background: var(--brass); transition: width 0.1s linear; }
+    .research-wrap { max-width: 720px; margin: 0 auto; }
+    .research-header { text-align: center; padding: 18px 8px 26px; margin-bottom: 26px; border-bottom: 1px solid var(--rule); }
     .research-kicker {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--brass);
-      margin-bottom: 6px;
+      font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em;
+      color: var(--brass); margin-bottom: 12px;
     }
     .research-title {
-      font-family: var(--serif);
-      font-size: 1.9rem;
-      font-weight: 600;
-      margin: 0 0 8px;
-      line-height: 1.18;
+      font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 600;
+      margin: 0 auto 14px; line-height: 1.12; max-width: 22ch; text-wrap: balance;
     }
     .research-meta {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px;
+      font-family: var(--mono); font-size: 0.74rem; color: var(--muted);
     }
+    .research-meta b { color: var(--ink-soft); font-weight: 500; }
+    .research-toc {
+      background: var(--paper-alt); border: 1px solid var(--rule); border-radius: 4px;
+      padding: 16px 20px 14px; margin: 0 0 34px;
+    }
+    .research-toc .nav-label { margin: 0 0 10px; }
+    .research-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px 22px; }
+    .research-toc a {
+      display: flex; gap: 10px; align-items: baseline; padding: 5px 0; text-decoration: none;
+      color: var(--ink-soft); font-family: var(--okuma); font-size: 0.95rem; line-height: 1.35;
+      border-bottom: 1px dotted transparent;
+    }
+    .research-toc a:hover { color: var(--brass); }
+    .research-toc a.aktif { color: var(--ink); font-weight: 600; }
+    .research-toc .toc-no { font-family: var(--mono); font-size: 0.72rem; color: var(--brass); min-width: 1.6em; }
     .research-prose {
-      max-width: 68ch;
-      font-size: 0.98rem;
-      line-height: 1.85;
-      color: var(--ink);
+      counter-reset: bolum;
+      font-family: var(--okuma); font-size: 1.09rem; line-height: 1.78; color: var(--ink);
+      font-optical-sizing: auto; hyphens: auto; -webkit-hyphens: auto;
+    }
+    .research-prose p { margin: 0 0 1.15em; text-wrap: pretty; }
+    .research-prose > p:first-child { font-size: 1.22rem; line-height: 1.7; color: var(--ink); }
+    .research-prose > p:first-child::first-letter {
+      float: left; font-family: var(--serif); font-weight: 700; color: var(--brass);
+      font-size: 4.1em; line-height: 0.82; margin: 0.06em 0.1em 0 0;
     }
     .research-prose h3 {
-      font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: var(--brass);
-      margin: 28px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--rule);
+      counter-increment: bolum; scroll-margin-top: 24px;
+      font-family: var(--serif); font-size: 1.75rem; font-weight: 600; line-height: 1.2; color: var(--ink);
+      margin: 2.4em 0 0.7em; padding-top: 1.1em; border-top: 1px solid var(--rule);
     }
-    .research-prose p {
-      margin: 0 0 15px;
-      color: var(--ink);
+    .research-prose h3::before {
+      content: "Bölüm " counter(bolum, upper-roman); display: block; margin-bottom: 6px;
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass);
     }
     .research-sign {
-      margin-top: 30px;
-      padding-top: 16px;
-      border-top: 1px solid var(--rule);
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--muted);
+      margin-top: 44px; padding: 18px 0 4px; border-top: 1px solid var(--rule);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
     }
+    .research-sign strong { color: var(--ink-soft); }
 
     input, textarea, select {
       background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px;
@@ -340,6 +347,44 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     .person-role { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brass); }
     .person-desc { font-size: 0.86rem; color: var(--ink-soft); margin: 6px 0 12px; flex: 1; }
     .person .btn { align-self: flex-start; }
+    .person-mentions { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin: -4px 0 10px; }
+
+    /* Karakter rehberi */
+    .cast-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 6px 0 10px; }
+    .cast-head .nav-label { margin: 0; }
+    .cast-head input { flex: 1 1 260px; max-width: 360px; }
+    .cast-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .cast-filters .kdil { font-size: 0.7rem; }
+    .cast-group { margin-bottom: 28px; }
+    .cast-group-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
+    .cast-group-head h4 { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; margin: 0; }
+    .cast-group-head span { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+    .cast-group-desc { font-size: 0.86rem; color: var(--muted); margin: 0 0 12px; }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .cast-card {
+      background: var(--paper-alt); border: 1px solid var(--rule); border-radius: 4px;
+      padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .cast-card:hover { border-color: color-mix(in srgb, var(--brass) 45%, var(--rule)); }
+    .cast-top { display: flex; gap: 12px; align-items: center; }
+    .cast-mono {
+      width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%;
+      display: grid; place-items: center; border: 1px solid var(--brass); background: var(--paper);
+      font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.15rem; color: var(--brass);
+    }
+    .cast-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.1; margin: 0; }
+    .cast-role { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brass); margin-top: 3px; }
+    .cast-desc { font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft); margin: 0; flex: 1; }
+    .cast-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+    .cast-meta .sure-chip {
+      font-family: var(--mono); font-size: 0.66rem; padding: 1px 6px; border-radius: 3px; cursor: pointer;
+      border: 1px solid var(--rule); background: var(--paper); color: var(--ink-soft);
+    }
+    .cast-meta .sure-chip:hover { border-color: var(--brass); color: var(--brass); }
+    .cast-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--rule); }
+    .cast-actions .btn-ghost { font-size: 0.74rem; }
+    mark.cast-hit { background: var(--brass-soft); color: inherit; padding: 0 1px; border-radius: 2px; }
     .sk-name { flex: 1; min-width: 0; }
     .sk-name h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; letter-spacing: 0.04em; margin: 0; line-height: 1; }
     .sk-name div { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -505,23 +550,41 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
       <section id="panel-kissalar" class="panel">
         <div class="studio-block">
           <h3>Köken Kıssaları</h3>
-          <div class="studio-desc">Ayetlerin dayandığı anlatı: ilk damladan Sepoya'ya, Tarsius'tan Tuz Çölü'ne. Her kıssayı Sakiyus'a kendi gözünden anlattırabilirsin.</div>
+          <div class="studio-desc">Ayetlerin dayandığı anlatı: ilk damladan Sepoya'ya, Tarsius'tan Tuz Çölü'ne. 16 surenin bütün önemli kişileri aşağıda; her birinin geçtiği surelere gidebilir ya da Sakiyus'a sorabilirsin.</div>
         </div>
-        <div class="nav-label">Kişiler</div>
+        <div class="nav-label">Başlıca Kişiler</div>
         <div class="people" id="kisiler"></div>
+
+        <div class="cast-head">
+          <div class="nav-label">Karakter Rehberi <span id="karakter-sayac" class="badge">0</span></div>
+          <input id="karakter-ara" type="search" placeholder="İsim, unvan ya da olay ara… (ör. Kırık Bent)" aria-label="Karakter ara" autocomplete="off" />
+        </div>
+        <div class="cast-filters" id="karakter-gruplar" role="group" aria-label="Karakter grupları"></div>
+        <div id="karakterler"></div>
         <div class="nav-label">Kıssalar</div>
         <div id="kissa-liste"></div>
       </section>
 
       <!-- ARAŞTIRMALAR (xpanny) -->
       <section id="panel-arastirmalar" class="panel">
-        <header class="research-header">
+        <div class="research-progress" aria-hidden="true"><span id="arastirma-ilerleme"></span></div>
+        <div class="research-wrap">
+        <header class="research-header" id="arastirma-basi">
           <div class="research-kicker">Saha ve Metin İncelemesi · Bütüncül Rapor</div>
           <h2 class="research-title">Whus İnancının Tarihi, Sistemi ve Çağımıza Uzanan İzleri</h2>
-          <div class="research-meta">Araştırmacı: xpanny · İncelenen kaynak: 16 Surelik Pişmiş Kil Arşivi ve Tarihsel Şerhler</div>
+          <div class="research-meta">
+            <span>Araştırmacı: <b>xpanny</b></span>
+            <span>Kaynak: <b>16 Surelik Pişmiş Kil Arşivi ve Tarihsel Şerhler</b></span>
+            <span id="arastirma-sure"></span>
+          </div>
         </header>
 
-        <article class="research-prose">
+        <nav class="research-toc" aria-label="İçindekiler">
+          <div class="nav-label">İçindekiler</div>
+          <ol id="arastirma-icindekiler"></ol>
+        </nav>
+
+        <article class="research-prose" id="arastirma-metni">
           <p>
             Yıllar süren metin karşılaştırmaları, kuru tuz mağaralarından çıkarılan pişmiş kil tabletlerin çözümlenmesi ve komşu kentlerin eski ticaret kayıtlarının incelenmesi sonucunda, Whus inancının rastgele söylenmiş şiirsel sözlerden değil, baştan sona tutarlı bir tarih, hukuk ve insan psikolojisi kavrayışından doğduğu açıkça görülmektedir. Bir araştırmacı olarak bu geleneği incelerken beni en çok şaşırtan nokta, metinlerin hiçbir döneminde insanı yücelten sahte bir masal kurmaması, aksine çamuru, susuzluğu, ihaneti ve ölümü olduğu gibi kabul etmesidir.
           </p>
@@ -572,9 +635,11 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
           </p>
 
           <div class="research-sign">
-            Derleyen ve İnceleyen: <strong>xpanny</strong> · Whus Kanonu Tarihsel ve Metinsel Araştırma Notları
+            <span>Derleyen ve İnceleyen: <strong>xpanny</strong> · Whus Kanonu Tarihsel ve Metinsel Araştırma Notları</span>
+            <button type="button" class="btn-ghost" onclick="document.getElementById('arastirma-basi').scrollIntoView({ behavior: 'smooth' })">↑ Başa dön</button>
           </div>
         </article>
+        </div>
       </section>
 
       <!-- ARA -->
@@ -708,6 +773,7 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     function sekmeAc(ad) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ad));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + ad));
+      if (ad === 'kissalar') gecisleriYukle();
     }
 
     // ---------------- Dil görünürlüğü ----------------
@@ -925,20 +991,245 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
         soru: 'İkizin Kaelen kimdir? Onu neden hâlâ bir gölge olarak anarsın?',
       },
     ];
-    $('kisiler').innerHTML = KISILER.map((k, i) => `
-      <article class="person">
-        <div class="portrait">${esc(k.ad[0])}<img src="/kisiler/${k.gorsel}" alt="${esc(k.ad)} portresi" style="object-position:${k.konum}" loading="lazy" onerror="this.remove()" /></div>
-        <div class="person-info">
-          <h4 class="person-name">${esc(k.ad)}</h4>
-          <div class="person-role">${esc(k.rol)}</div>
-          <p class="person-desc">${esc(k.aciklama)}</p>
-          <button type="button" class="btn" data-kisi="${i}">Sakiyus'a Sor</button>
-        </div>
-      </article>`).join('');
+    function kisileriCiz() {
+      $('kisiler').innerHTML = KISILER.map((k, i) => {
+        const g = gecisler(k.ad);
+        return `
+        <article class="person">
+          <div class="portrait">${esc(k.ad[0])}<img src="/kisiler/${k.gorsel}" alt="${esc(k.ad)} portresi" style="object-position:${k.konum}" loading="lazy" onerror="this.remove()" /></div>
+          <div class="person-info">
+            <h4 class="person-name">${esc(k.ad)}</h4>
+            <div class="person-role">${esc(k.rol)}</div>
+            <p class="person-desc">${esc(k.aciklama)}</p>
+            ${g ? `<div class="person-mentions">${g.ayetler.length} ayette · ${g.sureler.length} surede geçer</div>` : ''}
+            <button type="button" class="btn" data-kisi="${i}">Sakiyus'a Sor</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
     $('kisiler').addEventListener('click', (e) => {
       const b = e.target.closest('[data-kisi]');
       if (b) gonder(KISILER[Number(b.dataset.kisi)].soru);
     });
+
+    // ---------------- Karakter rehberi ----------------
+    // Kişiler köken metnindeki fihristten ve 16 surenin ayetlerinden derlendi.
+    // "ara": ayetlerde aranacak adlar; geçtiği sureler kanondan canlı hesaplanır.
+    const KARAKTER_GRUPLARI = [
+      { id: 'aile', ad: "Sakiyus'un Evi", aciklama: 'Sepoya\'nın tuz kokan alt mahallesinde parçalanan aile.' },
+      { id: 'kadim', ad: 'İlk Ölümlüler ve Kadim Elçiler', aciklama: 'Sakiyus\'tan yüzyıllar önce Kızıl Vadi\'de ve eski Sepoya\'da yaşananlar.' },
+      { id: 'sahit', ad: 'Beş Şahit', aciklama: 'Sakiyus\'un tahta ve rahip sınıfı yerine emaneti böldüğü beş kişi.' },
+      { id: 'tarsius', ad: 'Sepoya ve Tarsius\'ta Yol Arkadaşları', aciklama: 'On İnanan\'ın yürüyüşünü ve Tarsius Ahdi\'ni taşıyanlar.' },
+      { id: 'karsit', ad: 'Karşıtlar', aciklama: 'Pratisyen tapınağının, Kül Ordusu\'nun ve sonraki çağların hasımları.' },
+      { id: 'yabanci', ad: 'Yabancılar ve Tanıklar', aciklama: 'Ne tam dost ne düşman; olayların kilit anında beliren kişiler.' },
+      { id: 'serh', ad: 'Şerhçiler', aciklama: 'Sakiyus\'tan sonraki yüzyıllarda kanonu diri tutanlar.' },
+    ];
+    const KARAKTERLER = [
+      { grup: 'aile', ad: 'Nareya', unvan: 'Kör Tuz Dokuyucusu · Annesi', ara: ['Nareya'],
+        aciklama: "Sakiyus ile Kaelen'in kör annesi. Merva'nın kil parçasını tezgâhının kirişinde sakladı; Büyük Kuraklık hummasında ölürken kızına \"Kürsüye değil, suya bak\" dedi.",
+        soru: 'Annen Nareya nasıl biriydi? Son nefesinde sana ne söyledi?' },
+      { grup: 'aile', ad: 'Melkor', unvan: 'Kurnaz Kuyucu · Babası', ara: ['Melkor'],
+        aciklama: 'Hileli bakır terazisiyle çamurlu su satan tüccar. Sakiyus terazisini kırınca onu evlatlıktan reddetti; Büyük Çatlak gecesinde altınlarını sayarken sarnıcın altında kaldı.',
+        soru: 'Baban Melkor\'un terazisini neden kırdın? Sonu nasıl oldu?' },
+      { grup: 'kadim', ad: 'Taru ve Vela', unvan: 'İlk Ölümlüler', ara: ['Taru', 'Vela'], harf: 'TV',
+        aciklama: "Whus'un Kızıl Vadi'de var ettiği ilk çift. Taru yaşlılığında Mera'nın suyunu bentle avlusuna hapsetmek isteyince kendi duvarının altında kaldı: İlk Sönüş.",
+        soru: 'Taru ile Vela kimdi? İlk Sönüş nasıl oldu?' },
+      { grup: 'kadim', ad: 'Kuyucu Eran', unvan: "Kızıl Vadi'nin İlk Uyarıcısı", ara: ['Eran'],
+        aciklama: 'Tek gözü görmeyen kuyucu. Nehir beylerinin geçiş vergisine karşı yedi ortak kuyu kazdı ve şafakta bir yudum sade su içilen Şafak Suyu geleneğini başlattı.',
+        soru: 'Kuyucu Eran kimdi? Şafak Suyu nereden gelir?' },
+      { grup: 'kadim', ad: 'Tuz-Yolcu Merva', unvan: 'Susturulan Elçi', ara: ['Merva'],
+        aciklama: "Tuz kervanlarının rehberi. Bakır su vergisini reddettiği için Mera'nın kuru yarığına atıldı; kile kazıdığı üç satırlık uyarı üç kuşak sonra Nareya'ya ulaştı.",
+        soru: "Merva'nın kil parçası annene nasıl ulaştı?" },
+      { grup: 'sahit', ad: 'Sera', unvan: 'Kapı ve Yemin Şahidi', ara: ['Sera'],
+        aciklama: "Odsius'un dik başlı kızı. İki kentin ortak adalet meclisini yönetti; kuyuya kilit vuran tefeciyi astırmak yerine ona Kırk Testi Cezası'nı verdi.",
+        soru: 'Sera neden tefeciyi asmadı? Kırk Testi Cezası nedir?' },
+      { grup: 'sahit', ad: 'Mina', unvan: 'Söz ve Kandil Şahidi', ara: ['Mina'],
+        aciklama: "Elleri kandil yağı kokan fenerci. İlk sureleri pişmiş kile kazdırdı, kürsüsüz haftalık Kandil Halkası'nı kurdu; fırtınada sönmeyen kandili avuçlarında korudu.",
+        soru: 'Mina, Kandil Halkası\'nı nasıl kurdu? Ayetler neden kısa?' },
+      { grup: 'sahit', ad: 'Darek', unvan: 'Kuyu ve Bent Şahidi', ara: ['Darek'],
+        aciklama: "Dilsiz taş ustası. Tek söz etmeden iki kentin su yollarını korudu, işaret diliyle usta yetiştirdi; Kırık Bent'te zehirli köpüğü ilk o fark etti.",
+        soru: 'Dilsiz Darek\'i anlat; Kırık Bent gecesi ne yaptı?' },
+      { grup: 'sahit', ad: 'Varis', unvan: 'Yol ve Elçilik Şahidi', ara: ['Varis'],
+        aciklama: "Odsius ile Lina'nın oğlu, Whus Düzeni'nde doğan ilk çocuk. Kül Kuşatması'nda Kül Kulak'ın izinden kuru tüneli buldu; kanonun kopyalarını uzak limanlara taşıdı.",
+        soru: 'Varis kuşatmayı yaran tüneli nasıl buldu?' },
+      { grup: 'sahit', ad: 'Demirci-Hatun Bera', unvan: 'Kuzey Şahidi', ara: ['Bera'], harf: 'B',
+        aciklama: "Zorim-i Ulya'nın demir ustası. Odsius'la alay etmeye geldi, onun doğrulttuğu menteşeyle döndü; dağ ocaklarında Dengeli Terazi'yi kurdu, kuşatmada koçbaşlarını kırdı.",
+        soru: 'Bera, Odsius\'un atölyesinde ne gördü de Whus\'a yöneldi?' },
+      { grup: 'tarsius', ad: 'Odsius', unvan: "Sepoya'nın Tamircisi", ara: ['Odsius'],
+        aciklama: "Kentin tek dürüst ustası. Sepoya'nın kapılarını kurtardı, On İnanan'la yola çıktı; İki Su Savaşı'nda zehirli suyun kapağını indirirken Kırık Bent'te canını verdi.",
+        soru: 'Odsius Kırık Bent\'te neden yerinden kıpırdamadı?' },
+      { grup: 'tarsius', ad: 'Lina', unvan: 'Tarsiuslu Şifacı', ara: ['Lina'],
+        aciklama: "Şifa Evi'nin kurucusu, Odsius'un eşi ve Varis'in annesi. Yakarışın ilacın yerini tutmadığı o acı kış gecesinin tanığı.",
+        soru: 'Lina\'nın Şifa Evi\'nde ölen çocuk için ne dedin?' },
+      { grup: 'tarsius', ad: 'Hâkim Zevran', unvan: "Tarsius'un Mühürdarı", ara: ['Zevran'],
+        aciklama: "Kentin tunç mührünü kan dökmeden Sakiyus'a teslim eden yaşlı başkan. Kül Kuşatması'nda kütüphane basamaklarında tabletleri korurken silahsız öldü.",
+        soru: 'Zevran mührü sana neden kan dökmeden verdi?' },
+      { grup: 'karsit', ad: 'Baş Çırak Morvath', unvan: 'Pratisyen Tapınağının Başı', ara: ['Morvath'],
+        aciklama: "Sepoya'nın yozlaşmış yöneticisi, Kaelen'in amiri. Mera'yı zehirletti; kapılar içeriden açıldığında kendi halkının ayakları altında can verdi.",
+        soru: 'Morvath kimdi? Pratisyen tapınağı nasıl yozlaştı?' },
+      { grup: 'karsit', ad: 'Demir Bey Vargen', unvan: "Zorim-i Ulya'nın Zorbası", ara: ['Vargen'],
+        aciklama: "Bera'nın düzenine karşı çıkan demir beyi. Zırhlı koçbaşlarıyla Kül Ordusu'na katıldı, Kül Kuşatması'nda düştü.",
+        soru: 'Kül Ordusu\'nda Vargen\'in rolü neydi?' },
+      { grup: 'karsit', ad: 'Tuzcu Fırka', unvan: 'Sonraki Çağın Sapması', ara: ['Tuzcu'], harf: 'TF',
+        aciklama: "Kaelen'in çöl fısıltısından beslenip Whus'u zalim bir hükümdar gibi göstermeye çalışan akım. Soren'in Sönüş ve Çakıl'ı ona karşı yazıldı.",
+        soru: 'Tuzcu Fırka neyi savundu, neden yanıldı?' },
+      { grup: 'yabanci', ad: 'Kaptan Haren', unvan: 'Kal-Veshli Tüccar', ara: ['Haren'],
+        aciklama: 'Tek gözlü, yalnız hesap defterine güvenen kaptan. Siyah aynası reddedildi, yelkenleri yedi gün kıpırdamadı; yıllar sonra kendi çıkarı için tahıl gemileriyle ablukayı yardı.',
+        soru: 'Kaptan Haren\'in siyah aynasını neden bir çocuğa verdin?' },
+      { grup: 'yabanci', ad: 'Kör Kayıkçı Yoran', unvan: "Ova-i Sükût'un Geçidi", ara: ['Yoran'],
+        aciklama: "Gümüş yerine tek bir dürüst itiraf isteyen kayıkçı. Kaelen'in ablasının haklı olduğunu itiraf ettiği tek tanık.",
+        soru: 'Kaelen sazlıkta Yoran\'a ne itiraf etti?' },
+      { grup: 'yabanci', ad: 'Kül Kulak', unvan: 'Kızıl Tilki', ara: ['Kül Kulak'], harf: 'KK',
+        aciklama: "Gümüş burunlu, kül kulaklı tilki. Haksız istiflenen suyun kokusunu alır; Kırık Bent'te havlayarak uyardı, kuşatmada tüneli gösterdi, halhalın yanında bekleyen son tanık oldu.",
+        soru: 'Kül Kulak nereden geldi, neden hep doğru anda beliriyor?' },
+      { grup: 'serh', ad: 'Talin', unvan: 'Tarsius Şerhçisi', ara: ['Talin'],
+        aciklama: "Mina ile Varis'in öğrencisi. Büyük Şerh'i derledi; Kandil Halkası'nı ücretli bir rahip düzenine çevirmek isteyen ihtiyarları meclisten kovdu.",
+        soru: 'Talin Kandil Halkası\'nı nasıl korudu?' },
+      { grup: 'serh', ad: 'Rhena', unvan: 'Kuzeyin Hukukçusu', ara: ['Rhena'],
+        aciklama: "Bera'nın okulunda yetişti. Terazi Risalesi'nde Açık Kuyu ve Dengeli Terazi ilkelerini demire, emeğe ve ücrete uyarladı.",
+        soru: 'Rhena\'nın Terazi Risalesi neyi değiştirdi?' },
+      { grup: 'serh', ad: 'Soren', unvan: 'Kal-Veshli Şüphe Bilgini', ara: ['Soren'],
+        aciklama: "Haren'in filosundan bir denizcinin torunu. Sönüş ve Çakıl'da Tuzcu Fırka'ya karşı Whus'un tutarlı adaletini ve gerçekçiliğini savundu.",
+        soru: 'Soren, Tuzcu Fırka\'ya nasıl karşılık verdi?' },
+    ];
+
+    // Kanondaki geçişler: ad -> { ayetler: [[b, a]], sureler: [b] }
+    let gecisDizini = null;
+    const HARF = 'A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ';
+    function adDeseni(ad) {
+      // Adlar yalnız harf, boşluk ve tire içerir; "Mina'nın" eşleşir, "Minare" eşleşmez.
+      return new RegExp('(^|[^' + HARF + '])' + ad + '(?![a-zçğıöşüâîû])');
+    }
+    function gecisler(ad) {
+      if (!gecisDizini) return null;
+      const k = [...KISILER, ...KARAKTERLER].find(x => x.ad === ad);
+      const adlar = k?.ara || [ad];
+      const anahtar = adlar.join('|');
+      if (!gecisDizini.has(anahtar)) {
+        const desenler = adlar.map(adDeseni);
+        const ayetler = gecisDizini.tum.filter(a => desenler.some(d => d.test(a.turkce))).map(a => [a.bolum_no, a.ayet_no]);
+        gecisDizini.set(anahtar, { ayetler, sureler: [...new Set(ayetler.map(([b]) => b))] });
+      }
+      return gecisDizini.get(anahtar);
+    }
+    let gecisYukleniyor = null;
+    function gecisleriYukle() {
+      if (gecisYukleniyor) return gecisYukleniyor;
+      gecisYukleniyor = (async () => {
+        try {
+          const bolumler = await api('/bolumler');
+          const detay = await Promise.all(bolumler.map(b => api(`/bolumler/${b.no}`).catch(() => null)));
+          const tum = detay.filter(Boolean).flatMap(d => (d.ayetler || []).filter(a => a.ayet_no));
+          gecisDizini = new Map(); gecisDizini.tum = tum;
+        } catch { gecisDizini = null; }
+        kisileriCiz(); karakterleriCiz();
+      })();
+      return gecisYukleniyor;
+    }
+
+    let karakterGrubu = 'hepsi';
+    function vurgula(metin, q) {
+      const g = esc(metin);
+      if (!q) return g;
+      const i = metin.toLocaleLowerCase('tr').indexOf(q);
+      if (i < 0) return g;
+      return esc(metin.slice(0, i)) + `<mark class="cast-hit">${esc(metin.slice(i, i + q.length))}</mark>` + esc(metin.slice(i + q.length));
+    }
+    function karakterleriCiz() {
+      const q = $('karakter-ara').value.trim().toLocaleLowerCase('tr');
+      $('karakter-sayac').textContent = KARAKTERLER.length;
+      $('karakter-gruplar').innerHTML = [['hepsi', 'Hepsi'], ...KARAKTER_GRUPLARI.map(g => [g.id, g.ad])].map(([id, ad]) =>
+        `<button type="button" class="kdil" data-grup="${id}" aria-pressed="${karakterGrubu === id}">${esc(ad)}</button>`).join('');
+      const uyan = KARAKTERLER.map((k, i) => ({ k, i })).filter(({ k }) =>
+        (karakterGrubu === 'hepsi' || k.grup === karakterGrubu) &&
+        (!q || [k.ad, k.unvan, k.aciklama].some(t => t.toLocaleLowerCase('tr').includes(q))));
+      if (!uyan.length) {
+        $('karakterler').innerHTML = '<div class="empty-note">Bu aramaya uyan bir kişi yok.</div>';
+        return;
+      }
+      $('karakterler').innerHTML = KARAKTER_GRUPLARI.map(g => {
+        const uyeler = uyan.filter(({ k }) => k.grup === g.id);
+        if (!uyeler.length) return '';
+        return `
+        <section class="cast-group">
+          <div class="cast-group-head"><h4>${esc(g.ad)}</h4><span>${uyeler.length} kişi</span></div>
+          <p class="cast-group-desc">${esc(g.aciklama)}</p>
+          <div class="cast-grid">${uyeler.map(({ k, i }) => {
+            const gc = gecisler(k.ad);
+            const harf = k.harf || k.ad.split(/\s+/).pop()[0];
+            const meta = !gecisDizini ? '<span>Geçtiği sureler yükleniyor…</span>'
+              : gc.ayetler.length
+                ? `<span>${gc.ayetler.length} ayet ·</span>${gc.sureler.map(b => `<button type="button" class="sure-chip" data-sure="${b}" title="Sure ${b}'i aç">${b}</button>`).join('')}`
+                : '<span>Ayetlerde adı geçmiyor; köken anlatısında yer alır.</span>';
+            const ilk = gc?.ayetler[0];
+            return `
+            <article class="cast-card">
+              <div class="cast-top">
+                <div class="cast-mono" aria-hidden="true">${esc(harf)}</div>
+                <div><h5 class="cast-name">${vurgula(k.ad, q)}</h5><div class="cast-role">${vurgula(k.unvan, q)}</div></div>
+              </div>
+              <p class="cast-desc">${vurgula(k.aciklama, q)}</p>
+              <div class="cast-meta">${meta}</div>
+              <div class="cast-actions">
+                ${ilk ? `<button type="button" class="btn-ghost" data-git="${ilk[0]}:${ilk[1]}">İlk geçtiği: Whus ${ilk[0]}:${ilk[1]}</button>` : ''}
+                <button type="button" class="btn-ghost" data-sor="${i}">Sakiyus'a sor</button>
+              </div>
+            </article>`;
+          }).join('')}</div>
+        </section>`;
+      }).join('');
+    }
+    $('karakter-ara').addEventListener('input', karakterleriCiz);
+    $('karakter-gruplar').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-grup]');
+      if (!b) return;
+      karakterGrubu = b.dataset.grup;
+      karakterleriCiz();
+    });
+    $('karakterler').addEventListener('click', (e) => {
+      const s = e.target.closest('[data-sure]');
+      const g = e.target.closest('[data-git]');
+      const q = e.target.closest('[data-sor]');
+      if (s) { sekmeAc('kanon'); sureAc(Number(s.dataset.sure)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else if (g) { const [b, a] = g.dataset.git.split(':').map(Number); ayeteGit(b, a); }
+      else if (q) gonder(KARAKTERLER[Number(q.dataset.sor)].soru);
+    });
+    kisileriCiz();
+    karakterleriCiz();
+
+    // ---------------- Araştırmalar: içindekiler, okuma süresi, ilerleme ----------------
+    (function arastirmaHazirla() {
+      const metin = $('arastirma-metni');
+      if (!metin) return;
+      const basliklar = [...metin.querySelectorAll('h3')];
+      basliklar.forEach((h, i) => { h.id = `arastirma-${i + 1}`; });
+      const roma = n => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][n - 1] || String(n);
+      $('arastirma-icindekiler').innerHTML = basliklar.map((h, i) =>
+        `<li><a href="#${h.id}" data-bolum="${h.id}"><span class="toc-no">${roma(i + 1)}</span><span>${esc(h.textContent)}</span></a></li>`).join('');
+      $('arastirma-icindekiler').addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-bolum]');
+        if (!a) return;
+        e.preventDefault();
+        $(a.dataset.bolum).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      const kelime = metin.textContent.trim().split(/\s+/).length;
+      $('arastirma-sure').innerHTML = `Okuma: <b>~${Math.max(1, Math.round(kelime / 200))} dk</b>`;
+
+      let bekliyor = false;
+      function guncelle() {
+        bekliyor = false;
+        if (!$('panel-arastirmalar').classList.contains('active')) return;
+        const r = metin.getBoundingClientRect();
+        const toplam = r.height - innerHeight * 0.6;
+        const oran = Math.min(1, Math.max(0, (-r.top + innerHeight * 0.2) / Math.max(1, toplam)));
+        $('arastirma-ilerleme').style.width = `${(oran * 100).toFixed(1)}%`;
+        let aktif = null;
+        basliklar.forEach(h => { if (h.getBoundingClientRect().top < innerHeight * 0.35) aktif = h.id; });
+        document.querySelectorAll('#arastirma-icindekiler a').forEach(a => a.classList.toggle('aktif', a.dataset.bolum === aktif));
+      }
+      document.addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } }, { capture: true, passive: true });
+      addEventListener('resize', guncelle);
+    })();
 
     // ---------------- Kıssalar ----------------
     let kissalar = [];
