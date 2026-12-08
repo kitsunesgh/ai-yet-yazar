@@ -1,18 +1,24 @@
-"""Claude API ile bölüm ve ayet üretimi."""
+"""Bölüm ve ayet üretimi: Claude veya DeepSeek."""
 
 from __future__ import annotations
 
 import json
+from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 import anthropic
+import openai
 from pydantic import ValidationError
 
 from . import istemler
 from .models import Ayet, AyetMetni, Bolum, BolumTaslak
 
+if TYPE_CHECKING:
+    from .config import Ayarlar
+
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+MAX_TOKENS = 16000
 
 
 class UretimHatasi(Exception):
@@ -27,13 +33,56 @@ class Uretici(Protocol):
     ) -> list[AyetMetni]: ...
 
 
-class ClaudeUretici:
-    """Whus'un sesini Claude API üzerinden üretir.
+class TemelUretici(ABC):
+    """Sağlayıcıdan bağımsız kısım: istemleri kurar, JSON çıktıyı doğrular.
 
-    Yapılandırılmış çıktı (JSON şeması) kullanır; böylece her yanıt doğrudan
-    doğrulanabilir alanlar halinde gelir. Sunucu taraflı yedek model (fallbacks)
-    açıktır: bir istek güvenlik nedeniyle reddedilirse API aynı isteği uygun bir
-    yedek modelle yeniden dener.
+    Alt sınıflar yalnızca `_cagir` yöntemini uygular: istemi modele gönderip
+    şemaya uyan bir JSON nesnesi döndürür.
+    """
+
+    def __init__(self, sistem_istemi_yolu: Path) -> None:
+        self.sistem_istemi_yolu = sistem_istemi_yolu
+
+    @abstractmethod
+    def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]: ...
+
+    def bolum_olustur(self, tema: str | None, mevcut: list[Bolum]) -> BolumTaslak:
+        veri = self._cagir(istemler.bolum_istemi(tema, mevcut), istemler.BOLUM_SEMASI, istemler.BOLUM_ORNEGI)
+        try:
+            return BolumTaslak.model_validate(veri)
+        except ValidationError as hata:
+            raise UretimHatasi(f"Bölüm çıktısı beklenen biçimde değil: {hata}") from hata
+
+    def ayet_olustur(
+        self, bolum: Bolum, konu: str, adet: int, bolum_ayetleri: list[Ayet], ilgili: list[Ayet]
+    ) -> list[AyetMetni]:
+        istek = istemler.ayet_istemi(bolum, konu, adet, bolum_ayetleri, ilgili)
+        veri = self._cagir(istek, istemler.AYETLER_SEMASI, istemler.AYETLER_ORNEGI)
+        try:
+            ayetler = [AyetMetni.model_validate(a) for a in veri["ayetler"]]
+        except (KeyError, TypeError, ValidationError) as hata:
+            raise UretimHatasi(f"Ayet çıktısı beklenen biçimde değil: {hata}") from hata
+        if not ayetler:
+            raise UretimHatasi("Model hiç ayet döndürmedi.")
+        return ayetler[:adet]
+
+    @staticmethod
+    def _json_coz(metin: str) -> dict[str, Any]:
+        try:
+            veri = json.loads(metin)
+        except json.JSONDecodeError as hata:
+            raise UretimHatasi(f"Model geçersiz JSON döndürdü: {hata}") from hata
+        if not isinstance(veri, dict):
+            raise UretimHatasi("Model JSON nesnesi yerine başka bir değer döndürdü.")
+        return veri
+
+
+class ClaudeUretici(TemelUretici):
+    """Claude API ile üretim.
+
+    Yapılandırılmış çıktı (JSON şeması) kullanır; yanıt şemaya uymak zorundadır.
+    Sunucu taraflı yedek model (fallbacks) açıktır: bir istek reddedilirse API
+    aynı isteği uygun bir yedek modelle yeniden dener.
     """
 
     def __init__(
@@ -43,9 +92,9 @@ class ClaudeUretici:
         sistem_istemi_yolu: Path,
         client: anthropic.Anthropic | None = None,
     ) -> None:
+        super().__init__(sistem_istemi_yolu)
         self.model = model
         self.effort = effort
-        self.sistem_istemi_yolu = sistem_istemi_yolu
         self._client = client
 
     @property
@@ -55,10 +104,10 @@ class ClaudeUretici:
             self._client = anthropic.Anthropic()
         return self._client
 
-    def _cagir(self, istek: str, sema: dict[str, Any]) -> dict[str, Any]:
+    def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]:
         response = self.client.beta.messages.create(
             model=self.model,
-            max_tokens=16000,
+            max_tokens=MAX_TOKENS,
             betas=[FALLBACK_BETA],
             fallbacks="default",
             system=istemler.sistem_istemi(self.sistem_istemi_yolu),
@@ -78,27 +127,75 @@ class ClaudeUretici:
         metinler = [blok.text for blok in response.content if blok.type == "text"]
         if not metinler:
             raise UretimHatasi("Model metin yanıtı döndürmedi.")
-        try:
-            return json.loads(metinler[-1])
-        except json.JSONDecodeError as hata:
-            raise UretimHatasi(f"Model geçersiz JSON döndürdü: {hata}") from hata
+        return self._json_coz(metinler[-1])
 
-    def bolum_olustur(self, tema: str | None, mevcut: list[Bolum]) -> BolumTaslak:
-        veri = self._cagir(istemler.bolum_istemi(tema, mevcut), istemler.BOLUM_SEMASI)
-        try:
-            return BolumTaslak.model_validate(veri)
-        except ValidationError as hata:
-            raise UretimHatasi(f"Bölüm çıktısı beklenen biçimde değil: {hata}") from hata
 
-    def ayet_olustur(
-        self, bolum: Bolum, konu: str, adet: int, bolum_ayetleri: list[Ayet], ilgili: list[Ayet]
-    ) -> list[AyetMetni]:
-        istek = istemler.ayet_istemi(bolum, konu, adet, bolum_ayetleri, ilgili)
-        veri = self._cagir(istek, istemler.AYETLER_SEMASI)
-        try:
-            ayetler = [AyetMetni.model_validate(a) for a in veri["ayetler"]]
-        except (KeyError, TypeError, ValidationError) as hata:
-            raise UretimHatasi(f"Ayet çıktısı beklenen biçimde değil: {hata}") from hata
-        if not ayetler:
-            raise UretimHatasi("Model hiç ayet döndürmedi.")
-        return ayetler[:adet]
+class DeepSeekUretici(TemelUretici):
+    """DeepSeek API ile üretim (OpenAI uyumlu uç nokta).
+
+    DeepSeek şemaya kesin bağlı çıktı sunmaz; yalnızca JSON modu vardır. Bu yüzden
+    şema ve örnek sistem istemine eklenir, gelen JSON burada doğrulanır. DeepSeek
+    JSON modunda ara sıra boş içerik döndürebildiği için bir kez yeniden denenir.
+    """
+
+    VARSAYILAN_URL = "https://api.deepseek.com"
+    BOS_YANIT_DENEMESI = 2
+
+    def __init__(
+        self,
+        model: str,
+        sistem_istemi_yolu: Path,
+        api_anahtari: str | None = None,
+        base_url: str = VARSAYILAN_URL,
+        client: openai.OpenAI | None = None,
+    ) -> None:
+        super().__init__(sistem_istemi_yolu)
+        self.model = model
+        self.api_anahtari = api_anahtari
+        self.base_url = base_url
+        self._client = client
+
+    @property
+    def client(self) -> openai.OpenAI:
+        if self._client is None:
+            if not self.api_anahtari:
+                raise openai.OpenAIError("DEEPSEEK_API_KEY ayarlı değil")
+            self._client = openai.OpenAI(api_key=self.api_anahtari, base_url=self.base_url)
+        return self._client
+
+    def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]:
+        sistem = istemler.sistem_istemi(self.sistem_istemi_yolu) + istemler.json_bicim_talimati(sema, ornek)
+        mesajlar = [
+            {"role": "system", "content": sistem},
+            {"role": "user", "content": istek},
+        ]
+
+        for _ in range(self.BOS_YANIT_DENEMESI):
+            response = self.client.chat.completions.create(
+                model=self.model,
+                max_tokens=MAX_TOKENS,
+                response_format={"type": "json_object"},
+                messages=mesajlar,
+            )
+            secim = response.choices[0]
+            if secim.finish_reason == "length":
+                raise UretimHatasi("Yanıt uzunluk sınırında kesildi; daha az ayet isteyin.")
+            if secim.finish_reason == "content_filter":
+                raise UretimHatasi("Model bu isteği içerik filtresi nedeniyle reddetti.")
+            icerik = (secim.message.content or "").strip()
+            if icerik:
+                return self._json_coz(icerik)
+
+        raise UretimHatasi("Model boş yanıt döndürdü; tekrar deneyin.")
+
+
+def uretici_olustur(ayarlar: Ayarlar) -> TemelUretici:
+    """Ayarlardaki sağlayıcıya göre üreticiyi kurar."""
+    if ayarlar.saglayici == "deepseek":
+        return DeepSeekUretici(
+            ayarlar.model,
+            ayarlar.sistem_istemi_yolu,
+            api_anahtari=ayarlar.deepseek_api_anahtari,
+            base_url=ayarlar.deepseek_url,
+        )
+    return ClaudeUretici(ayarlar.model, ayarlar.effort, ayarlar.sistem_istemi_yolu)

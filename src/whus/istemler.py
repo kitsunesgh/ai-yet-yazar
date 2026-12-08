@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -44,6 +45,39 @@ BOLUM_SEMASI = {
     "required": ["ad", "tema"],
     "additionalProperties": False,
 }
+
+
+# JSON modunda (DeepSeek) modele biçimi göstermek için örnekler. Yalnızca yapıyı
+# gösterir; içerik yer tutucudur, model bunları kopyalamamalıdır.
+_AYET_ORNEGI = {
+    "arapca": "<harekeli Arapça ayet metni>",
+    "okunus": "<Latin harfleriyle okunuş>",
+    "turkce": "<Türkçe anlam>",
+    "ingilizce": "<İngilizce çeviri>",
+}
+
+AYETLER_ORNEGI = {"ayetler": [_AYET_ORNEGI]}
+
+BOLUM_ORNEGI = {
+    "ad": {
+        "arapca": "<harekeli Arapça bölüm adı>",
+        "turkce": "<Türkçe bölüm adı>",
+        "ingilizce": "<İngilizce bölüm adı>",
+    },
+    "tema": "<bölümün temasını anlatan bir iki cümle>",
+}
+
+
+def json_bicim_talimati(sema: dict, ornek: dict) -> str:
+    """Yapılandırılmış çıktı desteklemeyen modeller için sistem istemine eklenen biçim talimatı."""
+    return (
+        "\n\n## Yanıt biçimi\n\n"
+        "Yanıtını yalnızca geçerli bir JSON nesnesi olarak ver; JSON dışında hiçbir metin yazma. "
+        "JSON şu şemaya uymalı:\n\n"
+        f"```json\n{json.dumps(sema, ensure_ascii=False, indent=2)}\n```\n\n"
+        "Biçim örneği (yer tutucuların yerine gerçek içeriği yaz):\n\n"
+        f"```json\n{json.dumps(ornek, ensure_ascii=False, indent=2)}\n```"
+    )
 
 
 def sistem_istemi(yol: Path) -> str:

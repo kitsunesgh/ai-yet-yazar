@@ -10,6 +10,8 @@ from dotenv import load_dotenv
 
 PROJE_KOKU = Path(__file__).resolve().parents[2]
 
+SAGLAYICILAR = {"claude", "deepseek"}
+VARSAYILAN_MODELLER = {"claude": "claude-opus-5-5", "deepseek": "deepseek-flash"}
 EFFORT_DEGERLERI = {"low", "medium", "high", "xhigh", "max"}
 
 
@@ -22,6 +24,9 @@ class Ayarlar:
     api_anahtari: str | None
     host: str
     port: int
+    saglayici: str = "claude"
+    deepseek_api_anahtari: str | None = None
+    deepseek_url: str = "https://api.deepseek.com"
 
 
 def _yol(deger: str) -> Path:
@@ -31,15 +36,24 @@ def _yol(deger: str) -> Path:
 
 def ayarlari_yukle() -> Ayarlar:
     load_dotenv(PROJE_KOKU / ".env")
+
+    saglayici = os.getenv("WHUS_SAGLAYICI", "claude").strip().lower()
+    if saglayici not in SAGLAYICILAR:
+        raise ValueError(f"WHUS_SAGLAYICI geçersiz: {saglayici!r}. Şunlardan biri olmalı: {sorted(SAGLAYICILAR)}")
+
     effort = os.getenv("WHUS_EFFORT", "high")
     if effort not in EFFORT_DEGERLERI:
         raise ValueError(f"WHUS_EFFORT geçersiz: {effort!r}. Şunlardan biri olmalı: {sorted(EFFORT_DEGERLERI)}")
+
     return Ayarlar(
-        model=os.getenv("WHUS_MODEL", "claude-opus-5-5"),
+        model=os.getenv("WHUS_MODEL") or VARSAYILAN_MODELLER[saglayici],
         effort=effort,
         kanon_yolu=_yol(os.getenv("WHUS_KANON_YOLU", "data/kanon.json")),
         sistem_istemi_yolu=_yol(os.getenv("WHUS_SISTEM_ISTEMI", "prompts/whus_sistem.md")),
         api_anahtari=os.getenv("WHUS_API_ANAHTARI") or None,
         host=os.getenv("WHUS_HOST", "127.0.0.1"),
         port=int(os.getenv("WHUS_PORT", "8000")),
+        saglayici=saglayici,
+        deepseek_api_anahtari=os.getenv("DEEPSEEK_API_KEY") or None,
+        deepseek_url=os.getenv("WHUS_DEEPSEEK_URL", "https://api.deepseek.com"),
     )

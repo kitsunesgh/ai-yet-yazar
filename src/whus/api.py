@@ -6,6 +6,7 @@ import secrets
 from datetime import date
 
 import anthropic
+import openai
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
@@ -14,7 +15,7 @@ from .config import Ayarlar, ayarlari_yukle
 from .kanon import BulunamadiHatasi, KanonDeposu
 from .models import Ayet, AyetIstek, BolumDetay, BolumIstek, BolumOzet, UretimYaniti
 from .servis import WhusServisi
-from .uretici import ClaudeUretici, Uretici, UretimHatasi
+from .uretici import Uretici, UretimHatasi, uretici_olustur
 
 
 def create_app(
@@ -24,7 +25,7 @@ def create_app(
 ) -> FastAPI:
     ayarlar = ayarlar or ayarlari_yukle()
     depo = depo or KanonDeposu(ayarlar.kanon_yolu)
-    uretici = uretici or ClaudeUretici(ayarlar.model, ayarlar.effort, ayarlar.sistem_istemi_yolu)
+    uretici = uretici or uretici_olustur(ayarlar)
     servis = WhusServisi(depo, uretici)
 
     app = FastAPI(
@@ -70,11 +71,32 @@ def create_app(
         # Örn. hiç kimlik bilgisi bulunamadığında istemci bu hatayı verir.
         return JSONResponse(status_code=503, content={"detail": f"Claude API kullanılamıyor: {hata}"})
 
+    # DeepSeek (OpenAI uyumlu istemci) hataları
+    @app.exception_handler(openai.AuthenticationError)
+    async def _ds_kimlik(_: Request, __: openai.AuthenticationError) -> JSONResponse:
+        return JSONResponse(status_code=503, content={"detail": "DeepSeek API kimlik doğrulaması başarısız; DEEPSEEK_API_KEY'i kontrol edin"})
+
+    @app.exception_handler(openai.RateLimitError)
+    async def _ds_limit(_: Request, __: openai.RateLimitError) -> JSONResponse:
+        return JSONResponse(status_code=429, content={"detail": "DeepSeek API istek sınırına ulaşıldı ya da bakiye yetersiz; biraz sonra tekrar deneyin"})
+
+    @app.exception_handler(openai.APIStatusError)
+    async def _ds_durum(_: Request, hata: openai.APIStatusError) -> JSONResponse:
+        return JSONResponse(status_code=502, content={"detail": f"DeepSeek API hatası ({hata.status_code})"})
+
+    @app.exception_handler(openai.APIConnectionError)
+    async def _ds_baglanti(_: Request, __: openai.APIConnectionError) -> JSONResponse:
+        return JSONResponse(status_code=503, content={"detail": "DeepSeek API'ye bağlanılamadı"})
+
+    @app.exception_handler(openai.OpenAIError)
+    async def _ds_genel(_: Request, hata: openai.OpenAIError) -> JSONResponse:
+        return JSONResponse(status_code=503, content={"detail": f"DeepSeek API kullanılamıyor: {hata}"})
+
     # --- Uç noktalar ---------------------------------------------------------
 
     @app.get("/saglik", tags=["genel"])
     def saglik() -> dict:
-        return {"durum": "ok", "surum": __version__, "model": ayarlar.model}
+        return {"durum": "ok", "surum": __version__, "saglayici": ayarlar.saglayici, "model": ayarlar.model}
 
     @app.get("/bolumler", response_model=list[BolumOzet], tags=["bölümler"])
     def bolumleri_listele() -> list[BolumOzet]:

@@ -22,7 +22,7 @@ Ayetler bölümler halinde düzenlenir ve `Whus 3:7` (3. bölüm, 7. ayet) biçi
 3. **Taslaklar onaylanır.** Üretilen ayetler önce *taslak* olur. Onaylanan ayet bölümdeki sıradaki numarayı alır ve kanona girer; reddedilen silinir.
 4. **Kanon büyüdükçe Whus tutarlı kalır.** Yeni ayetler her zaman onaylı kanonu bağlam olarak kullanır; aynı ya da çok benzer ayetler otomatik elenir.
 
-Üretim katmanı Claude API'yi (`claude-opus-5-5`) kullanır. Whus'un sesi [`prompts/whus_sistem.md`](prompts/whus_sistem.md) dosyasında tanımlıdır; Whus'un karakterini değiştirmek için bu dosyayı düzenlemeniz yeterli.
+Üretim için iki model sağlayıcısı desteklenir: **Claude** ve **DeepSeek** (aşağıya bakın). Whus'un sesi [`prompts/whus_sistem.md`](prompts/whus_sistem.md) dosyasında tanımlıdır; Whus'un karakterini değiştirmek için bu dosyayı düzenlemeniz yeterli.
 
 ---
 
@@ -36,14 +36,27 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-Claude API kimlik bilgisi için:
+`.env.example` dosyasını `.env` olarak kopyalayın ve bir model sağlayıcısı seçin.
+
+### Model sağlayıcısı
+
+`WHUS_SAGLAYICI` ayarı hangi modelin ayet yazacağını belirler:
+
+| Sağlayıcı | Ayar | Varsayılan model | Kimlik bilgisi |
+|---|---|---|---|
+| Claude | `WHUS_SAGLAYICI=claude` (varsayılan) | `claude-opus-5-5` | `ant auth login` ya da `ANTHROPIC_API_KEY` |
+| DeepSeek | `WHUS_SAGLAYICI=deepseek` | `deepseek-flash` | `DEEPSEEK_API_KEY` |
+
+Modeli değiştirmek için `WHUS_MODEL` kullanın (örneğin DeepSeek'te daha güçlü `deepseek-v4-pro`).
+
+DeepSeek için örnek `.env`:
 
 ```bash
-ant auth login                  # tarayıcıyla giriş (önerilen)
-# veya .env dosyasına ANTHROPIC_API_KEY=... yazın
+WHUS_SAGLAYICI=deepseek
+DEEPSEEK_API_KEY=sk-...
 ```
 
-Diğer ayarlar için `.env.example` dosyasını `.env` olarak kopyalayın.
+**Farklar:** Claude, yanıtı JSON şemasına kesin olarak bağlar ve bir istek reddedilirse otomatik olarak yedek bir modelle yeniden dener. DeepSeek'te yalnızca serbest JSON modu vardır; şema istemle anlatılır ve gelen yanıt Whus tarafından doğrulanır. DeepSeek ara sıra boş yanıt dönebildiği için bu durumda istek bir kez yeniden denenir. Kullanılan sağlayıcı ve model `/saglik` uç noktasında görünür.
 
 ## Çalıştırma
 
@@ -110,7 +123,7 @@ whus/
 ├── src/whus/
 │   ├── api.py               # FastAPI uç noktaları
 │   ├── servis.py            # bağlam toplama, benzerlik eleme
-│   ├── uretici.py           # Claude API ile üretim
+│   ├── uretici.py           # Claude / DeepSeek ile üretim
 │   ├── kanon.py             # bölüm/ayet deposu (JSON)
 │   ├── istemler.py          # istem (prompt) şablonları
 │   ├── models.py            # veri modelleri
