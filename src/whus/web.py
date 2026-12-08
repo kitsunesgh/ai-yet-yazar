@@ -593,7 +593,7 @@ WEB_HTML = """<!DOCTYPE html>
           <input id="api-key" type="password" placeholder="X-API-Key" style="width:100%" />
         </div>
         <div class="footer-links">
-          <span>Localhost Stüdyo</span>
+          <a href="/">← Ana sayfa</a>
           <a href="/docs" target="_blank">Swagger /docs ↗</a>
         </div>
       </div>

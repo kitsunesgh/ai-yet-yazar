@@ -106,6 +106,12 @@ class SahteUretici:
         self.sira += adet
         return bolum_taslak, sonuc
 
+    def sakiyus_yanitla(self, baglam: str, mesajlar: list) -> str:
+        self.son_sohbet_cagrisi = {"baglam": baglam, "mesajlar": mesajlar}
+        return self.sohbet_yaniti
+
+    sohbet_yaniti = "Su taşı sabırla oyar, Whus 1:1 bunu söyler. Whus 9:9 diye bir ayet yok."
+
 
 def ayarlar_olustur(tmp_path: Path, api_anahtari: str | None = None) -> Ayarlar:
     return Ayarlar(

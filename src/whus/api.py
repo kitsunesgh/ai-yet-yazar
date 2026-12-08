@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import secrets
+import threading
+import time
+from collections import defaultdict, deque
 from datetime import date
 
 import anthropic
 import openai
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 
 from . import __version__, istemler
-from .config import Ayarlar, ayarlari_yukle
+from .config import PROJE_KOKU, Ayarlar, ayarlari_yukle
+
+KISI_GORSELLERI = PROJE_KOKU / "static" / "kisiler"
 from .kanon import BolumDoluHatasi, BulunamadiHatasi, KanonDeposu
 from .kart import ayet_karti_svg
 from .models import (
@@ -25,6 +31,8 @@ from .models import (
     ElleAyetIstek,
     KokenBolumu,
     MetinCevirIstek,
+    SakiyusIstek,
+    SakiyusYaniti,
     SureCevirYaniti,
     TaslakDuzenleIstek,
     TaslakGuncelleIstek,
@@ -32,7 +40,31 @@ from .models import (
 )
 from .servis import WhusServisi
 from .uretici import Uretici, UretimHatasi, uretici_olustur
+from .anasayfa import ANASAYFA_HTML
 from .web import WEB_HTML
+
+
+class DakikaSiniri:
+    """İstemci başına (IP) dakikalık istek sınırı; herkese açık sohbet ucunu kötüye kullanıma karşı korur."""
+
+    def __init__(self, sinir: int, pencere: float = 60.0) -> None:
+        self.sinir = sinir
+        self.pencere = pencere
+        self._kayit: dict[str, deque[float]] = defaultdict(deque)
+        self._kilit = threading.Lock()
+
+    def izin_ver(self, anahtar: str) -> bool:
+        if self.sinir <= 0:
+            return True
+        simdi = time.monotonic()
+        with self._kilit:
+            kuyruk = self._kayit[anahtar]
+            while kuyruk and simdi - kuyruk[0] > self.pencere:
+                kuyruk.popleft()
+            if len(kuyruk) >= self.sinir:
+                return False
+            kuyruk.append(simdi)
+            return True
 
 
 def create_app(
@@ -44,12 +76,16 @@ def create_app(
     depo = depo or KanonDeposu(ayarlar.kanon_yolu)
     uretici = uretici or uretici_olustur(ayarlar)
     servis = WhusServisi(depo, uretici)
+    sohbet_siniri = DakikaSiniri(ayarlar.sohbet_dakika_siniri)
 
     app = FastAPI(
         title="Whus API",
         version=__version__,
         description="Whus'un ayetleri: Arapça asıl metin, okunuş, Türkçe anlam ve İngilizce çeviri.",
     )
+
+    # Ana sayfadaki kişi portreleri (sakiyus.jpg, kaelen.jpg). Dosya yoksa sayfa baş harfe düşer.
+    app.mount("/kisiler", StaticFiles(directory=KISI_GORSELLERI, check_dir=False), name="kisiler")
 
     def yazma_yetkisi(x_api_key: str | None = Header(default=None)) -> None:
         if ayarlar.api_anahtari is None:
@@ -119,8 +155,23 @@ def create_app(
     # --- Uç noktalar ---------------------------------------------------------
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-    def web_arayuzu() -> HTMLResponse:
+    def ana_sayfa() -> HTMLResponse:
+        return HTMLResponse(content=ANASAYFA_HTML)
+
+    @app.get("/atolye", response_class=HTMLResponse, include_in_schema=False)
+    def atolye() -> HTMLResponse:
         return HTMLResponse(content=WEB_HTML)
+
+    @app.post("/sakiyus", response_model=SakiyusYaniti, tags=["sakiyus"])
+    def sakiyus_sohbet(istek: SakiyusIstek, request: Request) -> SakiyusYaniti:
+        """Ana sayfadaki Sakiyus asistanına soru sorar. Kanona yazmaz; yalnızca okur."""
+        istemci = request.client.host if request.client else "bilinmiyor"
+        if not sohbet_siniri.izin_ver(istemci):
+            raise HTTPException(status_code=429, detail="Sakiyus'a çok sık soru sordun; bir dakika sonra tekrar dene.")
+        if istek.mesajlar[-1].rol != "kullanici":
+            raise HTTPException(status_code=422, detail="Sohbetin son mesajı okurdan gelmeli.")
+        yanit, ayetler = servis.sakiyus_sohbet(istek.mesajlar, istek.odak_bolum, istek.odak_ayet)
+        return SakiyusYaniti(yanit=yanit, ayetler=ayetler)
 
     @app.get("/saglik", tags=["genel"])
     def saglik() -> dict:

@@ -11,8 +11,17 @@ from whus.models import AyetMetni
 from .conftest import SahteUretici, ayarlar_olustur
 
 
-def test_web_arayuzu_sunulur(istemci: TestClient) -> None:
+def test_ana_sayfa_sunulur(istemci: TestClient) -> None:
     yanit = istemci.get("/")
+    assert yanit.status_code == 200
+    assert "text/html" in yanit.headers["content-type"]
+    assert "Sakiyus" in yanit.text
+    assert "/sakiyus" in yanit.text
+    assert "/atolye" in yanit.text
+
+
+def test_atolye_arayuzu_sunulur(istemci: TestClient) -> None:
+    yanit = istemci.get("/atolye")
     assert yanit.status_code == 200
     assert "text/html" in yanit.headers["content-type"]
     assert "WHUS" in yanit.text

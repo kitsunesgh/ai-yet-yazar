@@ -12,13 +12,33 @@ import openai
 from pydantic import ValidationError
 
 from . import istemler
-from .models import Ayet, AyetMetni, Bolum, BolumTaslak
+from .models import Ayet, AyetMetni, Bolum, BolumTaslak, SohbetMesaji
 
 if TYPE_CHECKING:
     from .config import Ayarlar
 
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 MAX_TOKENS = 16000
+SOHBET_MAX_TOKENS = 4000
+SOHBET_EFFORT = "low"  # Sohbet hızlı yanıt vermeli; ayet üretimindeki derin düşünme gerekmez.
+SAKIYUS_ISTEMI = "sakiyus_sistem.md"
+
+
+def sohbet_mesajlari(mesajlar: list[SohbetMesaji]) -> list[dict[str, str]]:
+    """Sohbet geçmişini sağlayıcıların beklediği user/assistant sırasına çevirir.
+
+    Baştaki Sakiyus mesajları (karşılama gibi) atılır, art arda gelen aynı roller birleştirilir.
+    """
+    sonuc: list[dict[str, str]] = []
+    for m in mesajlar:
+        rol = "user" if m.rol == "kullanici" else "assistant"
+        if not sonuc and rol == "assistant":
+            continue
+        if sonuc and sonuc[-1]["role"] == rol:
+            sonuc[-1]["content"] += "\n\n" + m.metin
+        else:
+            sonuc.append({"role": rol, "content": m.metin})
+    return sonuc
 
 
 class UretimHatasi(Exception):
@@ -53,6 +73,8 @@ class Uretici(Protocol):
         konu: str | None = None,
     ) -> tuple[BolumTaslak | None, list[AyetMetni]]: ...
 
+    def sakiyus_yanitla(self, baglam: str, mesajlar: list[SohbetMesaji]) -> str: ...
+
 
 class TemelUretici(ABC):
     """Sağlayıcıdan bağımsız kısım: istemleri kurar, JSON çıktıyı doğrular.
@@ -79,6 +101,21 @@ class TemelUretici(ABC):
         ornek: dict[str, Any],
         sistem_metni: str | None = None,
     ) -> dict[str, Any]: ...
+
+    def _sohbet(self, sistem: str, mesajlar: list[dict[str, str]]) -> str:
+        """Serbest metinli sohbet yanıtı. Alt sınıflar uygular."""
+        raise NotImplementedError
+
+    def sakiyus_yanitla(self, baglam: str, mesajlar: list[SohbetMesaji]) -> str:
+        yol = self.sistem_istemi_yolu.parent / SAKIYUS_ISTEMI
+        sistem = istemler.sakiyus_sistem_istemi(yol, self.koken_yolu) + baglam
+        gecmis = sohbet_mesajlari(mesajlar)
+        if not gecmis or gecmis[-1]["role"] != "user":
+            raise UretimHatasi("Sohbetin son mesajı okurdan gelmeli.")
+        yanit = self._sohbet(sistem, gecmis).strip()
+        if not yanit:
+            raise UretimHatasi("Sakiyus sessiz kaldı; tekrar deneyin.")
+        return yanit
 
     def bolum_olustur(self, tema: str | None, mevcut: list[Bolum]) -> BolumTaslak:
         veri = self._cagir(istemler.bolum_istemi(tema, mevcut), istemler.BOLUM_SEMASI, istemler.BOLUM_ORNEGI)
@@ -235,6 +272,28 @@ class ClaudeUretici(TemelUretici):
             raise UretimHatasi("Model metin yanıtı döndürmedi.")
         return self._json_coz(metinler[-1])
 
+    def _sohbet(self, sistem: str, mesajlar: list[dict[str, str]]) -> str:
+        try:
+            response = self.client.beta.messages.create(
+                model=self.model,
+                max_tokens=SOHBET_MAX_TOKENS,
+                betas=[FALLBACK_BETA],
+                fallbacks="default",
+                system=sistem,
+                output_config={"effort": SOHBET_EFFORT},
+                messages=mesajlar,
+            )
+        except TypeError as hata:
+            if "authentication method" in str(hata).lower():
+                raise anthropic.AnthropicError(
+                    "Claude API anahtarı bulunamadı (.env dosyasında ANTHROPIC_API_KEY tanımlayın veya WHUS_SAGLAYICI=deepseek kullanın)"
+                ) from hata
+            raise
+
+        if response.stop_reason == "refusal":
+            raise UretimHatasi("Sakiyus bu soruya cevap vermeyi reddetti.")
+        return "".join(blok.text for blok in response.content if blok.type == "text")
+
 
 class DeepSeekUretici(TemelUretici):
     """DeepSeek API ile üretim (OpenAI uyumlu uç nokta).
@@ -301,6 +360,17 @@ class DeepSeekUretici(TemelUretici):
                 return self._json_coz(icerik)
 
         raise UretimHatasi("Model boş yanıt döndürdü; tekrar deneyin.")
+
+    def _sohbet(self, sistem: str, mesajlar: list[dict[str, str]]) -> str:
+        response = self.client.chat.completions.create(
+            model=self.model,
+            max_tokens=SOHBET_MAX_TOKENS,
+            messages=[{"role": "system", "content": sistem}, *mesajlar],
+        )
+        secim = response.choices[0]
+        if secim.finish_reason == "content_filter":
+            raise UretimHatasi("Sakiyus bu soruya cevap vermeyi reddetti.")
+        return secim.message.content or ""
 
 
 def uretici_olustur(ayarlar: Ayarlar) -> TemelUretici:

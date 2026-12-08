@@ -173,6 +173,45 @@ def cevir_sistem_istemi(yol: Path, koken_yolu: Path | None = None) -> str:
     return metin
 
 
+def sakiyus_sistem_istemi(yol: Path, koken_yolu: Path | None = None) -> str:
+    """Ana sayfadaki Sakiyus asistanının sistem istemi; köken metni sonuna eklenir."""
+    metin = _yorumlari_at(yol.read_text(encoding="utf-8"))
+    if koken_yolu is not None and koken_yolu.exists():
+        koken = _yorumlari_at(koken_yolu.read_text(encoding="utf-8"))
+        metin += (
+            "\n\n## Kanonun kökeni\n\n"
+            "Aşağıdaki anlatı senin hayatın ve Whus kanonunun kökenidir. Sorulara buna sadık kalarak cevap ver.\n\n"
+            f"<koken>\n{koken}\n</koken>"
+        )
+    return metin
+
+
+def sakiyus_baglami(bolumler: list[Bolum], ilgili: list[Ayet], odak: Ayet | None) -> str:
+    """Sohbetin sistem istemine eklenen kanon bağlamı: sureler, ilgili ayetler, odak ayet."""
+    parcalar = ["\n\n## Kanonun şu anki hâli"]
+    if bolumler:
+        parcalar.append("<sureler>\n" + "\n".join(_bolum_satiri(b) for b in bolumler) + "\n</sureler>")
+    else:
+        parcalar.append("Kanonda henüz sure yok.")
+
+    if ilgili:
+        satirlar = "\n".join(f"[{a.ref}] {a.turkce} (konu: {a.konu})" for a in ilgili)
+        parcalar.append(
+            "Okurun sorusuyla ilgili olabilecek onaylı ayetler. Yalnızca bunlara referans verebilirsin:\n"
+            f"<kanon>\n{satirlar}\n</kanon>"
+        )
+    else:
+        parcalar.append("<kanon>\nBu soruyla eşleşen onaylı ayet bulunamadı; referans verme.\n</kanon>")
+
+    if odak is not None:
+        parcalar.append(
+            "Okur şu ayeti soruyor:\n"
+            f"<odak_ayet>\n[{odak.ref}] {odak.arapca}\nOKUNUŞ: {odak.okunus}\nTR: {odak.turkce}\n"
+            f"EN: {odak.ingilizce}\nKONU: {odak.konu}\n</odak_ayet>"
+        )
+    return "\n\n".join(parcalar)
+
+
 def _bolum_satiri(bolum: Bolum) -> str:
     return f"{bolum.no}. {bolum.ad.turkce} ({bolum.ad.arapca} / {bolum.ad.ingilizce}): {bolum.tema}"
 

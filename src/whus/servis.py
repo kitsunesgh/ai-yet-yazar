@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
-from .kanon import KanonDeposu, benzerlik
-from .models import Ayet, AyetMetni, Bolum
+import re
+
+from . import istemler
+from .kanon import BulunamadiHatasi, KanonDeposu, benzerlik
+from .models import Ayet, AyetMetni, Bolum, SohbetMesaji
 from .uretici import Uretici
 
 BENZERLIK_ESIGI = 0.6
 BOLUM_BAGLAM_SINIRI = 30
 CEVIR_BAGLAM_SINIRI = 5
 ILGILI_BAGLAM_SINIRI = 8
+# Kanon bu sayıdan küçükse Sakiyus'a tamamı verilir; büyükse soruyla ilgili olanlar aranır.
+SOHBET_TUM_KANON_SINIRI = 60
+SOHBET_ILGILI_SINIRI = 12
+SOHBET_REF_SINIRI = 6
+_REF = re.compile(r"Whus\s+(\d{1,4})\s*:\s*(\d{1,4})")
 
 
 class WhusServisi:
@@ -96,3 +104,44 @@ class WhusServisi:
         konu_etiketi = (konu or "").strip() or f"{bolum.ad.turkce} ({agiz})"
         kaydedilen = self.depo.taslak_ekle(bolum.no, konu_etiketi, kabul) if kabul else []
         return bolum, kaydedilen, len(metinler) - len(kabul)
+
+    def sakiyus_sohbet(
+        self,
+        mesajlar: list[SohbetMesaji],
+        odak_bolum: int | None = None,
+        odak_ayet: int | None = None,
+    ) -> tuple[str, list[Ayet]]:
+        """Sakiyus'a kanon bağlamıyla soru sorar; yanıtta referansı geçen onaylı ayetleri de döndürür."""
+        odak = self.depo.ayet(odak_bolum, odak_ayet) if odak_bolum and odak_ayet else None
+
+        tum = self.depo.onayli_ayetler()
+        if len(tum) <= SOHBET_TUM_KANON_SINIRI:
+            ilgili = tum
+        else:
+            okur = [m.metin for m in mesajlar if m.rol == "kullanici"][-2:]
+            # Kısa bağlaçlar ("ve", "bu") önek eşleşmesiyle her ayete uyduğu için atılır.
+            sorgu = " ".join(k for k in " ".join(okur).split() if len(k) >= 3)
+            ilgili = self.depo.ara(sorgu, limit=SOHBET_ILGILI_SINIRI) if sorgu else []
+            if odak is not None and odak not in ilgili:
+                ilgili.insert(0, odak)
+
+        baglam = istemler.sakiyus_baglami(self.depo.bolumler(), ilgili, odak)
+        yanit = self.uretici.sakiyus_yanitla(baglam, mesajlar)
+        return yanit, self._referanslar(yanit)
+
+    def _referanslar(self, metin: str) -> list[Ayet]:
+        """Metindeki 'Whus 3:7' referanslarından kanonda gerçekten bulunanları sırasıyla döndürür."""
+        bulunan: list[Ayet] = []
+        gorulen: set[tuple[int, int]] = set()
+        for eslesme in _REF.finditer(metin):
+            anahtar = (int(eslesme.group(1)), int(eslesme.group(2)))
+            if anahtar in gorulen:
+                continue
+            gorulen.add(anahtar)
+            try:
+                bulunan.append(self.depo.ayet(*anahtar))
+            except BulunamadiHatasi:
+                continue
+            if len(bulunan) >= SOHBET_REF_SINIRI:
+                break
+        return bulunan

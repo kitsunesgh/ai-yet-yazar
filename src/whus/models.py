@@ -153,3 +153,26 @@ class SureCevirYaniti(BaseModel):
     bolum: BolumOzet
     uretilen: list[Ayet]
     elenen: int = Field(description="Kanondaki ayetlere çok benzediği için elenen ayet sayısı")
+
+
+# --- Sakiyus sohbeti ---------------------------------------------------------
+
+
+class SohbetMesaji(BaseModel):
+    rol: Literal["kullanici", "sakiyus"]
+    metin: str = Field(min_length=1, max_length=2000)
+
+
+class SakiyusIstek(BaseModel):
+    mesajlar: list[SohbetMesaji] = Field(
+        min_length=1,
+        max_length=24,
+        description="Sohbet geçmişi, en eskiden en yeniye; son mesaj okurun olmalı",
+    )
+    odak_bolum: int | None = Field(default=None, ge=1, description="Okurun sorduğu ayetin sure numarası")
+    odak_ayet: int | None = Field(default=None, ge=1, description="Okurun sorduğu ayetin numarası")
+
+
+class SakiyusYaniti(BaseModel):
+    yanit: str
+    ayetler: list[Ayet] = Field(description="Yanıtta referansı geçen onaylı ayetler")

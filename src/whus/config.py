@@ -28,6 +28,7 @@ class Ayarlar:
     deepseek_api_anahtari: str | None = None
     deepseek_url: str = "https://api.deepseek.com"
     koken_yolu: Path | None = None
+    sohbet_dakika_siniri: int = 12
 
 
 def _yol(deger: str) -> Path:
@@ -58,4 +59,5 @@ def ayarlari_yukle() -> Ayarlar:
         deepseek_api_anahtari=os.getenv("DEEPSEEK_API_KEY") or None,
         deepseek_url=os.getenv("WHUS_DEEPSEEK_URL", "https://api.deepseek.com"),
         koken_yolu=_yol(os.getenv("WHUS_KOKEN", "prompts/whus_koken.md")),
+        sohbet_dakika_siniri=int(os.getenv("WHUS_SOHBET_DAKIKA_SINIRI", "12")),
     )

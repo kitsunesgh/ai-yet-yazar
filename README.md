@@ -44,7 +44,7 @@ ANTHROPIC_API_KEY=sk-ant-...  # veya bu satır yerine: ant auth login
 whus-api
 ```
 
-**4. Dene:** Tarayıcıda **http://127.0.0.1:8000** adresinden web arayüzünü açabilir veya **http://127.0.0.1:8000/docs** üzerinden Swagger API dokümantasyonunu kullanabilirsin. Önce `POST /bolumler` ile bir bölüm oluştur, sonra `POST /bolumler/1/ayetler` ile o bölüm için ayet üret.
+**4. Dene:** Tarayıcıda **http://127.0.0.1:8000** adresinde okurlar için ana sayfa açılır: günün ayeti, sureler, arama, köken kıssaları ve yanda Sakiyus asistanı. Ayet yazma ve onay paneli **http://127.0.0.1:8000/atolye** adresindedir. Ayrıca **http://127.0.0.1:8000/docs** üzerinden Swagger API dokümantasyonunu kullanabilirsin. Önce `POST /bolumler` ile bir bölüm oluştur, sonra `POST /bolumler/1/ayetler` ile o bölüm için ayet üret.
 
 ## Nasıl çalışır?
 
@@ -59,7 +59,9 @@ Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sis
 
 | Yöntem | Yol | Ne yapar |
 |---|---|---|
-| `GET` | `/` | Yerleşik web arayüzünü açar |
+| `GET` | `/` | Okurlar için ana sayfa (ayetler, arama, kıssalar, Sakiyus) |
+| `GET` | `/atolye` | Ayet yazma, düzenleme ve onay paneli |
+| `POST` | `/sakiyus` | Sakiyus'a soru sorar. Gövde: `{"mesajlar": [{"rol": "kullanici", "metin": "..."}], "odak_bolum": 1, "odak_ayet": 3}` (odak isteğe bağlı). Kanona yazmaz; yanıtta geçen onaylı ayetleri de döndürür |
 | `POST` | `/bolumler` | Bölüm oluşturur. Gövde: `{"tema": "zaman"}` (isteğe bağlı) |
 | `GET` | `/bolumler` | Bölümleri ve ayet sayılarını listeler |
 | `GET` | `/bolumler/{no}` | Bölümü ve onaylı ayetlerini getirir |
@@ -92,6 +94,7 @@ Tüm ayarlar `.env` dosyasından okunur. Yalnızca sağlayıcı ve anahtarı zor
 | `WHUS_MODEL` | `claude-opus-5-5` / `deepseek-flash` | Modeli değiştirir, örn. `deepseek-v4-pro` |
 | `WHUS_EFFORT` | `high` | Claude'un düşünme derinliği: `low` … `max` |
 | `WHUS_API_ANAHTARI` | – | Ayarlanırsa `POST` ve `DELETE` istekleri `X-API-Key` başlığı ister |
+| `WHUS_SOHBET_DAKIKA_SINIRI` | `12` | IP başına dakikada Sakiyus'a sorulabilecek soru sayısı (`0` = sınırsız) |
 | `WHUS_KANON_YOLU` | `data/kanon.json` | Kanonun saklandığı dosya |
 | `WHUS_HOST`, `WHUS_PORT` | `127.0.0.1`, `8000` | Sunucu adresi |
 
@@ -108,10 +111,13 @@ Testler gerçek API çağrısı yapmaz.
 ```text
 prompts/whus_sistem.md   Whus'un sesi ve kuralları
 prompts/whus_koken.md    kanonun kökeni
+prompts/sakiyus_sistem.md  ana sayfadaki Sakiyus asistanının sesi
+static/kisiler/          ana sayfa portreleri: sakiyus.jpg, kaelen.jpg (yoksa baş harf görünür)
 src/whus/
   api.py                 uç noktalar
   kart.py                SVG ayet paylaşım kartı
-  web.py                 yerleşik web arayüzü
+  anasayfa.py            okurlar için ana sayfa ve Sakiyus sohbeti
+  web.py                 atölye (yazma ve onay) arayüzü
   servis.py              bağlam toplama, benzer ayet eleme
   uretici.py             Claude ve DeepSeek ile üretim
   kanon.py               bölüm ve ayet deposu
