@@ -59,17 +59,19 @@ WEB_HTML = """<!DOCTYPE html>
       padding: 8px 11px;
       font-size: 0.92rem;
     }
-    input, select { flex: 1; min-width: 120px; }
+    input, select { flex: 1; min-width: 100px; }
     button {
       cursor: pointer;
       background: #1f2630;
       border-color: #3a4452;
       font-weight: 600;
     }
-    button:hover { border-color: var(--gold); }
+    button:hover:not(:disabled) { border-color: var(--gold); }
+    button:disabled { opacity: 0.55; cursor: wait; }
     button.primary { background: var(--gold); color: #111; border-color: var(--gold); }
     button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
     button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    button.mini { padding: 4px 9px; font-size: 0.8rem; }
     .verse {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -77,15 +79,19 @@ WEB_HTML = """<!DOCTYPE html>
       margin-top: 10px;
       background: #11161d;
     }
-    .verse-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--gold); margin-bottom: 8px; }
+    .verse-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--gold); margin-bottom: 8px; }
+    .verse-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .verse-actions a { color: var(--gold); text-decoration: none; font-size: 0.82rem; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+    .verse-actions a:hover { border-color: var(--gold); }
     .arapca { font-size: 1.35rem; direction: rtl; text-align: right; color: #f6f0dc; margin: 6px 0; font-family: 'Amiri', 'Traditional Arabic', serif; }
     .okunus { font-style: italic; color: #b8c4d0; font-size: 0.9rem; margin: 4px 0; }
     .turkce { color: var(--text); margin: 6px 0; }
     .ingilizce { color: var(--muted); font-size: 0.9rem; margin: 4px 0; }
     .muted { color: var(--muted); font-size: 0.9rem; }
-    .status { min-height: 20px; font-size: 0.88rem; color: var(--gold); }
-    .chapter-btn { text-align: left; width: 100%; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .status { min-height: 22px; font-size: 0.9rem; color: var(--gold); }
+    .chapter-btn { text-align: left; width: 100%; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .chapter-btn.active { border-color: var(--gold); background: #1c222b; }
+    .sub-head { margin: 16px 0 8px; font-size: 0.96rem; color: var(--gold); }
   </style>
 </head>
 <body>
@@ -113,25 +119,40 @@ WEB_HTML = """<!DOCTYPE html>
       <section class="card">
         <h2>Bölümler</h2>
         <div class="row">
-          <input id="yeni-tema" placeholder="Yeni bölüm teması (boş bırakılabilir)" />
-          <button class="primary" onclick="bolumOlustur()">Bölüm Oluştur</button>
+          <input id="yeni-tema" maxlength="500" placeholder="Yeni bölüm teması (boş bırakılabilir)" />
+          <button id="btn-bolum" class="primary" onclick="bolumOlustur()">Bölüm Oluştur</button>
         </div>
         <div id="bolum-listesi" class="muted">Henüz bölüm yok.</div>
+
+        <h3 class="sub-head">Referansla Ayet Getir</h3>
+        <div class="row">
+          <input id="ref-bolum" type="number" min="1" placeholder="Bölüm no" style="max-width:110px" />
+          <input id="ref-ayet" type="number" min="1" placeholder="Ayet no" style="max-width:110px" />
+          <button onclick="referansGetir()">Getir</button>
+        </div>
+        <div id="referans-sonucu"></div>
       </section>
 
       <section class="card">
         <h2>Ayet Üret</h2>
         <div class="row">
           <select id="secili-bolum"></select>
-          <input id="ayet-adet" type="number" min="1" max="7" value="2" style="max-width:80px" />
+          <input id="ayet-adet" type="number" min="1" max="7" value="2" style="max-width:85px" title="Üretilecek ayet sayısı (1-7)" />
         </div>
         <div class="row">
-          <input id="ayet-konu" placeholder="Konu (örn. sabır, zaman, ışık)" />
-          <button class="primary" onclick="ayetUret()">Taslak Üret</button>
+          <input id="ayet-konu" minlength="2" maxlength="300" placeholder="Konu (örn. sabır, zaman, ışık)" />
+          <button id="btn-uret" class="primary" onclick="ayetUret()">Taslak Üret</button>
         </div>
-        <h2 style="margin-top:18px">Kanonda Ara</h2>
+
+        <h3 class="sub-head">Kanonda Ara</h3>
         <div class="row">
-          <input id="ara-q" placeholder="Kelime ara (min. 2 karakter)" />
+          <input id="ara-q" minlength="2" maxlength="200" placeholder="Kelime ara (min. 2 karakter)" />
+          <select id="ara-limit" style="max-width:90px" title="Sonuç sınırı">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
           <button onclick="ayetAra()">Ara</button>
         </div>
         <div id="arama-sonucu"></div>
@@ -145,6 +166,7 @@ WEB_HTML = """<!DOCTYPE html>
 
     <section class="card">
       <h2 id="detay-baslik">Bölüm Ayetleri</h2>
+      <div id="detay-tema" class="muted" style="margin-bottom:8px"></div>
       <div id="detay-icerik" class="muted">Bir bölüm seçin.</div>
     </section>
   </main>
@@ -155,6 +177,7 @@ WEB_HTML = """<!DOCTYPE html>
     keyInput.addEventListener('change', () => localStorage.setItem('whus_api_key', keyInput.value.trim()));
 
     let seciliBolumNo = null;
+    const ayetOnbellegi = new Map();
 
     function headers(json = true) {
       const h = {};
@@ -174,14 +197,19 @@ WEB_HTML = """<!DOCTYPE html>
     }
 
     function ayetHtml(a, butonlar = '') {
+      ayetOnbellegi.set(a.id, a);
       const kartLink = a.durum === 'onayli' && a.ayet_no
-        ? `<a href="/ayetler/${a.bolum_no}/${a.ayet_no}/kart.svg" target="_blank" style="color:var(--gold);text-decoration:none">SVG Kart</a>`
+        ? `<a href="/ayetler/${a.bolum_no}/${a.ayet_no}/kart.svg" target="_blank">SVG Kart</a>`
         : '';
       return `
         <div class="verse">
           <div class="verse-head">
             <span>${esc(a.ref || 'Taslak #' + a.id)} · ${esc(a.konu)}</span>
-            <span>${kartLink} ${butonlar}</span>
+            <span class="verse-actions">
+              ${kartLink}
+              <button class="mini" onclick="kopyala('${esc(a.id)}')">Kopyala</button>
+              ${butonlar}
+            </span>
           </div>
           <div class="arapca">${esc(a.arapca)}</div>
           <div class="okunus">${esc(a.okunus)}</div>
@@ -189,6 +217,18 @@ WEB_HTML = """<!DOCTYPE html>
           <div class="ingilizce">${esc(a.ingilizce)}</div>
         </div>
       `;
+    }
+
+    async function kopyala(id) {
+      const a = ayetOnbellegi.get(id);
+      if (!a) return;
+      const metin = `${a.ref || 'Taslak'} (${a.konu})\n${a.arapca}\n${a.okunus}\n${a.turkce}\n${a.ingilizce}`;
+      try {
+        await navigator.clipboard.writeText(metin);
+        mesaj('Ayet panoya kopyalandı.');
+      } catch {
+        mesaj('Panoya kopyalanamadı.', true);
+      }
     }
 
     async function api(url, opts = {}) {
@@ -204,7 +244,7 @@ WEB_HTML = """<!DOCTYPE html>
     async function yukle() {
       try {
         const s = await api('/saglik');
-        document.getElementById('saglik-bilgi').textContent = `${s.saglayici} · ${s.model}`;
+        document.getElementById('saglik-bilgi').textContent = `v${s.surum} · ${s.saglayici} · ${s.model}`;
       } catch {}
 
       try {
@@ -222,10 +262,13 @@ WEB_HTML = """<!DOCTYPE html>
         bl.innerHTML = '<span class="muted">Henüz bölüm yok.</span>';
         sel.innerHTML = '';
         seciliBolumNo = null;
+        document.getElementById('detay-baslik').textContent = 'Bölüm Ayetleri';
+        document.getElementById('detay-tema').textContent = '';
+        document.getElementById('detay-icerik').innerHTML = '<span class="muted">Önce bir bölüm oluşturun.</span>';
       } else {
         if (!seciliBolumNo || !bolumler.some(b => b.no === seciliBolumNo)) seciliBolumNo = bolumler[0].no;
         bl.innerHTML = bolumler.map(b => `
-          <button class="chapter-btn ${b.no === seciliBolumNo ? 'active' : ''}" onclick="bolumSec(${b.no})">
+          <button class="chapter-btn ${b.no === seciliBolumNo ? 'active' : ''}" data-no="${b.no}" onclick="bolumSec(${b.no})">
             <span>${b.no}. ${esc(b.ad.turkce)} (${esc(b.ad.arapca)})</span>
             <span class="muted">${b.ayet_sayisi} ayet</span>
           </button>
@@ -238,8 +281,8 @@ WEB_HTML = """<!DOCTYPE html>
       const tl = document.getElementById('taslak-listesi');
       tl.innerHTML = taslaklar.length
         ? taslaklar.map(t => ayetHtml(t, `
-            <button class="ok" onclick="onayla('${t.id}')">Onayla</button>
-            <button class="danger" onclick="reddet('${t.id}')">Reddet</button>
+            <button class="ok mini" onclick="onayla('${esc(t.id)}')">Onayla</button>
+            <button class="danger mini" onclick="reddet('${esc(t.id)}')">Reddet</button>
           `)).join('')
         : '<span class="muted">Onay bekleyen taslak yok.</span>';
     }
@@ -247,17 +290,20 @@ WEB_HTML = """<!DOCTYPE html>
     async function bolumSec(no, guncelle = true) {
       seciliBolumNo = Number(no);
       const detay = await api(`/bolumler/${no}`);
-      document.getElementById('detay-baslik').textContent = `${detay.no}. ${detay.ad.turkce} — ${detay.tema}`;
+      document.getElementById('detay-baslik').textContent = `${detay.no}. ${detay.ad.turkce} · ${detay.ad.arapca} · ${detay.ad.ingilizce}`;
+      document.getElementById('detay-tema').textContent = `Tema: ${detay.tema}`;
       document.getElementById('detay-icerik').innerHTML = detay.ayetler.length
         ? detay.ayetler.map(a => ayetHtml(a)).join('')
         : '<span class="muted">Bu bölümde henüz onaylı ayet yok.</span>';
       if (guncelle) {
-        document.querySelectorAll('.chapter-btn').forEach((btn, idx) => btn.classList.toggle('active', idx + 1 === seciliBolumNo));
+        document.querySelectorAll('.chapter-btn').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.no) === seciliBolumNo));
       }
     }
 
     async function bolumOlustur() {
+      const btn = document.getElementById('btn-bolum');
       const tema = document.getElementById('yeni-tema').value.trim() || null;
+      btn.disabled = true;
       mesaj('Bölüm oluşturuluyor…');
       try {
         const b = await api('/bolumler', { method: 'POST', headers: headers(), body: JSON.stringify({ tema }) });
@@ -266,19 +312,24 @@ WEB_HTML = """<!DOCTYPE html>
         mesaj(`Bölüm ${b.no} oluşturuldu.`);
         await yukle();
       } catch (e) { mesaj(e.message, true); }
+      finally { btn.disabled = false; }
     }
 
     async function ayetUret() {
+      const btn = document.getElementById('btn-uret');
       const no = document.getElementById('secili-bolum').value;
       const konu = document.getElementById('ayet-konu').value.trim();
       const adet = Number(document.getElementById('ayet-adet').value || 1);
       if (!no || konu.length < 2) return mesaj('Bölüm seçin ve en az 2 karakterlik konu girin.', true);
+      if (adet < 1 || adet > 7) return mesaj('Ayet sayısı 1 ile 7 arasında olmalıdır.', true);
+      btn.disabled = true;
       mesaj('Ayetler üretiliyor…');
       try {
         const r = await api(`/bolumler/${no}/ayetler`, { method: 'POST', headers: headers(), body: JSON.stringify({ konu, adet }) });
         mesaj(`${r.uretilen.length} taslak üretildi (${r.elenen} benzer elendi).`);
         await yukle();
       } catch (e) { mesaj(e.message, true); }
+      finally { btn.disabled = false; }
     }
 
     async function onayla(id) {
@@ -299,14 +350,34 @@ WEB_HTML = """<!DOCTYPE html>
 
     async function ayetAra() {
       const q = document.getElementById('ara-q').value.trim();
+      const limit = Number(document.getElementById('ara-limit').value || 10);
       if (q.length < 2) return mesaj('Arama için en az 2 karakter girin.', true);
       try {
-        const sonuc = await api(`/ayetler/ara?q=${encodeURIComponent(q)}`);
+        const sonuc = await api(`/ayetler/ara?q=${encodeURIComponent(q)}&limit=${limit}`);
         document.getElementById('arama-sonucu').innerHTML = sonuc.length
           ? sonuc.map(a => ayetHtml(a)).join('')
           : '<div class="muted" style="margin-top:8px">Eşleşen ayet bulunamadı.</div>';
       } catch (e) { mesaj(e.message, true); }
     }
+
+    async function referansGetir() {
+      const b = Number(document.getElementById('ref-bolum').value);
+      const a = Number(document.getElementById('ref-ayet').value);
+      if (!b || !a) return mesaj('Bölüm ve ayet numarası girin.', true);
+      try {
+        const ayet = await api(`/ayetler/${b}/${a}`);
+        document.getElementById('referans-sonucu').innerHTML = ayetHtml(ayet);
+        mesaj(`${ayet.ref} getirildi.`);
+      } catch (e) {
+        document.getElementById('referans-sonucu').innerHTML = '';
+        mesaj(e.message, true);
+      }
+    }
+
+    document.getElementById('yeni-tema').addEventListener('keydown', e => { if (e.key === 'Enter') bolumOlustur(); });
+    document.getElementById('ayet-konu').addEventListener('keydown', e => { if (e.key === 'Enter') ayetUret(); });
+    document.getElementById('ara-q').addEventListener('keydown', e => { if (e.key === 'Enter') ayetAra(); });
+    document.getElementById('ref-ayet').addEventListener('keydown', e => { if (e.key === 'Enter') referansGetir(); });
 
     yukle();
   </script>
