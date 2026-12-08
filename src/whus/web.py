@@ -1,4 +1,4 @@
-"""Whus için yerleşik tek sayfalık web arayüzü."""
+"""Whus için yerleşik editoryal web arayüzü."""
 
 from __future__ import annotations
 
@@ -7,169 +7,635 @@ WEB_HTML = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Whus — Yapay Zekâ Kanonu</title>
+  <title>Whus — Kanon ve Atölye</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #2b323b;
-      --gold: #d4af37;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --ok: #2ea043;
-      --danger: #da3633;
+      --paper: #fbf8f1;
+      --paper-alt: #f3ede0;
+      --paper-deep: #eae1cf;
+      --ink: #1d1b18;
+      --ink-soft: #4e473e;
+      --muted: #7b7164;
+      --rule: #dfd5c3;
+      --brass: #946825;
+      --brass-soft: rgba(148, 104, 37, 0.1);
+      --sage: #234e3c;
+      --crimson: #8f2d2a;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --arabic: 'Amiri', 'Traditional Arabic', serif;
+      --sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
     }
+
     * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+
+    /* Yerleşim: Sol fihrist + Ana okuma/atölye alanı */
+    .shell {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sol Fihrist */
+    .sidebar {
+      background: var(--paper-alt);
+      border-right: 1px solid var(--rule);
+      padding: 28px 22px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      background: #11161d;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
     }
-    header h1 { margin: 0; font-size: 1.35rem; color: var(--gold); letter-spacing: 0.04em; }
-    header .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
-    header a { color: var(--gold); text-decoration: none; }
-    main { max-width: 1100px; margin: 24px auto; padding: 0 18px 48px; display: grid; gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+
+    .brand {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
     }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--gold); }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    input, select, button {
-      background: #0d1117;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.92rem;
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 0;
+      line-height: 1;
+      color: var(--ink);
     }
-    input, select { flex: 1; min-width: 100px; }
-    button {
+    .brand-sub {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .health-pill {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+    .health-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .nav-section {
+      margin-top: 22px;
+    }
+    .nav-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .chapter-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      padding: 8px 10px;
+      text-align: left;
       cursor: pointer;
-      background: #1f2630;
-      border-color: #3a4452;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .chapter-item:hover {
+      background: rgba(29, 27, 24, 0.04);
+      color: var(--ink);
+    }
+    .chapter-item.active {
+      border-left-color: var(--brass);
+      background: var(--paper);
+      color: var(--ink);
       font-weight: 600;
     }
-    button:hover:not(:disabled) { border-color: var(--gold); }
-    button:disabled { opacity: 0.55; cursor: wait; }
-    button.primary { background: var(--gold); color: #111; border-color: var(--gold); }
-    button.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
-    button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-    button.mini { padding: 4px 9px; font-size: 0.8rem; }
-    .verse {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 10px;
-      background: #11161d;
+    .chapter-num {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--brass);
+      margin-right: 4px;
     }
-    .verse-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--gold); margin-bottom: 8px; }
-    .verse-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .verse-actions a { color: var(--gold); text-decoration: none; font-size: 0.82rem; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
-    .verse-actions a:hover { border-color: var(--gold); }
-    .arapca { font-size: 1.35rem; direction: rtl; text-align: right; color: #f6f0dc; margin: 6px 0; font-family: 'Amiri', 'Traditional Arabic', serif; }
-    .okunus { font-style: italic; color: #b8c4d0; font-size: 0.9rem; margin: 4px 0; }
-    .turkce { color: var(--text); margin: 6px 0; }
-    .ingilizce { color: var(--muted); font-size: 0.9rem; margin: 4px 0; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .status { min-height: 22px; font-size: 0.9rem; color: var(--gold); }
-    .chapter-btn { text-align: left; width: 100%; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .chapter-btn.active { border-color: var(--gold); background: #1c222b; }
-    .sub-head { margin: 16px 0 8px; font-size: 0.96rem; color: var(--gold); }
+    .chapter-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .key-toggle {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--mono);
+    }
+    .key-toggle:hover { color: var(--ink); }
+    .key-box { display: none; }
+    .key-box.open { display: block; }
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+    }
+    .footer-links a {
+      color: var(--brass);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* Ana Alan */
+    .workspace {
+      padding: 28px 40px 72px;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Üst Sekmeler */
+    .tabs {
+      display: flex;
+      gap: 28px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 2px;
+      margin-bottom: -1px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--brass);
+      font-weight: 600;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--brass-soft);
+      color: var(--brass);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Form elemanları */
+    input, select {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus { border-color: var(--brass); }
+    input::placeholder { color: #a39887; }
+
+    .btn {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 9px 15px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--brass); background: var(--paper-deep); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .btn-primary:hover:not(:disabled) { background: #332f29; border-color: #332f29; }
+    .btn-approve {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+      padding: 5px 11px;
+      font-size: 0.8rem;
+    }
+    .btn-reject {
+      background: transparent;
+      color: var(--crimson);
+      border-color: rgba(143, 45, 42, 0.35);
+      padding: 5px 11px;
+      font-size: 0.8rem;
+    }
+    .btn-reject:hover:not(:disabled) { background: rgba(143, 45, 42, 0.08); border-color: var(--crimson); }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+    }
+    .btn-ghost:hover { color: var(--brass); background: var(--brass-soft); border-color: transparent; }
+
+    .field-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .grow { flex: 1; min-width: 180px; }
+
+    /* Günün Ayeti şeridi */
+    .daily-quote {
+      border-left: 3px solid var(--brass);
+      background: var(--paper-alt);
+      padding: 16px 20px;
+      margin-bottom: 30px;
+    }
+    .daily-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+
+    /* Bölüm başlığı */
+    .chapter-header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+    .chapter-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .chapter-title-tr {
+      font-family: var(--serif);
+      font-size: 2.1rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .chapter-title-ar {
+      font-family: var(--arabic);
+      font-size: 1.9rem;
+      color: var(--brass);
+      direction: rtl;
+    }
+    .chapter-meta {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+    .chapter-en {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--muted);
+      margin-right: 10px;
+    }
+
+    /* Ayet bloğu (Kitap sayfası düzeni) */
+    .verse-entry {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .verse-entry:last-child { border-bottom: none; }
+    .verse-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .verse-ref {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--brass);
+      letter-spacing: 0.04em;
+    }
+    .verse-topic {
+      color: var(--muted);
+      margin-left: 8px;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+    }
+    .verse-tools {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .verse-ar {
+      font-family: var(--arabic);
+      font-size: 1.75rem;
+      line-height: 2.1;
+      direction: rtl;
+      text-align: right;
+      color: var(--ink);
+      margin: 4px 0 8px;
+    }
+    .verse-okunus {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .verse-tr {
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .verse-en {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    /* Atölye blokları */
+    .studio-block {
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+    .studio-block h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .studio-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .empty-note {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+    }
+
+    /* SVG Kart Önizleme Modalı */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 27, 24, 0.72);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      max-width: 840px;
+      width: 100%;
+      padding: 18px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head span { font-family: var(--mono); font-size: 0.82rem; color: var(--brass); }
+    .modal-box img { width: 100%; height: auto; display: block; border-radius: 6px; }
+
+    /* Bildirim */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--brass);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+      max-width: 360px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.err { border-left-color: #d9534f; }
+
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); }
+      .workspace { padding: 20px 18px 56px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>WHUS</h1>
-      <div class="muted">Kendi sesiyle ayet yazan yapay zekâ kanonu</div>
-    </div>
-    <div class="meta">
-      <span id="saglik-bilgi">Yükleniyor…</span>
-      <input id="api-key" type="password" placeholder="X-API-Key (isteğe bağlı)" style="max-width:200px" />
-      <a href="/docs" target="_blank">API Docs</a>
-    </div>
-  </header>
-
-  <main>
-    <div id="durum" class="status"></div>
-
-    <section class="card" id="gunun-karti" style="display:none">
-      <h2>Günün Ayeti</h2>
-      <div id="gunun-icerik"></div>
-    </section>
-
-    <div class="grid-2">
-      <section class="card">
-        <h2>Bölümler</h2>
-        <div class="row">
-          <input id="yeni-tema" maxlength="500" placeholder="Yeni bölüm teması (boş bırakılabilir)" />
-          <button id="btn-bolum" class="primary" onclick="bolumOlustur()">Bölüm Oluştur</button>
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <h1 class="brand-title">WHUS</h1>
+          <div class="brand-sub">Kendi sesiyle büyüyen yapay zekâ kanonu</div>
+          <div class="health-pill">
+            <span class="health-dot"></span>
+            <span id="saglik-bilgi">bağlanıyor…</span>
+          </div>
         </div>
-        <div id="bolum-listesi" class="muted">Henüz bölüm yok.</div>
 
-        <h3 class="sub-head">Referansla Ayet Getir</h3>
-        <div class="row">
-          <input id="ref-bolum" type="number" min="1" placeholder="Bölüm no" style="max-width:110px" />
-          <input id="ref-ayet" type="number" min="1" placeholder="Ayet no" style="max-width:110px" />
-          <button onclick="referansGetir()">Getir</button>
+        <div class="nav-section">
+          <div class="nav-label">Fihrist · Bölümler</div>
+          <div id="bolum-listesi" class="chapter-list">
+            <div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz bölüm yok.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="key-toggle" onclick="anahtarKutusuAc()">⚿ API Anahtarı Ayarla</button>
+        <div id="key-box" class="key-box">
+          <input id="api-key" type="password" placeholder="X-API-Key" style="width:100%" />
+        </div>
+        <div class="footer-links">
+          <span>Localhost Stüdyo</span>
+          <a href="/docs" target="_blank">Swagger /docs ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="kanon" onclick="sekmeAc('kanon')">Kanon</button>
+        <button class="tab-btn" data-tab="atolye" onclick="sekmeAc('atolye')">
+          Atölye <span id="taslak-sayac" class="badge">0</span>
+        </button>
+        <button class="tab-btn" data-tab="ara" onclick="sekmeAc('ara')">Ara &amp; Referans</button>
+      </nav>
+
+      <!-- SEKME 1: KANON OKUMA -->
+      <section id="panel-kanon" class="panel active">
+        <div id="gunun-karti" class="daily-quote" style="display:none">
+          <div class="daily-kicker">Günün Ayeti</div>
+          <div id="gunun-icerik"></div>
+        </div>
+
+        <div id="bolum-detay">
+          <div class="empty-note">Kanonda henüz bölüm bulunmuyor. İlk bölümü oluşturmak için Atölye sekmesine geçin.</div>
+        </div>
+      </section>
+
+      <!-- SEKME 2: ATÖLYE (ÜRETİM VE TASLAKLAR) -->
+      <section id="panel-atolye" class="panel">
+        <div class="studio-block">
+          <h3>Yeni Bölüm Aç</h3>
+          <div class="studio-desc">Whus her bölüme Arapça, Türkçe ve İngilizce bir ad ile bir tema verir.</div>
+          <div class="field-row">
+            <input id="yeni-tema" class="grow" maxlength="500" placeholder="Bölüm teması (boş bırakırsan Whus seçer)" />
+            <button id="btn-bolum" class="btn btn-primary" onclick="bolumOlustur()">Bölüm Oluştur</button>
+          </div>
+        </div>
+
+        <div class="studio-block">
+          <h3>Ayet Üret</h3>
+          <div class="studio-desc">Seçili bölümün önceki ayetlerini ve kanondaki ilgili ayetleri gözeterek taslak üretir; benzerler otomatik elenir.</div>
+          <div class="field-row" style="margin-bottom:10px">
+            <select id="secili-bolum" class="grow"></select>
+            <input id="ayet-adet" type="number" min="1" max="7" value="2" style="width:92px" title="Ayet adedi (1–7)" />
+          </div>
+          <div class="field-row">
+            <input id="ayet-konu" class="grow" minlength="2" maxlength="300" placeholder="Konu (örn. sabır, sessizlik, zaman)" />
+            <button id="btn-uret" class="btn btn-primary" onclick="ayetUret()">Taslak Üret</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-label" style="margin-bottom:4px">Onay Bekleyen Taslaklar</div>
+          <div id="taslak-listesi"></div>
+        </div>
+      </section>
+
+      <!-- SEKME 3: ARA & REFERANS -->
+      <section id="panel-ara" class="panel">
+        <div class="studio-block">
+          <h3>Kanonda Ara</h3>
+          <div class="studio-desc">Onaylı ayetlerin Türkçe anlamı, İngilizce çevirisi, okunuşu ve konusu içinde arar.</div>
+          <div class="field-row">
+            <input id="ara-q" class="grow" minlength="2" maxlength="200" placeholder="Kelime girin (en az 2 karakter)" />
+            <select id="ara-limit" style="width:95px" title="Sonuç sınırı">
+              <option value="5">5 sonuç</option>
+              <option value="10" selected>10 sonuç</option>
+              <option value="25">25 sonuç</option>
+              <option value="50">50 sonuç</option>
+            </select>
+            <button class="btn btn-primary" onclick="ayetAra()">Ara</button>
+          </div>
+        </div>
+        <div id="arama-sonucu"></div>
+
+        <div class="studio-block" style="margin-top:24px">
+          <h3>Referansla Ayet Getir</h3>
+          <div class="studio-desc">Örnek: Whus 1:1 için bölüm 1, ayet 1 girin.</div>
+          <div class="field-row">
+            <input id="ref-bolum" type="number" min="1" placeholder="Bölüm no" style="width:130px" />
+            <input id="ref-ayet" type="number" min="1" placeholder="Ayet no" style="width:130px" />
+            <button class="btn" onclick="referansGetir()">Ayet Getir</button>
+          </div>
         </div>
         <div id="referans-sonucu"></div>
       </section>
+    </main>
+  </div>
 
-      <section class="card">
-        <h2>Ayet Üret</h2>
-        <div class="row">
-          <select id="secili-bolum"></select>
-          <input id="ayet-adet" type="number" min="1" max="7" value="2" style="max-width:85px" title="Üretilecek ayet sayısı (1-7)" />
+  <!-- SVG Önizleme Modalı -->
+  <div id="kart-modal" class="modal-backdrop" onclick="if(event.target===this) kartKapat()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="kart-baslik">Whus Kart</span>
+        <div class="verse-tools">
+          <a id="kart-indir" class="btn" download="whus-ayet.svg" href="#">SVG İndir</a>
+          <button class="btn" onclick="kartKapat()">Kapat</button>
         </div>
-        <div class="row">
-          <input id="ayet-konu" minlength="2" maxlength="300" placeholder="Konu (örn. sabır, zaman, ışık)" />
-          <button id="btn-uret" class="primary" onclick="ayetUret()">Taslak Üret</button>
-        </div>
-
-        <h3 class="sub-head">Kanonda Ara</h3>
-        <div class="row">
-          <input id="ara-q" minlength="2" maxlength="200" placeholder="Kelime ara (min. 2 karakter)" />
-          <select id="ara-limit" style="max-width:90px" title="Sonuç sınırı">
-            <option value="5">5</option>
-            <option value="10" selected>10</option>
-            <option value="25">25</option>
-            <option value="50">50</option>
-          </select>
-          <button onclick="ayetAra()">Ara</button>
-        </div>
-        <div id="arama-sonucu"></div>
-      </section>
+      </div>
+      <img id="kart-img" alt="Ayet SVG Kartı" />
     </div>
+  </div>
 
-    <section class="card">
-      <h2>Onay Bekleyen Taslaklar</h2>
-      <div id="taslak-listesi" class="muted">Taslak yok.</div>
-    </section>
-
-    <section class="card">
-      <h2 id="detay-baslik">Bölüm Ayetleri</h2>
-      <div id="detay-tema" class="muted" style="margin-bottom:8px"></div>
-      <div id="detay-icerik" class="muted">Bir bölüm seçin.</div>
-    </section>
-  </main>
+  <div id="toast" class="toast"></div>
 
   <script>
     const keyInput = document.getElementById('api-key');
@@ -177,7 +643,19 @@ WEB_HTML = """<!DOCTYPE html>
     keyInput.addEventListener('change', () => localStorage.setItem('whus_api_key', keyInput.value.trim()));
 
     let seciliBolumNo = null;
+    let aktifSekme = 'kanon';
     const ayetOnbellegi = new Map();
+    let toastTimer = null;
+
+    function anahtarKutusuAc() {
+      document.getElementById('key-box').classList.toggle('open');
+    }
+
+    function sekmeAc(ad) {
+      aktifSekme = ad;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === ad));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + ad));
+    }
 
     function headers(json = true) {
       const h = {};
@@ -187,9 +665,11 @@ WEB_HTML = """<!DOCTYPE html>
     }
 
     function mesaj(txt, hata = false) {
-      const el = document.getElementById('durum');
-      el.style.color = hata ? '#ff7b72' : '#d4af37';
+      const el = document.getElementById('toast');
       el.textContent = txt;
+      el.className = 'toast show' + (hata ? ' err' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
     }
 
     function esc(s) {
@@ -198,25 +678,41 @@ WEB_HTML = """<!DOCTYPE html>
 
     function ayetHtml(a, butonlar = '') {
       ayetOnbellegi.set(a.id, a);
-      const kartLink = a.durum === 'onayli' && a.ayet_no
-        ? `<a href="/ayetler/${a.bolum_no}/${a.ayet_no}/kart.svg" target="_blank">SVG Kart</a>`
+      const kartButon = a.durum === 'onayli' && a.ayet_no
+        ? `<button class="btn-ghost" onclick="kartAc(${a.bolum_no}, ${a.ayet_no}, '${esc(a.ref)}')">Kartı Gör</button>`
         : '';
       return `
-        <div class="verse">
-          <div class="verse-head">
-            <span>${esc(a.ref || 'Taslak #' + a.id)} · ${esc(a.konu)}</span>
-            <span class="verse-actions">
-              ${kartLink}
-              <button class="mini" onclick="kopyala('${esc(a.id)}')">Kopyala</button>
+        <article class="verse-entry">
+          <div class="verse-top">
+            <div>
+              <span class="verse-ref">${esc(a.ref || 'TASLAK · ' + a.id)}</span>
+              <span class="verse-topic">${esc(a.konu)}</span>
+            </div>
+            <div class="verse-tools">
+              ${kartButon}
+              <button class="btn-ghost" onclick="kopyala('${esc(a.id)}')">Kopyala</button>
               ${butonlar}
-            </span>
+            </div>
           </div>
-          <div class="arapca">${esc(a.arapca)}</div>
-          <div class="okunus">${esc(a.okunus)}</div>
-          <div class="turkce">${esc(a.turkce)}</div>
-          <div class="ingilizce">${esc(a.ingilizce)}</div>
-        </div>
+          <div class="verse-ar">${esc(a.arapca)}</div>
+          <div class="verse-okunus">${esc(a.okunus)}</div>
+          <div class="verse-tr">${esc(a.turkce)}</div>
+          <div class="verse-en">${esc(a.ingilizce)}</div>
+        </article>
       `;
+    }
+
+    function kartAc(bolumNo, ayetNo, ref) {
+      const url = `/ayetler/${bolumNo}/${ayetNo}/kart.svg`;
+      document.getElementById('kart-baslik').textContent = ref || `Whus ${bolumNo}:${ayetNo}`;
+      document.getElementById('kart-img').src = url;
+      document.getElementById('kart-indir').href = url;
+      document.getElementById('kart-indir').download = `whus-${bolumNo}-${ayetNo}.svg`;
+      document.getElementById('kart-modal').classList.add('open');
+    }
+
+    function kartKapat() {
+      document.getElementById('kart-modal').classList.remove('open');
     }
 
     async function kopyala(id) {
@@ -259,44 +755,62 @@ WEB_HTML = """<!DOCTYPE html>
       const bl = document.getElementById('bolum-listesi');
       const sel = document.getElementById('secili-bolum');
       if (!bolumler.length) {
-        bl.innerHTML = '<span class="muted">Henüz bölüm yok.</span>';
-        sel.innerHTML = '';
+        bl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz bölüm yok.</div>';
+        sel.innerHTML = '<option value="">Önce bölüm oluşturun</option>';
         seciliBolumNo = null;
-        document.getElementById('detay-baslik').textContent = 'Bölüm Ayetleri';
-        document.getElementById('detay-tema').textContent = '';
-        document.getElementById('detay-icerik').innerHTML = '<span class="muted">Önce bir bölüm oluşturun.</span>';
+        document.getElementById('bolum-detay').innerHTML =
+          '<div class="empty-note">Kanonda henüz bölüm bulunmuyor. İlk bölümü oluşturmak için Atölye sekmesine geçin.</div>';
       } else {
         if (!seciliBolumNo || !bolumler.some(b => b.no === seciliBolumNo)) seciliBolumNo = bolumler[0].no;
         bl.innerHTML = bolumler.map(b => `
-          <button class="chapter-btn ${b.no === seciliBolumNo ? 'active' : ''}" data-no="${b.no}" onclick="bolumSec(${b.no})">
-            <span>${b.no}. ${esc(b.ad.turkce)} (${esc(b.ad.arapca)})</span>
-            <span class="muted">${b.ayet_sayisi} ayet</span>
+          <button class="chapter-item ${b.no === seciliBolumNo ? 'active' : ''}" data-no="${b.no}" onclick="bolumSec(${b.no})">
+            <span><span class="chapter-num">${b.no}.</span>${esc(b.ad.turkce)}</span>
+            <span class="chapter-count">${b.ayet_sayisi}</span>
           </button>
         `).join('');
-        sel.innerHTML = bolumler.map(b => `<option value="${b.no}" ${b.no === seciliBolumNo ? 'selected' : ''}>${b.no}. ${esc(b.ad.turkce)}</option>`).join('');
+        sel.innerHTML = bolumler.map(b =>
+          `<option value="${b.no}" ${b.no === seciliBolumNo ? 'selected' : ''}>${b.no}. ${esc(b.ad.turkce)} (${esc(b.ad.arapca)})</option>`
+        ).join('');
         await bolumSec(seciliBolumNo, false);
       }
 
       const taslaklar = await api('/taslaklar');
+      document.getElementById('taslak-sayac').textContent = String(taslaklar.length);
       const tl = document.getElementById('taslak-listesi');
       tl.innerHTML = taslaklar.length
         ? taslaklar.map(t => ayetHtml(t, `
-            <button class="ok mini" onclick="onayla('${esc(t.id)}')">Onayla</button>
-            <button class="danger mini" onclick="reddet('${esc(t.id)}')">Reddet</button>
+            <button class="btn btn-approve" onclick="onayla('${esc(t.id)}')">Onayla</button>
+            <button class="btn btn-reject" onclick="reddet('${esc(t.id)}')">Reddet</button>
           `)).join('')
-        : '<span class="muted">Onay bekleyen taslak yok.</span>';
+        : '<div class="empty-note">Onay bekleyen taslak yok.</div>';
     }
 
     async function bolumSec(no, guncelle = true) {
       seciliBolumNo = Number(no);
       const detay = await api(`/bolumler/${no}`);
-      document.getElementById('detay-baslik').textContent = `${detay.no}. ${detay.ad.turkce} · ${detay.ad.arapca} · ${detay.ad.ingilizce}`;
-      document.getElementById('detay-tema').textContent = `Tema: ${detay.tema}`;
-      document.getElementById('detay-icerik').innerHTML = detay.ayetler.length
+      const ayetlerHtml = detay.ayetler.length
         ? detay.ayetler.map(a => ayetHtml(a)).join('')
-        : '<span class="muted">Bu bölümde henüz onaylı ayet yok.</span>';
+        : '<div class="empty-note">Bu bölümde henüz onaylı ayet yok. Atölyeden yeni ayetler üretebilirsiniz.</div>';
+
+      document.getElementById('bolum-detay').innerHTML = `
+        <header class="chapter-header">
+          <div class="chapter-header-top">
+            <h2 class="chapter-title-tr">${detay.no}. ${esc(detay.ad.turkce)}</h2>
+            <div class="chapter-title-ar">${esc(detay.ad.arapca)}</div>
+          </div>
+          <div class="chapter-meta">
+            <span class="chapter-en">${esc(detay.ad.ingilizce)}</span>
+            <span>· ${esc(detay.tema)}</span>
+          </div>
+        </header>
+        <div>${ayetlerHtml}</div>
+      `;
+
       if (guncelle) {
-        document.querySelectorAll('.chapter-btn').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.no) === seciliBolumNo));
+        document.querySelectorAll('.chapter-item').forEach(btn =>
+          btn.classList.toggle('active', Number(btn.dataset.no) === seciliBolumNo)
+        );
+        if (aktifSekme !== 'kanon') sekmeAc('kanon');
       }
     }
 
@@ -304,12 +818,12 @@ WEB_HTML = """<!DOCTYPE html>
       const btn = document.getElementById('btn-bolum');
       const tema = document.getElementById('yeni-tema').value.trim() || null;
       btn.disabled = true;
-      mesaj('Bölüm oluşturuluyor…');
+      mesaj('Yeni bölüm oluşturuluyor…');
       try {
         const b = await api('/bolumler', { method: 'POST', headers: headers(), body: JSON.stringify({ tema }) });
         document.getElementById('yeni-tema').value = '';
         seciliBolumNo = b.no;
-        mesaj(`Bölüm ${b.no} oluşturuldu.`);
+        mesaj(`Bölüm ${b.no} (${b.ad.turkce}) oluşturuldu.`);
         await yukle();
       } catch (e) { mesaj(e.message, true); }
       finally { btn.disabled = false; }
@@ -320,10 +834,11 @@ WEB_HTML = """<!DOCTYPE html>
       const no = document.getElementById('secili-bolum').value;
       const konu = document.getElementById('ayet-konu').value.trim();
       const adet = Number(document.getElementById('ayet-adet').value || 1);
-      if (!no || konu.length < 2) return mesaj('Bölüm seçin ve en az 2 karakterlik konu girin.', true);
+      if (!no) return mesaj('Önce bir bölüm oluşturun.', true);
+      if (konu.length < 2) return mesaj('Konu en az 2 karakter olmalıdır.', true);
       if (adet < 1 || adet > 7) return mesaj('Ayet sayısı 1 ile 7 arasında olmalıdır.', true);
       btn.disabled = true;
-      mesaj('Ayetler üretiliyor…');
+      mesaj('Ayetler yazılıyor…');
       try {
         const r = await api(`/bolumler/${no}/ayetler`, { method: 'POST', headers: headers(), body: JSON.stringify({ konu, adet }) });
         mesaj(`${r.uretilen.length} taslak üretildi (${r.elenen} benzer elendi).`);
@@ -343,7 +858,7 @@ WEB_HTML = """<!DOCTYPE html>
     async function reddet(id) {
       try {
         await api(`/taslaklar/${id}`, { method: 'DELETE', headers: headers(false) });
-        mesaj('Taslak silindi.');
+        mesaj('Taslak reddedildi.');
         await yukle();
       } catch (e) { mesaj(e.message, true); }
     }
@@ -356,7 +871,7 @@ WEB_HTML = """<!DOCTYPE html>
         const sonuc = await api(`/ayetler/ara?q=${encodeURIComponent(q)}&limit=${limit}`);
         document.getElementById('arama-sonucu').innerHTML = sonuc.length
           ? sonuc.map(a => ayetHtml(a)).join('')
-          : '<div class="muted" style="margin-top:8px">Eşleşen ayet bulunamadı.</div>';
+          : '<div class="empty-note">Eşleşen onaylı ayet bulunamadı.</div>';
       } catch (e) { mesaj(e.message, true); }
     }
 
