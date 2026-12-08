@@ -84,12 +84,15 @@ class SahteUretici:
         mevcut_bolumler: list[Bolum],
         hedef_bolum: Bolum | None,
         bolum_ayetleri: list[Ayet],
+        konu: str | None = None,
     ) -> tuple[BolumTaslak | None, list[AyetMetni]]:
         self.son_cevir_cagrisi = {
             "metin": metin,
             "agiz": agiz,
             "adet": adet,
             "hedef_bolum": hedef_bolum,
+            "bolum_ayetleri": bolum_ayetleri,
+            "konu": konu,
         }
         bolum_taslak = (
             None

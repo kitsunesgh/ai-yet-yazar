@@ -8,6 +8,7 @@ from .uretici import Uretici
 
 BENZERLIK_ESIGI = 0.6
 BOLUM_BAGLAM_SINIRI = 30
+CEVIR_BAGLAM_SINIRI = 5
 ILGILI_BAGLAM_SINIRI = 8
 
 
@@ -76,11 +77,11 @@ class WhusServisi:
     ) -> tuple[Bolum, list[Ayet], int]:
         """Köken bölümünü veya serbest metni seçilen anlatım ağzıyla sureye/ayetlere çevirir."""
         hedef_bolum = self.depo.bolum(bolum_no) if bolum_no is not None else None
-        bolum_ayetleri = self.depo.onayli_ayetler(bolum_no)[-BOLUM_BAGLAM_SINIRI:] if bolum_no is not None else []
+        bolum_ayetleri = self.depo.onayli_ayetler(bolum_no)[-CEVIR_BAGLAM_SINIRI:] if bolum_no is not None else []
         mevcut_bolumler = self.depo.bolumler()
 
         bolum_taslak, metinler = self.uretici.sureye_cevir(
-            metin, agiz, adet, mevcut_bolumler, hedef_bolum, bolum_ayetleri
+            metin, agiz, adet, mevcut_bolumler, hedef_bolum, bolum_ayetleri, konu=konu
         )
         bolum = hedef_bolum if hedef_bolum is not None else self.depo.bolum_ekle(bolum_taslak)  # type: ignore[arg-type]
 

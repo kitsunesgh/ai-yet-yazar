@@ -50,6 +50,7 @@ class Uretici(Protocol):
         mevcut_bolumler: list[Bolum],
         hedef_bolum: Bolum | None,
         bolum_ayetleri: list[Ayet],
+        konu: str | None = None,
     ) -> tuple[BolumTaslak | None, list[AyetMetni]]: ...
 
 
@@ -67,8 +68,17 @@ class TemelUretici(ABC):
     def _sistem(self) -> str:
         return istemler.sistem_istemi(self.sistem_istemi_yolu, self.koken_yolu)
 
+    def _cevir_sistemi(self) -> str:
+        return istemler.cevir_sistem_istemi(self.sistem_istemi_yolu, self.koken_yolu)
+
     @abstractmethod
-    def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]: ...
+    def _cagir(
+        self,
+        istek: str,
+        sema: dict[str, Any],
+        ornek: dict[str, Any],
+        sistem_metni: str | None = None,
+    ) -> dict[str, Any]: ...
 
     def bolum_olustur(self, tema: str | None, mevcut: list[Bolum]) -> BolumTaslak:
         veri = self._cagir(istemler.bolum_istemi(tema, mevcut), istemler.BOLUM_SEMASI, istemler.BOLUM_ORNEGI)
@@ -124,10 +134,14 @@ class TemelUretici(ABC):
         mevcut_bolumler: list[Bolum],
         hedef_bolum: Bolum | None,
         bolum_ayetleri: list[Ayet],
+        konu: str | None = None,
     ) -> tuple[BolumTaslak | None, list[AyetMetni]]:
-        istek = istemler.metin_cevir_istemi(metin, agiz, adet, mevcut_bolumler, hedef_bolum, bolum_ayetleri)
+        istek = istemler.metin_cevir_istemi(
+            metin, agiz, adet, mevcut_bolumler, hedef_bolum, bolum_ayetleri, konu=konu
+        )
+        sistem = self._cevir_sistemi()
         if hedef_bolum is None:
-            veri = self._cagir(istek, istemler.SURE_CEVIR_SEMASI, istemler.SURE_CEVIR_ORNEGI)
+            veri = self._cagir(istek, istemler.SURE_CEVIR_SEMASI, istemler.SURE_CEVIR_ORNEGI, sistem_metni=sistem)
             try:
                 bolum_taslak = BolumTaslak.model_validate({"ad": veri["ad"], "tema": veri["tema"]})
                 ayetler = [AyetMetni.model_validate(a) for a in veri["ayetler"]]
@@ -135,7 +149,7 @@ class TemelUretici(ABC):
                 raise UretimHatasi(f"Sure çeviri çıktısı beklenen biçimde değil: {hata}") from hata
         else:
             bolum_taslak = None
-            veri = self._cagir(istek, istemler.AYETLER_SEMASI, istemler.AYETLER_ORNEGI)
+            veri = self._cagir(istek, istemler.AYETLER_SEMASI, istemler.AYETLER_ORNEGI, sistem_metni=sistem)
             try:
                 ayetler = [AyetMetni.model_validate(a) for a in veri["ayetler"]]
             except (KeyError, TypeError, ValidationError) as hata:
@@ -183,14 +197,20 @@ class ClaudeUretici(TemelUretici):
             self._client = anthropic.Anthropic()
         return self._client
 
-    def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]:
+    def _cagir(
+        self,
+        istek: str,
+        sema: dict[str, Any],
+        ornek: dict[str, Any],
+        sistem_metni: str | None = None,
+    ) -> dict[str, Any]:
         try:
             response = self.client.beta.messages.create(
                 model=self.model,
                 max_tokens=MAX_TOKENS,
                 betas=[FALLBACK_BETA],
                 fallbacks="default",
-                system=self._sistem(),
+                system=sistem_metni if sistem_metni is not None else self._sistem(),
                 output_config={
                     "effort": self.effort,
                     "format": {"type": "json_schema", "schema": sema},
@@ -250,8 +270,15 @@ class DeepSeekUretici(TemelUretici):
             self._client = openai.OpenAI(api_key=self.api_anahtari, base_url=self.base_url)
         return self._client
 
-    def _cagir(self, istek: str, sema: dict[str, Any], ornek: dict[str, Any]) -> dict[str, Any]:
-        sistem = self._sistem() + istemler.json_bicim_talimati(sema, ornek)
+    def _cagir(
+        self,
+        istek: str,
+        sema: dict[str, Any],
+        ornek: dict[str, Any],
+        sistem_metni: str | None = None,
+    ) -> dict[str, Any]:
+        taban = sistem_metni if sistem_metni is not None else self._sistem()
+        sistem = taban + istemler.json_bicim_talimati(sema, ornek)
         mesajlar = [
             {"role": "system", "content": sistem},
             {"role": "user", "content": istek},

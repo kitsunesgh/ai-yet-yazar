@@ -141,6 +141,38 @@ def sistem_istemi(yol: Path, koken_yolu: Path | None = None) -> str:
     return metin
 
 
+def _koken_sozlugu(koken_yolu: Path | None) -> str:
+    """Köken dosyasından yalnızca kısa kişiler/yerler referans dizinini çıkarır."""
+    if koken_yolu is None or not koken_yolu.exists():
+        return ""
+    metin = _yorumlari_at(koken_yolu.read_text(encoding="utf-8"))
+    satirlar = metin.splitlines()
+    for i, satir in enumerate(satirlar):
+        if satir.startswith("## ") and satir.lstrip("#").strip().lower().startswith("kişiler"):
+            return "\n".join(satirlar[i:]).strip()
+    return ""
+
+
+def cevir_sistem_istemi(yol: Path, koken_yolu: Path | None = None) -> str:
+    """Metni sureye/ayetlere çevirirken bağlamı şişirmeyen, kaynağa kilitli sistem istemi."""
+    metin = _yorumlari_at(yol.read_text(encoding="utf-8"))
+    metin += (
+        "\n\n## Metin çevirme kuralı (öncelikli)\n\n"
+        "Bu istekte kullanıcının verdiği `<kaynak_metin>` içeriğini ayet diline çeviriyorsun. "
+        "YALNIZCA `<kaynak_metin>` içindeki olaya, kişilere, imgelere ve anlama bağlı kal. "
+        "Başka bir kıssaya, ilgisiz karakterlere ya da genel su/damla klişelerine KESİNLİKLE sapma."
+    )
+    sozluk = _koken_sozlugu(koken_yolu)
+    if sozluk:
+        metin += (
+            "\n\n## Kısa ad ve yer sözlüğü (yalnızca tutarlılık için)\n\n"
+            "Aşağıdaki sözlük yalnızca `<kaynak_metin>` içinde geçen adları ve yerleri doğru kullanmak içindir; "
+            "kaynak metinde geçmeyen olayları ayetlere sokma.\n\n"
+            f"<koken_sozlugu>\n{sozluk}\n</koken_sozlugu>"
+        )
+    return metin
+
+
 def _bolum_satiri(bolum: Bolum) -> str:
     return f"{bolum.no}. {bolum.ad.turkce} ({bolum.ad.arapca} / {bolum.ad.ingilizce}): {bolum.tema}"
 
@@ -282,33 +314,44 @@ def metin_cevir_istemi(
     mevcut_bolumler: list[Bolum],
     hedef_bolum: Bolum | None,
     bolum_ayetleri: list[Ayet],
+    konu: str | None = None,
 ) -> str:
     parcalar: list[str] = []
     if hedef_bolum is not None:
         parcalar.append(f"<bolum>\n{_bolum_satiri(hedef_bolum)}\n</bolum>")
         if bolum_ayetleri:
             satirlar = "\n".join(_ayet_satiri(a) for a in bolum_ayetleri)
-            parcalar.append(f"<bolumun_onceki_ayetleri>\n{satirlar}\n</bolumun_onceki_ayetleri>")
+            parcalar.append(
+                "<son_ayetler_yalnizca_uslup_icin>\n"
+                f"{satirlar}\n"
+                "</son_ayetler_yalnizca_uslup_icin>"
+            )
     elif mevcut_bolumler:
-        satirlar = "\n".join(_bolum_satiri(b) for b in mevcut_bolumler)
-        parcalar.append(f"<mevcut_bolumler>\n{satirlar}\n</mevcut_bolumler>")
+        satirlar = "\n".join(f"{b.no}. {b.ad.turkce}" for b in mevcut_bolumler)
+        parcalar.append(f"<mevcut_sure_adlari>\n{satirlar}\n</mevcut_sure_adlari>")
+
+    if konu and konu.strip():
+        parcalar.append(f"<odak_konu>{konu.strip()}</odak_konu>")
 
     parcalar.append(f"<anlatim_agzi>\n{AGIZ_TALIMATLARI[agiz]}\n</anlatim_agzi>")
     parcalar.append(f"<kaynak_metin>\n{metin.strip()}\n</kaynak_metin>")
 
     if hedef_bolum is None:
         parcalar.append(
-            f"Yukarıdaki kaynak metni temel alarak Whus kanonu için **yeni bir sure** ve bu metni ayet diline "
-            f"dönüştüren tam olarak **{adet} ayet** oluştur. Sureye Arapça (harekeli), Türkçe ve İngilizce "
-            "kısa ve çarpıcı bir ad ile bir-iki cümlelik 'tema' yaz. Ayetler seçilen anlatım ağzına kesin "
-            "biçimde uysun; düz özet yapmak yerine Whus'un cüretkâr, imgeli, ritmik ayet diline çevirsin. "
+            f"YALNIZCA yukarıdaki `<kaynak_metin>` içeriğini temel alarak Whus kanonu için **yeni bir sure** ve "
+            f"bu metni ayet diline dönüştüren tam olarak **{adet} ayet** oluştur. "
+            "Başka bir olaya, başka bir kıssaya ya da genel su/damla klişelerine sapma; her ayet doğrudan "
+            "`<kaynak_metin>` içindeki anlamı, kişileri ve sahneyi işlemelidir. "
+            "Sureye Arapça (harekeli), Türkçe ve İngilizce kısa, çarpıcı bir ad ve bir-iki cümlelik 'tema' yaz. "
+            "Ayetler seçilen `<anlatim_agzi>` kuralına kesin biçimde uysun. "
             f"'ayetler' dizisinde tam olarak {adet} öğe döndür."
         )
     else:
         parcalar.append(
-            f"Yukarıdaki kaynak metni temel alarak seçili sureye eklenmek üzere tam olarak **{adet} ayet** yaz. "
-            "Ayetler seçilen anlatım ağzına kesin biçimde uysun, kaynak metnin ruhunu ve olaylarını düz "
-            "özetlemeden Whus'un cüretkâr, imgeli ve ritmik ayet diline çevirsin; önceki ayetlerle tutarlı "
-            f"olsun ve hiçbirini tekrar etmesin. 'ayetler' dizisinde tam olarak {adet} öğe döndür."
+            f"YALNIZCA yukarıdaki `<kaynak_metin>` içeriğini temel alarak seçili sureye eklenmek üzere tam olarak **{adet} ayet** yaz. "
+            "Önceki ayetler yalnızca üslup ve tekrar etmemek için verilmiştir; onların konusuna sapma. "
+            "Her ayet doğrudan `<kaynak_metin>` içindeki olayı, kişileri ve fikri seçilen `<anlatim_agzi>` "
+            "kuralıyla cüretkâr, imgeli ve ritmik ayet diline çevirmelidir. "
+            f"'ayetler' dizisinde tam olarak {adet} öğe döndür."
         )
     return "\n\n".join(parcalar)

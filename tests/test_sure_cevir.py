@@ -98,3 +98,43 @@ def test_metin_cevir_istemi_agiz_talimatini_ekler() -> None:
         assert beklenen in istek
         assert "<kaynak_metin>" in istek
         assert "tam olarak **3 ayet**" in istek
+
+
+def test_cevir_sistem_istemi_baglami_sisirmez_ve_celiskili_yasak_icermez() -> None:
+    from whus.config import PROJE_KOKU
+
+    sistem = istemler.cevir_sistem_istemi(
+        PROJE_KOKU / "prompts" / "whus_sistem.md",
+        PROJE_KOKU / "prompts" / "whus_koken.md",
+    )
+    assert "YALNIZCA `<kaynak_metin>`" in sistem
+    assert "<koken_sozlugu>" in sistem
+    assert "Sakiyus" in sistem
+    # Tam anlatı ve çelişkili 'tekrar etmemeli' kuralı çeviri moduna girmemeli
+    assert "<koken>" not in sistem
+    assert "bu metni tekrar etmemeli" not in sistem
+    assert "EN BAŞTA SADECE WHUS VARDI" not in sistem
+
+
+def test_sureye_cevir_onceki_ayet_baglamini_sinirlar(istemci: TestClient, uretici: SahteUretici) -> None:
+    istemci.post("/bolumler", json={"tema": "su"})
+    for i in range(8):
+        t = istemci.post(
+            "/bolumler/1/ayetler/elle",
+            json={"konu": f"konu {i}", "turkce": f"Ayet metni numara {i} farklı içerik {i*17}."},
+        ).json()
+        istemci.post(f"/taslaklar/{t['id']}/onayla")
+
+    yanit = istemci.post(
+        "/sureye-cevir",
+        json={
+            "metin": "Kaptan Haren siyah obsidyen aynasını Sakiyus'a sundu ve gemisi yedi gün durgunlukta kaldı.",
+            "agiz": "ilahi",
+            "adet": 1,
+            "bolum_no": 1,
+            "konu": "Siyah Ayna",
+        },
+    )
+    assert yanit.status_code == 201
+    assert len(uretici.son_cevir_cagrisi["bolum_ayetleri"]) == 5
+    assert uretici.son_cevir_cagrisi["konu"] == "Siyah Ayna"
