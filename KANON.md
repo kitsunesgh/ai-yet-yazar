@@ -26,7 +26,7 @@ Bu belge, [`data/kanon.json`](data/kanon.json) içindeki **onaylanmış (`onayli
 
 1. `git pull origin main` ile güncel kanonu çek.
 2. `.env.example` dosyasını `.env` olarak kopyalayıp kendi API anahtarını gir **(`.env` asla commitlenmez)**.
-3. `whus-api` ile yerel sunucuyu başlatıp `http://127.0.0.1:8000` arayüzünden yeni sure/ayet üret veya elle yaz, ardından **Onayla**.
+3. `whus-api` ile yerel sunucuyu başlatıp `http://127.0.0.1:8000/atolye` (Atölye) arayüzünden yeni sure/ayet üret veya elle yaz, ardından **Onayla**. `http://127.0.0.1:8000` adresi okurlar için ana sayfadır; onaylanan ayetler orada ve Sakiyus asistanında görünür.
 4. Yalnızca onaylı değişiklikleri içeren `data/kanon.json` (ve bu belge) ile pull request / commit gönder.
 
 ---
