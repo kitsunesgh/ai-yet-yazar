@@ -18,6 +18,8 @@ def test_ana_sayfa_sunulur(istemci: TestClient) -> None:
     assert "Sakiyus" in yanit.text
     assert "/sakiyus" in yanit.text
     assert "/atolye" in yanit.text
+    assert "Araştırmalar" in yanit.text
+    assert "xpanny" in yanit.text
 
 
 def test_atolye_arayuzu_sunulur(istemci: TestClient) -> None:

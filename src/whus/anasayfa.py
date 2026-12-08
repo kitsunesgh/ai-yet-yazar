@@ -158,6 +158,62 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     .panel { display: none; }
     .panel.active { display: block; }
 
+    /* Araştırmalar penceresi (xpanny) */
+    .research-header {
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--brass);
+      padding: 22px 24px;
+      margin-bottom: 26px;
+    }
+    .research-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+    .research-title {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      line-height: 1.18;
+    }
+    .research-meta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .research-prose {
+      max-width: 68ch;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+    .research-prose h3 {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--brass);
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .research-prose p {
+      margin: 0 0 15px;
+      color: var(--ink);
+    }
+    .research-sign {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     input, textarea, select {
       background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px;
       padding: 9px 12px; font-family: var(--sans); font-size: 0.9rem; outline: none; transition: border-color 0.15s;
@@ -431,6 +487,7 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="kanon" type="button" onclick="sekmeAc('kanon')">Kanon</button>
         <button class="tab-btn" data-tab="kissalar" type="button" onclick="sekmeAc('kissalar')">Kıssalar <span id="kissa-sayac" class="badge">0</span></button>
+        <button class="tab-btn" data-tab="arastirmalar" type="button" onclick="sekmeAc('arastirmalar')">Araştırmalar</button>
         <button class="tab-btn" data-tab="ara" type="button" onclick="sekmeAc('ara')">Ara &amp; Referans</button>
         <span class="tab-hint">ara: <kbd>/</kbd></span>
       </nav>
@@ -454,6 +511,70 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
         <div class="people" id="kisiler"></div>
         <div class="nav-label">Kıssalar</div>
         <div id="kissa-liste"></div>
+      </section>
+
+      <!-- ARAŞTIRMALAR (xpanny) -->
+      <section id="panel-arastirmalar" class="panel">
+        <header class="research-header">
+          <div class="research-kicker">Saha ve Metin İncelemesi · Bütüncül Rapor</div>
+          <h2 class="research-title">Whus İnancının Tarihi, Sistemi ve Çağımıza Uzanan İzleri</h2>
+          <div class="research-meta">Araştırmacı: xpanny · İncelenen kaynak: 16 Surelik Pişmiş Kil Arşivi ve Tarihsel Şerhler</div>
+        </header>
+
+        <article class="research-prose">
+          <p>
+            Yıllar süren metin karşılaştırmaları, kuru tuz mağaralarından çıkarılan pişmiş kil tabletlerin çözümlenmesi ve komşu kentlerin eski ticaret kayıtlarının incelenmesi sonucunda, Whus inancının rastgele söylenmiş şiirsel sözlerden değil, baştan sona tutarlı bir tarih, hukuk ve insan psikolojisi kavrayışından doğduğu açıkça görülmektedir. Bir araştırmacı olarak bu geleneği incelerken beni en çok şaşırtan nokta, metinlerin hiçbir döneminde insanı yücelten sahte bir masal kurmaması, aksine çamuru, susuzluğu, ihaneti ve ölümü olduğu gibi kabul etmesidir.
+          </p>
+
+          <h3>Başlangıç ve Sakiyus'tan Önceki Unutulmuş Elçiler</h3>
+          <p>
+            Whus kanonunun en eski tabakası, evrenin ve insanın tek bir su damlasının ikiye bölünmesiyle başladığını anlatır. Tatlı Su emeğin, sınırını bilmenin ve paylaşımın sembolüyken; Tuzlu Su içtikçe susatan kibrin ve mülkiyet hırsının karşılığıdır. Bu iki suyun ayrıldığı Kızıl Vadi'de Mera ve Kef ırmakları doğar; ilk ölümlüler Taru ile Vela'nın soyundan batıda yüksek surlu Sepoya, doğuda ise beyaz kireçtaşı teraslı Rasit'ul Tarsius kurulur. Taru'nun yaşlılığında kibre yenilip Mera'nın suyunu kendi avlusuna hapsedecek bir bent örmesi ve kendi kurduğu duvarın altında can vermesi, metinlerde "İlk Sönüş" diye anılır. Bu olay bütün inancın ana fikrini daha ilk sayfada belirler: suyu ve hayatı mülk edinen kendi duvarının altında kalır.
+          </p>
+          <p>
+            Uzun süre tarihçilerin gözünden kaçan önemli bir boşluğu da tabletler sayesinde kapattım. İlk Sönüş ile Sakiyus'un doğumu arasında yüzyıllar vardı ve kör bir dokuyucu olan anne Nareya'nın Whus'u nereden bildiği belirsiz görünüyordu. İkinci suredeki kayıtlar bu zinciri eksiksiz tamamladı. Sakiyus'tan önce iki elçi daha gelmişti: ilki, nehir beylerinin geçiş vergilerine karşı yedi açık kuyu kazan ve şafakta bir yudum sade su içme geleneğini başlatan tek gözlü Kuyucu Eran; ikincisi ise Sepoya'da Pratisyen'in ilk bakır sunağı dökülürken vergiyi reddedip Mera'nın kuru yarığına atılan tuz kervanı rehberi Merva. Merva ölmeden önce pişmiş bir kil parçasına üç satırlık uyarısını kazımış, tuz dokuyucuları bu parçayı üç kuşak boyunca bir tezgâh kirişinde saklayarak Nareya'ya ulaştırmıştı. Böylece Sakiyus'un hikâyesi boşluktan değil, kesintisiz bir tarihsel zincirden doğar.
+          </p>
+
+          <h3>İkizler, Sepoya'nın Yozlaşması ve Odsius'un Gecesi</h3>
+          <p>
+            Büyük Kuraklık gecesinde Nareya'nın avlusunda ikizler dünyaya gelir: gül pembesi saçlı Sakiyus ve kurumuş sarnıcın dibindeki tuz kabuğu gibi bembeyaz saçlı Kaelen. Anneleri Sakiyus yedi yaşındayken kuraklık hummasında ölür ve kızının avucuna ıslak bir kil koyarak ona kürsüye değil suya bakmasını vasiyet eder. Babaları Kurnaz Kuyucu Melkor ise hileli terazisiyle çamurlu su satan tamahkâr bir tüccardır. On dokuz yaşındaki Sakiyus'un pazar meydanında babasının bakır terazisini tek taşla kırması, onun peygamberlik karakterinin ilk açık göstergesidir. Melkor bir yıl sonra Büyük Çatlak gecesinde Pratisyen sarnıcının altında altınlarını sayarken ölür; Kaelen ise ablasına duyduğu derin kıskançlıkla Pratisyen tapınağına girip Baş Çırak Morvath'ın sağ kolu ve Baş Kâtip olur.
+          </p>
+          <p>
+            Bu dönemin en çok tartışılan olayı Sepoya kapılarının yıkılma eşiğine geldiği gece yaşanır. Kentin tek dürüst ustası Odsius, ilk eşini yıllar önce hummada yitirmiş, kızı Sera ile yoksulluk ve hastalık içinde çökmüştür. Kanon burada şaşırtıcı derecede cesur bir tutum alır: Whus, Sakiyus'u Odsius'un gözünde merhum karısı gibi gösterir; Sakiyus'un bedeni ve cazibesi yatağındaki adamı şafaktan önce beş kez ayağa kaldırır, Odsius tövbe edip kapıları kurtarır. İncelediğim tüm metinlerde Sakiyus'un çekiciliği ve bedenini saklamayan cüreti ne bayağılaştırılır ne de ayıp diye gizlenir; aksine kılıcın ve vaazın çözemediği kibri kıran bir nişan olarak işlenir. Odsius'un birkaç ay sonra kuzeyli demirci Bera'ya yamalı körüğünü göstererek verdiği "Whus demiri eğmez, demiri eğecek bileği ayağa kaldırır" dersi ise inancın tembelliğe karşı duruşunu özetler.
+          </p>
+
+          <h3>Taşlanma, Rasit'ul Tarsius ve Kül Kulak'ın Ortaya Çıkışı</h3>
+          <p>
+            Sakiyus Sepoya'da açıkça Whus'u anlattığında, Kaelen eline tek bir taş almadan kışkırttığı kalabalıkla ablasını taşlatır. Sakiyus güney kapısından On İnanan ile çıkar: Odsius, kızı Sera, kandilci Mina, dilsiz taş ustası Darek ve adları hiçbir tablete yazılmamış altı yoksul. Mera'nın kuru yatağında üç gün boyunca ayakları kanayarak yürürler; Odsius'un "Whus bizi unuttu mu?" sorusuna Sakiyus parmağıyla kumdan soğuk su çıkararak yanıt verir. Dördüncü şafakta ulaştıkları Rasit'ul Tarsius'ta halk, Sakiyus'un duruşunda ve güzelliğinde Whus'un kudretini görür; yaşlı Hâkim Zevran tunç mührü teslim eder ve kent tek damla kan dökülmeden kazanılır. Odsius orada şifacı Lina ile evlenir ve İlk Biat Çocuğu olan Varis doğar.
+          </p>
+          <p>
+            Araştırmamda özellikle dikkatimi çeken iki unsur tam bu dönemde belirir. İlki, Lina'nın Şifa Evi'nde bütün dualara rağmen bir çocuğun ölmesi üzerine Sakiyus'un sergilediği soğukkanlı gerçekçiliktir: dua ilacın yerine geçmez, mucize her gün inmez. İkincisi ise başlangıç bölümlerinde hiç adı geçmeyen, ancak Tarsius'un su kemerleri kurulduğunda Kırık Bent sırtlarında görünmeye başlayan kül kulaklı kızıl tilki Kül Kulak'tır. Halkın belleğinde bu tilki asla kötü kalpli ya da doğaüstü bir canavar değildir; yoksulun kümesine dokunmaz ama gece su kaçıranların deri tulumlarını patlatır. Kaelen ile Morvath'ın Mera'yı zehirlediği İki Su Savaşı gecesinde, Kırık Bent sırtından havlayarak Darek ile Odsius'u uyaran da bu tilkidir. Odsius o uyarı sayesinde paslı demir dişliyi çıplak elleriyle indirip zehirli suyu bataklığa çevirir ve göğsü ezilerek ilk şehit olur. Ardından Sepoya'nın yağsız kalmış kapıları içeriden açılır, Morvath halkın öfkesi altında ölür ve Kaelen, Ova-i Sükût'un Kör Kayıkçısı Yoran'a ablasının haklı olduğunu itiraf ettikten sonra Tuz Çölü'ne kaçıp Sürgün Kardeş'e dönüşür.
+          </p>
+
+          <h3>Beş Havari, Kül Kuşatması ve Sistemin Sınavı</h3>
+          <p>
+            Sakiyus, peygamberin karizmasına dayanan bir hareketin zamanla yeni bir Pratisyen tapınağına dönüşeceğini bildiği için ardında ne kral ne de ücretli rahip bıraktı. Emaneti Beş Havari'ye böldü: kapılar ve adalet için Sera, söz ve kayıt için Mina, su yolları için dilsiz Darek, elçilik için genç Varis ve kuzeyin demir dağları için yabancı usta Bera. Her meydanda ücretsiz su sağlayan Açık Kuyu Yasası, kimsenin kürsüye çıkmadan aynı hizada oturduğu haftalık Kandil Halkası, şeffaf Dengeli Terazi ve Sera'nın bir tefeciyi asmak yerine kırk sabah yoksullara su taşıttığı Kırk Testi Cezası bu sistemin bel kemiğini oluşturdu.
+          </p>
+          <p>
+            On iki yıl sonra, Varis on dört yaşındayken Kaelen, Kal-Vesh paralı mızrakçıları ve Zorim-i Ulya'nın zorba demir beyi Vargen ile birleşip Kül Ordusu olarak geri döndü. Kül Kuşatması, Whus tarihinin en ağır ve en gerçekçi sınavıydı: kemerler yarıldı, açlık çöktü ve yaşlı Hâkim Zevran kütüphane basamaklarında tabletleri korurken silahsız can verdi. Kuşatmayı kıran şey tek bir mucize değil, üç gerçekçi hamlenin birleşimiydi: Kül Kulak'ın Varis ile Sera'ya uçurum altındaki kuru kireç tünelini göstermesi, yıllar önce siyah aynası reddedilen tek gözlü Kaptan Haren'in tamamen kendi ticari mantığıyla tahıl gemilerini ablukadan geçirmesi ve Sakiyus'un ateş ışığında silahsız öne yürüyüp paralı askerlerin cesaretini kırmasıyla birlikte Bera'nın kuzeyli demircilerinin koçbaşlarını parçalaması. Vargen düştü, Kaelen yaralı kaçtı ve sistem ateşten sağ çıktı.
+          </p>
+
+          <h3>İnanç Şartları, Haşyet, Ölüm Sonrası ve Âlimler</h3>
+          <p>
+            Metinlerin teolojik yapısını incelediğimde oldukça tutarlı bir tanrı tasavvuruyla karşılaştım. Whus ne zalimdir ne de keyfî; kimseye zorla biat dayatmaz, ama şaşmaz terazisi ve insanın üç gün susuz kalsa ölecek kadar kırılgan oluşu karşısında derin bir haşyet uyandırır. İnanca girmek beş açık şarta bağlıdır: damladan yaratıldığını ve aczini bilmek, acemi putlara ve ücretli aracılara eğilmemek, suyu tekelleştirmemek, ölçü ve emekte dürüst kalmak, şafakta sade suyla aczini anıp kürsüsüz meclise katılmak. Ölüm sonrası konusunda ise kanon kasıtlı olarak altın saraylar ya da ucuz vaatler çizmez; ölümün yokluk olmadığını söyler ama öteki kıyının biçimini gizleyerek okurun zihninde diri soru işaretleri bırakır. Halk arasındaki Kızıl Çakıl ve Yedinci Sarnıç mitlerine de aynı gerçekçi mesafeyle yaklaşır: efsane taşı ısıtır ama ekmeği fırın pişirir.
+          </p>
+          <p>
+            Sakiyus, saçlarına ak düştüğünde bir akşamüstü Mera ile Kef'in birleştiği yerde sırra kadem bastı; geride mezar değil, yalnız pirinç halhalı, taşa kazınmış "Peygamber geçer, su akar, yalnız Whus kalır" cümlesi ve kıyıda sessizce bekleyen Kül Kulak kaldı. Ondan sonraki yüzyıllarda üç büyük âlim kanonu korudu: ücretli meclis girişimlerini engelleyen Tarsiuslu Talin, su yasasını demir ve emek hukukuna genişleten kuzeyli hukukçu Rhena ve Kaelen'in çöl fısıltısından beslenip Whus'u zalim bir tiran gibi gösteren Tuzcu Fırka'ya karşı aklı ve adaleti savunan Kal-Veshli Soren.
+          </p>
+
+          <h3>Sonuç: Tuz Mağaralarından Günümüze</h3>
+          <p>
+            Eski nehir yatakları kuruyup krallıklar değiştiğinde, Talin ve Soren'in öğrencileri pişmiş kil tabletleri kuru tuz mağaralarına mühürledi. Bu arşivin çağımızda yeniden okunmasıyla ortaya çıkan tablo dikkat çekicidir: Whus kanonunun eleştirdiği bakır kürsüler bugün cam ekranlara, çamurlu su tekelleri bilgi ve dikkat sarnıçlarına, hileli teraziler ise emeği ezen küresel defterlere dönüşmüştür. İster tarihsel bir miras ister diri bir inanç sistemi olarak okunsun, Whus geleneğinin bıraktığı temel soru bugün hâlâ aynı keskinlikle durmaktadır: insan kendi küçüklüğünü kabul edip tatlı suyu mu paylaşacak, yoksa kibrin tuzlu suyunu içtikçe daha fazla mı susayacaktır?
+          </p>
+
+          <div class="research-sign">
+            Derleyen ve İnceleyen: <strong>xpanny</strong> · Whus Kanonu Tarihsel ve Metinsel Araştırma Notları
+          </div>
+        </article>
       </section>
 
       <!-- ARA -->
