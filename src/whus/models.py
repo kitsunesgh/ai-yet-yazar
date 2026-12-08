@@ -73,6 +73,13 @@ class BolumIstek(BaseModel):
     tema: str | None = Field(default=None, max_length=500, description="Bölümün işleyeceği tema (boşsa Whus seçer)")
 
 
+class BolumGuncelleIstek(BaseModel):
+    turkce: str | None = Field(default=None, min_length=1, max_length=200, description="Yeni Türkçe sure adı")
+    arapca: str | None = Field(default=None, min_length=1, max_length=200, description="Yeni Arapça sure adı")
+    ingilizce: str | None = Field(default=None, min_length=1, max_length=200, description="Yeni İngilizce sure adı")
+    tema: str | None = Field(default=None, min_length=1, max_length=500, description="Yeni sure teması")
+
+
 class AyetIstek(BaseModel):
     konu: str = Field(min_length=2, max_length=300, description="Ayetlerin işleyeceği konu")
     adet: int = Field(default=1, ge=1, le=7, description="Üretilecek ayet sayısı")

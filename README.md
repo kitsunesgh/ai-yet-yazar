@@ -63,6 +63,8 @@ Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sis
 | `POST` | `/bolumler` | Bölüm oluşturur. Gövde: `{"tema": "zaman"}` (isteğe bağlı) |
 | `GET` | `/bolumler` | Bölümleri ve ayet sayılarını listeler |
 | `GET` | `/bolumler/{no}` | Bölümü ve onaylı ayetlerini getirir |
+| `PATCH` | `/bolumler/{no}` | Sure adını (3 dilde) veya temasını günceller |
+| `DELETE` | `/bolumler/{no}` | Boş sureyi siler; içinde ayet varsa `409` döner (`?zorla=true` ile onaylı siler) |
 | `POST` | `/bolumler/{no}/ayetler` | Taslak ayet üretir. Gövde: `{"konu": "sabır", "adet": 3}` (1–7) |
 | `POST` | `/bolumler/{no}/ayetler/elle` | Elle ayet taslağı ekler (`ai_duzenle: true` ile ima/dil geliştirme) |
 | `GET` | `/taslaklar` | Onay bekleyen ayetleri listeler |

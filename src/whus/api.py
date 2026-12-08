@@ -12,13 +12,14 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from . import __version__
 from .config import Ayarlar, ayarlari_yukle
-from .kanon import BulunamadiHatasi, KanonDeposu
+from .kanon import BolumDoluHatasi, BulunamadiHatasi, KanonDeposu
 from .kart import ayet_karti_svg
 from .models import (
     Ayet,
     AyetIstek,
     AyetMetni,
     BolumDetay,
+    BolumGuncelleIstek,
     BolumIstek,
     BolumOzet,
     ElleAyetIstek,
@@ -58,6 +59,13 @@ def create_app(
     @app.exception_handler(BulunamadiHatasi)
     async def _bulunamadi(_: Request, hata: BulunamadiHatasi) -> JSONResponse:
         return JSONResponse(status_code=404, content={"detail": hata.args[0]})
+
+    @app.exception_handler(BolumDoluHatasi)
+    async def _bolum_dolu(_: Request, hata: BolumDoluHatasi) -> JSONResponse:
+        return JSONResponse(
+            status_code=409,
+            content={"detail": str(hata), "onayli": hata.onayli, "taslak": hata.taslak},
+        )
 
     @app.exception_handler(UretimHatasi)
     async def _uretim(_: Request, hata: UretimHatasi) -> JSONResponse:
@@ -131,6 +139,31 @@ def create_app(
     def bolum_getir(no: int) -> BolumDetay:
         bolum = depo.bolum(no)
         return BolumDetay(**bolum.model_dump(), ayetler=depo.onayli_ayetler(no))
+
+    @app.patch(
+        "/bolumler/{no}",
+        response_model=BolumOzet,
+        tags=["bölümler"],
+        dependencies=[Depends(yazma_yetkisi)],
+    )
+    def bolum_guncelle(no: int, istek: BolumGuncelleIstek) -> BolumOzet:
+        bolum = depo.bolum_guncelle(
+            no,
+            turkce=istek.turkce,
+            arapca=istek.arapca,
+            ingilizce=istek.ingilizce,
+            tema=istek.tema,
+        )
+        return BolumOzet(**bolum.model_dump(), ayet_sayisi=len(depo.onayli_ayetler(no)))
+
+    @app.delete(
+        "/bolumler/{no}",
+        status_code=204,
+        tags=["bölümler"],
+        dependencies=[Depends(yazma_yetkisi)],
+    )
+    def bolum_sil(no: int, zorla: bool = Query(default=False, description="İçinde ayet olsa da sil")) -> None:
+        depo.bolum_sil(no, zorla=zorla)
 
     @app.post(
         "/bolumler/{no}/ayetler",

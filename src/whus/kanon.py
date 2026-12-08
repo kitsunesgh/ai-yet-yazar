@@ -18,6 +18,13 @@ class BulunamadiHatasi(KeyError):
     pass
 
 
+class BolumDoluHatasi(ValueError):
+    def __init__(self, mesaj: str, *, onayli: int, taslak: int) -> None:
+        super().__init__(mesaj)
+        self.onayli = onayli
+        self.taslak = taslak
+
+
 # --- Metin benzerliği --------------------------------------------------------
 
 _HAREKE = re.compile(r"[ً-ٰٟۖ-ۭ]")
@@ -94,6 +101,44 @@ class KanonDeposu:
             self._kanon.bolumler.append(bolum)
             self._kaydet()
             return bolum
+
+    def bolum_guncelle(
+        self,
+        no: int,
+        *,
+        turkce: str | None = None,
+        arapca: str | None = None,
+        ingilizce: str | None = None,
+        tema: str | None = None,
+    ) -> Bolum:
+        with self._kilit:
+            bolum = self.bolum(no)
+            if turkce is not None:
+                bolum.ad.turkce = turkce
+            if arapca is not None:
+                bolum.ad.arapca = arapca
+            if ingilizce is not None:
+                bolum.ad.ingilizce = ingilizce
+            if tema is not None:
+                bolum.tema = tema
+            self._kaydet()
+            return bolum
+
+    def bolum_sil(self, no: int, *, zorla: bool = False) -> None:
+        with self._kilit:
+            bolum = self.bolum(no)
+            bolum_ayetleri = [a for a in self._kanon.ayetler if a.bolum_no == no]
+            if bolum_ayetleri and not zorla:
+                onayli = sum(1 for a in bolum_ayetleri if a.durum == "onayli")
+                taslak = len(bolum_ayetleri) - onayli
+                raise BolumDoluHatasi(
+                    f"Sure {no} içinde {onayli} onaylı, {taslak} taslak ayet var. Silmek için onay gerekir.",
+                    onayli=onayli,
+                    taslak=taslak,
+                )
+            self._kanon.bolumler.remove(bolum)
+            self._kanon.ayetler = [a for a in self._kanon.ayetler if a.bolum_no != no]
+            self._kaydet()
 
     # Ayetler
 

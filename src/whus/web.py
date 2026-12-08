@@ -404,6 +404,27 @@ WEB_HTML = """<!DOCTYPE html>
       color: var(--muted);
       margin-right: 10px;
     }
+    .chapter-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chapter-edit {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+    }
+    .chapter-edit.open { display: block; }
+    .chapter-edit label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
 
     /* Ayet bloğu (Kitap sayfası düzeni) */
     .verse-entry {
@@ -697,6 +718,21 @@ WEB_HTML = """<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- Sure Silme Onay Modalı -->
+  <div id="sil-modal" class="modal-backdrop" onclick="if(event.target===this) silModalKapat()">
+    <div class="modal-box" style="max-width:480px">
+      <div class="modal-head">
+        <span>SURE SİLME ONAYI</span>
+        <button class="btn" onclick="silModalKapat()">Kapat</button>
+      </div>
+      <p id="sil-modal-metin" style="margin:6px 0 18px;color:var(--ink)"></p>
+      <div class="field-row" style="justify-content:flex-end">
+        <button class="btn" onclick="silModalKapat()">Vazgeç</button>
+        <button id="sil-modal-onay" class="btn btn-reject" style="background:var(--crimson);color:#fff;border-color:var(--crimson)">Evet, Ayetlerle Birlikte Sil</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -916,6 +952,24 @@ WEB_HTML = """<!DOCTYPE html>
             <span class="chapter-en">${esc(detay.ad.ingilizce)}</span>
             <span>· ${esc(detay.tema)}</span>
           </div>
+          <div class="chapter-actions">
+            <button class="btn" onclick="sureDuzenleAc()">Adı / Temayı Düzenle</button>
+            <button class="btn btn-reject" onclick="sureSil(${detay.no}, '${esc(detay.ad.turkce)}')">Sureyi Sil</button>
+          </div>
+          <div id="sure-edit-box" class="chapter-edit">
+            <label>Türkçe Sure Adı</label>
+            <input id="sure-edit-tr" value="${esc(detay.ad.turkce)}" maxlength="200" style="width:100%" />
+            <label>Arapça Sure Adı</label>
+            <input id="sure-edit-ar" value="${esc(detay.ad.arapca)}" dir="rtl" maxlength="200" style="width:100%" />
+            <label>İngilizce Sure Adı</label>
+            <input id="sure-edit-en" value="${esc(detay.ad.ingilizce)}" maxlength="200" style="width:100%" />
+            <label>Sure Teması</label>
+            <textarea id="sure-edit-tema" rows="2" maxlength="500">${esc(detay.tema)}</textarea>
+            <div class="field-row" style="margin-top:10px">
+              <button id="btn-sure-kaydet" class="btn btn-primary" onclick="sureKaydet(${detay.no})">Değişiklikleri Kaydet</button>
+              <button class="btn" onclick="sureDuzenleAc()">Vazgeç</button>
+            </div>
+          </div>
         </header>
         <div>${ayetlerHtml}</div>
       `;
@@ -926,6 +980,63 @@ WEB_HTML = """<!DOCTYPE html>
         );
         if (aktifSekme !== 'kanon') sekmeAc('kanon');
       }
+    }
+
+    function silModalKapat() {
+      document.getElementById('sil-modal').classList.remove('open');
+    }
+
+    function sureDuzenleAc() {
+      const box = document.getElementById('sure-edit-box');
+      if (box) box.classList.toggle('open');
+    }
+
+    async function sureKaydet(no) {
+      const btn = document.getElementById('btn-sure-kaydet');
+      const turkce = document.getElementById('sure-edit-tr').value.trim();
+      const arapca = document.getElementById('sure-edit-ar').value.trim();
+      const ingilizce = document.getElementById('sure-edit-en').value.trim();
+      const tema = document.getElementById('sure-edit-tema').value.trim();
+      if (!turkce || !arapca || !ingilizce || !tema) {
+        return mesaj('Sure adı (3 dilde) ve tema boş bırakılamaz.', true);
+      }
+      btn.disabled = true;
+      try {
+        await api(`/bolumler/${no}`, {
+          method: 'PATCH',
+          headers: headers(),
+          body: JSON.stringify({ turkce, arapca, ingilizce, tema }),
+        });
+        mesaj(`Sure ${no} güncellendi.`);
+        await yukle();
+      } catch (e) { mesaj(e.message, true); }
+      finally { btn.disabled = false; }
+    }
+
+    async function sureSil(no, ad, zorla = false) {
+      const url = zorla ? `/bolumler/${no}?zorla=true` : `/bolumler/${no}`;
+      try {
+        const res = await fetch(url, { method: 'DELETE', headers: headers(false) });
+        if (res.status === 409) {
+          const veri = await res.json();
+          const metin = `Sure ${no} (${ad}) içinde ${veri.onayli} onaylı ve ${veri.taslak} taslak ayet bulunuyor. Bu sureyi içindeki tüm ayetlerle birlikte silmek istediğine emin misin?`;
+          document.getElementById('sil-modal-metin').textContent = metin;
+          document.getElementById('sil-modal-onay').onclick = async () => {
+            silModalKapat();
+            await sureSil(no, ad, true);
+          };
+          document.getElementById('sil-modal').classList.add('open');
+          return;
+        }
+        if (!res.ok) {
+          let detail = res.statusText;
+          try { detail = (await res.json()).detail || detail; } catch {}
+          throw new Error(detail);
+        }
+        if (seciliBolumNo === no) seciliBolumNo = null;
+        mesaj(`Sure ${no} (${ad}) silindi.`);
+        await yukle();
+      } catch (e) { mesaj(e.message, true); }
     }
 
     async function bolumOlustur() {
