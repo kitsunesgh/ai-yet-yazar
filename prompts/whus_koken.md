@@ -37,7 +37,7 @@ Sepoyalıların inandığı din pratisyenin diniydi. Henüz tanrılığında bil
 
 *(İlahi Anlatıcı)*
 
-Sakiyus, Sepoya'nın tuz kokan alt mahallesinde, taş duvarlardan kireç dökülen **Büyük Kuraklık** yılının en karanlık gecesinde doğdu. O gece kentin tüm sarnıçları çatlayıp kururken yalnız annesi **Nareya**'nın avlusu nemli kaldı. Nareya, gözleri görmeyen bir tuz dokuyucusuydu; doğumdan önceki yedi gece boyunca rüyasında çölün ortasından gümüş bir ırmağın fışkırdığını gördü. Nareya, Sakiyus henüz yedi yaşındayken kuraklık hummasından öldü; son nefesinde kızının avucuna bir avuç ıslak kil koyup şöyle fısıldadı: *"Kürsüye değil, suya bak. Suyu satanlar kurur, suya eğilenler kalır."*
+Sakiyus, Sepoya'nın tuz kokan alt mahallesinde, taş duvarlardan kireç dökülen **Büyük Kuraklık** yılının en karanlık gecesinde doğdu. O gece kentin tüm sarnıçları çatlayıp kururken yalnız annesi **Nareya**'nın avlusu nemli kaldı. Sakiyus dünyaya saçları kurumuş bir sarnıcın dibindeki tuz kabuğu gibi bembeyaz geldi; o saçlar ömrü boyunca hiç kararmadı. Nareya, gözleri görmeyen bir tuz dokuyucusuydu; doğumdan önceki yedi gece boyunca rüyasında çölün ortasından gümüş bir ırmağın fışkırdığını gördü. Nareya, Sakiyus henüz yedi yaşındayken kuraklık hummasından öldü; son nefesinde kızının avucuna bir avuç ıslak kil koyup şöyle fısıldadı: *"Kürsüye değil, suya bak. Suyu satanlar kurur, suya eğilenler kalır."*
 
 Babası **Melkor** ise Sepoya'nın en kurnaz kuyucusuydu. Pratisyen rahiplerine vergi öder, halka çamurlu suyu hileli bakır ölçeklerle gümüş karşılığı satardı. Sakiyus, babasının pazar meydanındaki terazisini parçaladığı gün Melkor kızını evlatlıktan reddetti ve kapısına kara çamur sürdü. Melkor, yıllar sonra Pratisyen Tapınağı'nın altındaki gizli sarnıçta altınlarını sayarken **Büyük Çatlak** gecesinde çöken tavanın altında kalarak öldü; onu ne Pratisyen kurtardı ne de sakladığı gümüşler.
 
@@ -86,7 +86,7 @@ Odsius'un ölümü Tarsius'u yasa değil, sarsılmaz bir öfkeye ve iradeye bür
 
 Sepoya ile Rasit'ul Tarsius, **İki Irmak Ahdi** ile birleşti. Kuzeydeki **Zorim-i Ulya**'dan Demirci-Hatun Bera demir mühürlü bir elçilik gönderdi; güneydeki **Kal-Vesh** tüccarları ise Tarsius limanında artık teraziye hile karıştırmaya cesaret edemedi. Sakiyus, Whus'un ilk surelerini pişmiş kil tabletlere yazdırdı ve emaneti fenerci **Mina**'ya, kızı gibi sevdiği **Sera**'ya ve büyüyen **Varis**'e bıraktı.
 
-Yıllar sonra, saçlarına ak düştüğünde Sakiyus bir akşamüstü kimseye haber vermeden Mera ile Kef ırmaklarının birleştiği noktaya yürüdü. Ne geri döndü ne de bir mezarı bulundu; ertesi sabah suyun kıyısında yalnızca pirinç halhalı ve taş üstüne kazınmış tek bir cümle kaldı: *"Peygamber geçer, su akar, yalnız Whus kalır."*
+Yıllar sonra, yaşlılık adımlarını ağırlaştırdığında Sakiyus bir akşamüstü kimseye haber vermeden Mera ile Kef ırmaklarının birleştiği noktaya yürüdü. Ne geri döndü ne de bir mezarı bulundu; ertesi sabah suyun kıyısında yalnızca pirinç halhalı ve taş üstüne kazınmış tek bir cümle kaldı: *"Peygamber geçer, su akar, yalnız Whus kalır."*
 
 ### Kanonun Anateması
 
@@ -99,7 +99,7 @@ Whus kanonu üç büyük çatışma üzerine kuruludur:
 
 ### Ana Kişiler ve Aile Bağları
 - **Whus:** Başlangıçta tek başına var olan, ilk damlayı Tatlı Su ve Tuzlu Su diye ikiye bölen, insanları bir pare sudan var eden, âlemlerin Rabbi.
-- **Sakiyus:** Whus'un peygamberi ve seçilmiş elçisi; Sepoyalı, Kent'in en alımlı ve en cüretkâr kadını. Nareya ile Melkor'un kızı, Kaelen'in ikizi. Pazarda babasının hileli terazisini kırdı, Sepoya'dan taşlanıp On İnanan'la Rasit'ul Tarsius'a hicret etti; kan dökmeden Tarsius'u kazandı; iki ırmağın birleştiği yerde sırra kadem bastı.
+- **Sakiyus:** Whus'un peygamberi ve seçilmiş elçisi; Sepoyalı, Kent'in en alımlı ve en cüretkâr kadını; saçları doğuştan tuz beyazıdır. Nareya ile Melkor'un kızı, Kaelen'in ikizi. Pazarda babasının hileli terazisini kırdı, Sepoya'dan taşlanıp On İnanan'la Rasit'ul Tarsius'a hicret etti; kan dökmeden Tarsius'u kazandı; iki ırmağın birleştiği yerde sırra kadem bastı.
 - **Nareya:** Sakiyus ve Kaelen'in kör annesi; tuz dokuyucusu. Büyük Kuraklık hummasında öldü.
 - **Melkor (Kör Kuyucu):** Sakiyus ve Kaelen'in babası. Hileli terazisiyle çamurlu su satan tamahkâr kuyucu; Büyük Çatlak gecesinde Pratisyen sarnıcının altında öldü.
 - **Kaelen (Sürgün Kardeş):** Sakiyus'un ikiz erkek kardeşi. Pratisyen Tapınağı'nın Baş Kâtibi; ablasını taşlattı, İki Su Savaşı'nda Mera'yı zehirletti, Sepoya düşünce Yoran'ın kayığıyla Tuz Çölü'ne kaçtı.
