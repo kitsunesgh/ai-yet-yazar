@@ -8,14 +8,16 @@ from datetime import date
 import anthropic
 import openai
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 from . import __version__
 from .config import Ayarlar, ayarlari_yukle
 from .kanon import BulunamadiHatasi, KanonDeposu
+from .kart import ayet_karti_svg
 from .models import Ayet, AyetIstek, BolumDetay, BolumIstek, BolumOzet, UretimYaniti
 from .servis import WhusServisi
 from .uretici import Uretici, UretimHatasi, uretici_olustur
+from .web import WEB_HTML
 
 
 def create_app(
@@ -94,6 +96,10 @@ def create_app(
 
     # --- Uç noktalar ---------------------------------------------------------
 
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def web_arayuzu() -> HTMLResponse:
+        return HTMLResponse(content=WEB_HTML)
+
     @app.get("/saglik", tags=["genel"])
     def saglik() -> dict:
         return {"durum": "ok", "surum": __version__, "saglayici": ayarlar.saglayici, "model": ayarlar.model}
@@ -146,6 +152,12 @@ def create_app(
     @app.get("/ayetler/{bolum_no}/{ayet_no}", response_model=Ayet, tags=["ayetler"])
     def ayet_getir(bolum_no: int, ayet_no: int) -> Ayet:
         return depo.ayet(bolum_no, ayet_no)
+
+    @app.get("/ayetler/{bolum_no}/{ayet_no}/kart.svg", tags=["ayetler"])
+    def ayet_karti(bolum_no: int, ayet_no: int) -> Response:
+        ayet = depo.ayet(bolum_no, ayet_no)
+        bolum = depo.bolum(bolum_no)
+        return Response(content=ayet_karti_svg(ayet, bolum), media_type="image/svg+xml")
 
     @app.get("/gunun-ayeti", response_model=Ayet, tags=["ayetler"])
     def gunun_ayeti() -> Ayet:

@@ -168,7 +168,7 @@ class KanonDeposu:
         for a in self.onayli_ayetler():
             if haric_bolum is not None and a.bolum_no == haric_bolum:
                 continue
-            hedef = kelimeler(f"{a.turkce} {a.ingilizce} {a.konu}")
+            hedef = kelimeler(f"{a.okunus} {a.turkce} {a.ingilizce} {a.konu}")
             # Türkçe ekleri hesaba katmak için ön ek eşleşmesi: "sabır" ~ "sabrın" değil ama "sabırlı" evet
             puan = sum(1 for k in aranan if any(h.startswith(k) or k.startswith(h) for h in hedef))
             if puan:

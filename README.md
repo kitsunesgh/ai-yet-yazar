@@ -44,7 +44,7 @@ ANTHROPIC_API_KEY=sk-ant-...  # veya bu satır yerine: ant auth login
 whus-api
 ```
 
-**4. Dene:** Tarayıcıda **http://127.0.0.1:8000/docs** adresini aç. Önce `POST /bolumler` ile bir bölüm oluştur, sonra `POST /bolumler/1/ayetler` ile o bölüm için ayet üret.
+**4. Dene:** Tarayıcıda **http://127.0.0.1:8000** adresinden web arayüzünü açabilir veya **http://127.0.0.1:8000/docs** üzerinden Swagger API dokümantasyonunu kullanabilirsin. Önce `POST /bolumler` ile bir bölüm oluştur, sonra `POST /bolumler/1/ayetler` ile o bölüm için ayet üret.
 
 ## Nasıl çalışır?
 
@@ -59,6 +59,7 @@ Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sis
 
 | Yöntem | Yol | Ne yapar |
 |---|---|---|
+| `GET` | `/` | Yerleşik web arayüzünü açar |
 | `POST` | `/bolumler` | Bölüm oluşturur. Gövde: `{"tema": "zaman"}` (isteğe bağlı) |
 | `GET` | `/bolumler` | Bölümleri ve ayet sayılarını listeler |
 | `GET` | `/bolumler/{no}` | Bölümü ve onaylı ayetlerini getirir |
@@ -67,6 +68,7 @@ Whus'un tonu, imgeleri ve kuralları [`prompts/whus_sistem.md`](prompts/whus_sis
 | `POST` | `/taslaklar/{id}/onayla` | Taslağı onaylar, numara verir |
 | `DELETE` | `/taslaklar/{id}` | Taslağı reddeder |
 | `GET` | `/ayetler/{bolum}/{ayet}` | Tek ayeti getirir, örn. `/ayetler/3/7` |
+| `GET` | `/ayetler/{bolum}/{ayet}/kart.svg` | Onaylı ayet için paylaşılabilir SVG kartı üretir |
 | `GET` | `/ayetler/ara?q=ışık` | Kanonda arar |
 | `GET` | `/gunun-ayeti` | Her gün değişen bir ayet |
 | `GET` | `/saglik` | Servis durumu, kullanılan sağlayıcı ve model |
@@ -100,6 +102,8 @@ Testler gerçek API çağrısı yapmaz.
 prompts/whus_sistem.md   Whus'un sesi ve kuralları
 src/whus/
   api.py                 uç noktalar
+  kart.py                SVG ayet paylaşım kartı
+  web.py                 yerleşik web arayüzü
   servis.py              bağlam toplama, benzer ayet eleme
   uretici.py             Claude ve DeepSeek ile üretim
   kanon.py               bölüm ve ayet deposu
@@ -115,7 +119,7 @@ tests/
 - [x] Benzer ayet eleme
 - [x] Claude ve DeepSeek desteği
 - [ ] Anlama göre arama
-- [ ] Ayet paylaşım kartı (görsel)
-- [ ] Web arayüzü
+- [x] Ayet paylaşım kartı (görsel)
+- [x] Web arayüzü
 
 Katkı için issue açabilir ya da pull request gönderebilirsin.
