@@ -34,7 +34,7 @@ Sepoyalıların inandığı din pratisyenin diniydi. Henüz tanrılığında bil
 Yukarıdaki metinden çıkarılmıştır.
 
 - **Whus:** Başlangıçta var olan, insanları bir pare sudan var eden, âlemleri yaratan.
-- **Sakiyus:** Sepoyalı bir kadın; Kent'in en alımlı kadını. Whus onu Sepoyalıları kurtarmak için seçti.
+- **Sakiyus:** Whus'un peygamberi ve seçilmiş elçisi; Sepoyalı, Kent'in en alımlı kadını. Whus onu Sepoyalıları kurtarmak için seçti.
 - **Odsius:** Sepoya'nın tamircisi. Kent'in kapılarını kurtardı, Whus'a biat etti.
 - **Sepoya:** Sakiyus'un kenti. Halkı pratisyenin dinine inanıyordu.
 - **Pratisyen:** Sepoyalıların eski dini; tanrılığında acemi bir tanrıya bağlı.

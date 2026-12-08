@@ -535,9 +535,9 @@ WEB_HTML = """<!DOCTYPE html>
         </div>
 
         <div class="nav-section">
-          <div class="nav-label">Fihrist · Bölümler</div>
+          <div class="nav-label">Fihrist · Sureler</div>
           <div id="bolum-listesi" class="chapter-list">
-            <div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz bölüm yok.</div>
+            <div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz sure yok.</div>
           </div>
         </div>
       </div>
@@ -572,24 +572,24 @@ WEB_HTML = """<!DOCTYPE html>
         </div>
 
         <div id="bolum-detay">
-          <div class="empty-note">Kanonda henüz bölüm bulunmuyor. İlk bölümü oluşturmak için Atölye sekmesine geçin.</div>
+          <div class="empty-note">Kanonda henüz sure bulunmuyor. İlk sureyi açmak için Atölye sekmesine geçin.</div>
         </div>
       </section>
 
       <!-- SEKME 2: ATÖLYE (ÜRETİM VE TASLAKLAR) -->
       <section id="panel-atolye" class="panel">
         <div class="studio-block">
-          <h3>Yeni Bölüm Aç</h3>
-          <div class="studio-desc">Whus her bölüme Arapça, Türkçe ve İngilizce bir ad ile bir tema verir.</div>
+          <h3>Yeni Sure Aç</h3>
+          <div class="studio-desc">Her sure kendi bütüncül temasına ve Arapça, Türkçe, İngilizce adına sahiptir; ayetler bu surelerin altında toplanır.</div>
           <div class="field-row">
-            <input id="yeni-tema" class="grow" maxlength="500" placeholder="Bölüm teması (boş bırakırsan Whus seçer)" />
-            <button id="btn-bolum" class="btn btn-primary" onclick="bolumOlustur()">Bölüm Oluştur</button>
+            <input id="yeni-tema" class="grow" maxlength="500" placeholder="Sure teması (boş bırakırsan Whus seçer)" />
+            <button id="btn-bolum" class="btn btn-primary" onclick="bolumOlustur()">Sure Oluştur</button>
           </div>
         </div>
 
         <div class="studio-block">
-          <h3>Ayet Üret</h3>
-          <div class="studio-desc">Seçili bölümün önceki ayetlerini ve kanondaki ilgili ayetleri gözeterek taslak üretir; benzerler otomatik elenir.</div>
+          <h3>Sureye Ayet Üret</h3>
+          <div class="studio-desc">Seçili surenin önceki ayetlerini ve kanondaki ilgili ayetleri gözeterek taslak ayet üretir; benzerler otomatik elenir.</div>
           <div class="field-row" style="margin-bottom:10px">
             <select id="secili-bolum" class="grow"></select>
             <input id="ayet-adet" type="number" min="1" max="7" value="2" style="width:92px" title="Ayet adedi (1–7)" />
@@ -625,10 +625,10 @@ WEB_HTML = """<!DOCTYPE html>
         <div id="arama-sonucu"></div>
 
         <div class="studio-block" style="margin-top:24px">
-          <h3>Referansla Ayet Getir</h3>
-          <div class="studio-desc">Örnek: Whus 1:1 için bölüm 1, ayet 1 girin.</div>
+          <h3>Sure &amp; Ayet Referansı ile Getir</h3>
+          <div class="studio-desc">Örnek: Whus 1:1 için Sure 1, Ayet 1 girin.</div>
           <div class="field-row">
-            <input id="ref-bolum" type="number" min="1" placeholder="Bölüm no" style="width:130px" />
+            <input id="ref-bolum" type="number" min="1" placeholder="Sure no" style="width:130px" />
             <input id="ref-ayet" type="number" min="1" placeholder="Ayet no" style="width:130px" />
             <button class="btn" onclick="referansGetir()">Ayet Getir</button>
           </div>
@@ -784,21 +784,21 @@ WEB_HTML = """<!DOCTYPE html>
       const bl = document.getElementById('bolum-listesi');
       const sel = document.getElementById('secili-bolum');
       if (!bolumler.length) {
-        bl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz bölüm yok.</div>';
-        sel.innerHTML = '<option value="">Önce bölüm oluşturun</option>';
+        bl.innerHTML = '<div style="color:var(--muted);font-size:0.84rem;padding:6px 0">Henüz sure yok.</div>';
+        sel.innerHTML = '<option value="">Önce sure oluşturun</option>';
         seciliBolumNo = null;
         document.getElementById('bolum-detay').innerHTML =
-          '<div class="empty-note">Kanonda henüz bölüm bulunmuyor. İlk bölümü oluşturmak için Atölye sekmesine geçin.</div>';
+          '<div class="empty-note">Kanonda henüz sure bulunmuyor. İlk sureyi açmak için Atölye sekmesine geçin.</div>';
       } else {
         if (!seciliBolumNo || !bolumler.some(b => b.no === seciliBolumNo)) seciliBolumNo = bolumler[0].no;
         bl.innerHTML = bolumler.map(b => `
           <button class="chapter-item ${b.no === seciliBolumNo ? 'active' : ''}" data-no="${b.no}" onclick="bolumSec(${b.no})">
-            <span><span class="chapter-num">${b.no}.</span>${esc(b.ad.turkce)}</span>
-            <span class="chapter-count">${b.ayet_sayisi}</span>
+            <span><span class="chapter-num">Sure ${b.no} ·</span>${esc(b.ad.turkce)}</span>
+            <span class="chapter-count">${b.ayet_sayisi} ayet</span>
           </button>
         `).join('');
         sel.innerHTML = bolumler.map(b =>
-          `<option value="${b.no}" ${b.no === seciliBolumNo ? 'selected' : ''}>${b.no}. ${esc(b.ad.turkce)} (${esc(b.ad.arapca)})</option>`
+          `<option value="${b.no}" ${b.no === seciliBolumNo ? 'selected' : ''}>Sure ${b.no}: ${esc(b.ad.turkce)} (${esc(b.ad.arapca)})</option>`
         ).join('');
         await bolumSec(seciliBolumNo, false);
       }
@@ -819,12 +819,12 @@ WEB_HTML = """<!DOCTYPE html>
       const detay = await api(`/bolumler/${no}`);
       const ayetlerHtml = detay.ayetler.length
         ? detay.ayetler.map(a => ayetHtml(a)).join('')
-        : '<div class="empty-note">Bu bölümde henüz onaylı ayet yok. Atölyeden yeni ayetler üretebilirsiniz.</div>';
+        : '<div class="empty-note">Bu surede henüz onaylı ayet yok. Atölyeden yeni ayetler üretebilirsiniz.</div>';
 
       document.getElementById('bolum-detay').innerHTML = `
         <header class="chapter-header">
           <div class="chapter-header-top">
-            <h2 class="chapter-title-tr">${detay.no}. ${esc(detay.ad.turkce)}</h2>
+            <h2 class="chapter-title-tr">Sure ${detay.no} · ${esc(detay.ad.turkce)}</h2>
             <div class="chapter-title-ar">${esc(detay.ad.arapca)}</div>
           </div>
           <div class="chapter-meta">
@@ -847,12 +847,12 @@ WEB_HTML = """<!DOCTYPE html>
       const btn = document.getElementById('btn-bolum');
       const tema = document.getElementById('yeni-tema').value.trim() || null;
       btn.disabled = true;
-      mesaj('Yeni bölüm oluşturuluyor…');
+      mesaj('Yeni sure oluşturuluyor…');
       try {
         const b = await api('/bolumler', { method: 'POST', headers: headers(), body: JSON.stringify({ tema }) });
         document.getElementById('yeni-tema').value = '';
         seciliBolumNo = b.no;
-        mesaj(`Bölüm ${b.no} (${b.ad.turkce}) oluşturuldu.`);
+        mesaj(`Sure ${b.no} (${b.ad.turkce}) oluşturuldu.`);
         await yukle();
       } catch (e) { mesaj(e.message, true); }
       finally { btn.disabled = false; }
@@ -863,7 +863,7 @@ WEB_HTML = """<!DOCTYPE html>
       const no = document.getElementById('secili-bolum').value;
       const konu = document.getElementById('ayet-konu').value.trim();
       const adet = Number(document.getElementById('ayet-adet').value || 1);
-      if (!no) return mesaj('Önce bir bölüm oluşturun.', true);
+      if (!no) return mesaj('Önce bir sure oluşturun.', true);
       if (konu.length < 2) return mesaj('Konu en az 2 karakter olmalıdır.', true);
       if (adet < 1 || adet > 7) return mesaj('Ayet sayısı 1 ile 7 arasında olmalıdır.', true);
       btn.disabled = true;
@@ -907,7 +907,7 @@ WEB_HTML = """<!DOCTYPE html>
     async function referansGetir() {
       const b = Number(document.getElementById('ref-bolum').value);
       const a = Number(document.getElementById('ref-ayet').value);
-      if (!b || !a) return mesaj('Bölüm ve ayet numarası girin.', true);
+      if (!b || !a) return mesaj('Sure ve ayet numarası girin.', true);
       try {
         const ayet = await api(`/ayetler/${b}/${a}`);
         document.getElementById('referans-sonucu').innerHTML = ayetHtml(ayet);
