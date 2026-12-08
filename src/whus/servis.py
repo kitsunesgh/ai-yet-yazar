@@ -14,7 +14,8 @@ BOLUM_BAGLAM_SINIRI = 30
 CEVIR_BAGLAM_SINIRI = 5
 ILGILI_BAGLAM_SINIRI = 8
 # Kanon bu sayıdan küçükse Sakiyus'a tamamı verilir; büyükse soruyla ilgili olanlar aranır.
-SOHBET_TUM_KANON_SINIRI = 60
+# Ayet başına bağlam satırı kısa olduğundan birkaç yüz ayete kadar tamamını vermek ucuzdur.
+SOHBET_TUM_KANON_SINIRI = 200
 SOHBET_ILGILI_SINIRI = 12
 SOHBET_REF_SINIRI = 6
 _REF = re.compile(r"Whus\s+(\d{1,4})\s*:\s*(\d{1,4})")

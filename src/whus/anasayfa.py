@@ -86,6 +86,12 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
       overflow-y: auto;
     }
     .brand { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-emblem {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+      border: 1px solid var(--brass); background: var(--paper-deep);
+    }
+    .brand-emblem img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-title {
       font-family: var(--serif); font-size: 2rem; font-weight: 700; letter-spacing: 0.08em;
       margin: 0; line-height: 1; color: var(--ink);
@@ -386,8 +392,13 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     <aside class="sidebar">
       <div>
         <div class="brand">
-          <h1 class="brand-title">WHUS</h1>
-          <div class="brand-sub">Kendi sesiyle büyüyen kanon</div>
+          <div class="brand-row">
+            <span class="brand-emblem" aria-hidden="true"><img src="/kisiler/whus-amblem.jpg" alt="" onerror="this.parentElement.remove()" /></span>
+            <div>
+              <h1 class="brand-title">WHUS</h1>
+              <div class="brand-sub">Kendi sesiyle büyüyen kanon</div>
+            </div>
+          </div>
           <div class="stat-row">
             <span class="stat-pill"><b id="st-sure">–</b> sure</span>
             <span class="stat-pill"><b id="st-ayet">–</b> ayet</span>
@@ -712,6 +723,11 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
     // ---------------- Kişiler ----------------
     // Portreler static/kisiler/ klasöründen gelir; dosya yoksa baş harf görünür.
     const KISILER = [
+      {
+        ad: 'Whus', gorsel: 'whus.jpg', konum: '50% 20%', rol: 'İlk damlanın sahibi',
+        aciklama: 'Başlangıçta yalnız O vardı. İlk damlayı Tatlı Su ve Tuzlu Su diye ikiye böldü, insanı bir pare sudan var etti. O, kimsenin inancına muhtaç değildir.',
+        soru: 'Whus kimdir? İlk damlayı neden ikiye böldü?',
+      },
       {
         ad: 'Sakiyus', gorsel: 'sakiyus.jpg', konum: '50% 30%', rol: "Whus'un elçisi",
         aciklama: "Gül pembesi saçlı Sepoyalı. Babasının hileli terazisini kırdı, taşlandı, On İnanan'la Tarsius'a yürüdü ve kentini kan dökmeden kazandı.",

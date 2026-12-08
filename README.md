@@ -112,7 +112,7 @@ Testler gerçek API çağrısı yapmaz.
 prompts/whus_sistem.md   Whus'un sesi ve kuralları
 prompts/whus_koken.md    kanonun kökeni
 prompts/sakiyus_sistem.md  ana sayfadaki Sakiyus asistanının sesi
-static/kisiler/          ana sayfa portreleri: sakiyus.jpg, kaelen.jpg (yoksa baş harf görünür)
+static/kisiler/          ana sayfa portreleri: whus.jpg, whus-amblem.jpg, sakiyus.jpg, kaelen.jpg (yoksa baş harf görünür)
 src/whus/
   api.py                 uç noktalar
   kart.py                SVG ayet paylaşım kartı
