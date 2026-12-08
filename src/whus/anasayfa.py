@@ -372,7 +372,9 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
       width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%;
       display: grid; place-items: center; border: 1px solid var(--brass); background: var(--paper);
       font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.15rem; color: var(--brass);
+      position: relative; overflow: hidden;
     }
+    .cast-mono img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
     .cast-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.1; margin: 0; }
     .cast-role { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brass); margin-top: 3px; }
     .cast-desc { font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft); margin: 0; flex: 1; }
@@ -1055,7 +1057,7 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
       { grup: 'sahit', ad: 'Demirci-Hatun Bera', unvan: 'Kuzey Şahidi', ara: ['Bera'], harf: 'B',
         aciklama: "Zorim-i Ulya'nın demir ustası. Odsius'la alay etmeye geldi, onun doğrulttuğu menteşeyle döndü; dağ ocaklarında Dengeli Terazi'yi kurdu, kuşatmada koçbaşlarını kırdı.",
         soru: 'Bera, Odsius\'un atölyesinde ne gördü de Whus\'a yöneldi?' },
-      { grup: 'tarsius', ad: 'Odsius', unvan: "Sepoya'nın Tamircisi", ara: ['Odsius'],
+      { grup: 'tarsius', ad: 'Odsius', unvan: "Sepoya'nın Tamircisi", ara: ['Odsius'], gorsel: 'odsius.jpg', konum: '50% 26%', olcek: 2.4,
         aciklama: "Kentin tek dürüst ustası. Sepoya'nın kapılarını kurtardı, On İnanan'la yola çıktı; İki Su Savaşı'nda zehirli suyun kapağını indirirken Kırık Bent'te canını verdi.",
         soru: 'Odsius Kırık Bent\'te neden yerinden kıpırdamadı?' },
       { grup: 'tarsius', ad: 'Lina', unvan: 'Tarsiuslu Şifacı', ara: ['Lina'],
@@ -1165,7 +1167,7 @@ ANASAYFA_HTML = r"""<!DOCTYPE html>
             return `
             <article class="cast-card">
               <div class="cast-top">
-                <div class="cast-mono" aria-hidden="true">${esc(harf)}</div>
+                <div class="cast-mono" aria-hidden="true">${esc(harf)}${k.gorsel ? `<img src="/kisiler/${k.gorsel}" alt="" style="transform-origin:${k.konum};transform:scale(${k.olcek || 1})" loading="lazy" onerror="this.remove()" />` : ''}</div>
                 <div><h5 class="cast-name">${vurgula(k.ad, q)}</h5><div class="cast-role">${vurgula(k.unvan, q)}</div></div>
               </div>
               <p class="cast-desc">${vurgula(k.aciklama, q)}</p>
